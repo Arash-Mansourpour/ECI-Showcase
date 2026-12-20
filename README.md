@@ -51,3 +51,7 @@ Contact: Arash Mansourpour on X — [@Ar06968745](https://x.com/Ar06968745)
 ---
 
 [نسخه فارسی](README_FA.md) · [Collaboration](COLLABORATION.md)
+
+## Weekly unseen challenge
+
+- [Challenge #1 — bank/ledger matching](CHALLENGE_1.md)
