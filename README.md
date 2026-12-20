@@ -55,3 +55,7 @@ Contact: Arash Mansourpour on X — [@Ar06968745](https://x.com/Ar06968745)
 ## Weekly unseen challenge
 
 - [Challenge #1 — bank/ledger matching](CHALLENGE_1.md)
+
+## Muse invite
+
+- [Muse invite code — فارسی / English / 日本語](REFERRAL.md)
