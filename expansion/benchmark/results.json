@@ -1,0 +1,275 @@
+{
+ "name": "eci-verify-benchmark-v1",
+ "seed": 20261225,
+ "n_tasks": 50,
+ "passed": 50,
+ "accuracy": 1.0,
+ "elapsed_s": 0.0002,
+ "cost_table": [
+  {
+   "seat": "local-deterministic",
+   "cost_per_task": 0,
+   "note_fa": "هزینهٔ واقعی اندازه‌گیری‌شدهٔ داخلی"
+  },
+  {
+   "seat": "ai-horde-shadow",
+   "cost_per_task": 0,
+   "note_fa": "رایگان داوطلبی؛ تأخیر متغیر"
+  }
+ ],
+ "packet_hash": "4b4a7b16ff815977d0f906ca7be06752b26900d5f9644901cd597c0c33e9c8fb",
+ "reproduce": "python3 build_artifacts.py (seed 20261225)",
+ "note": "Internal deterministic run; external submissions 0. Internal weight 0 for capability claims.",
+ "rows": [
+  {
+   "claim": "61 + 22",
+   "expected": "83",
+   "verdict": true
+  },
+  {
+   "claim": "44 + 32",
+   "expected": "76",
+   "verdict": true
+  },
+  {
+   "claim": "50 + 32",
+   "expected": "82",
+   "verdict": true
+  },
+  {
+   "claim": "92 + 21",
+   "expected": "113",
+   "verdict": true
+  },
+  {
+   "claim": "55 + 85",
+   "expected": "140",
+   "verdict": true
+  },
+  {
+   "claim": "43 + 91",
+   "expected": "134",
+   "verdict": true
+  },
+  {
+   "claim": "11 + 64",
+   "expected": "75",
+   "verdict": true
+  },
+  {
+   "claim": "68 + 63",
+   "expected": "131",
+   "verdict": true
+  },
+  {
+   "claim": "22 + 42",
+   "expected": "64",
+   "verdict": true
+  },
+  {
+   "claim": "86 + 36",
+   "expected": "122",
+   "verdict": true
+  },
+  {
+   "claim": "88 + 36",
+   "expected": "124",
+   "verdict": true
+  },
+  {
+   "claim": "46 + 61",
+   "expected": "107",
+   "verdict": true
+  },
+  {
+   "claim": "55 + 67",
+   "expected": "122",
+   "verdict": true
+  },
+  {
+   "claim": "35 + 69",
+   "expected": "104",
+   "verdict": true
+  },
+  {
+   "claim": "12 + 86",
+   "expected": "98",
+   "verdict": true
+  },
+  {
+   "claim": "34 + 68",
+   "expected": "102",
+   "verdict": true
+  },
+  {
+   "claim": "42 + 84",
+   "expected": "126",
+   "verdict": true
+  },
+  {
+   "claim": "47 + 74",
+   "expected": "121",
+   "verdict": true
+  },
+  {
+   "claim": "80 + 76",
+   "expected": "156",
+   "verdict": true
+  },
+  {
+   "claim": "48 + 33",
+   "expected": "81",
+   "verdict": true
+  },
+  {
+   "claim": "11 + 72",
+   "expected": "83",
+   "verdict": true
+  },
+  {
+   "claim": "19 + 17",
+   "expected": "36",
+   "verdict": true
+  },
+  {
+   "claim": "53 + 84",
+   "expected": "137",
+   "verdict": true
+  },
+  {
+   "claim": "50 + 40",
+   "expected": "90",
+   "verdict": true
+  },
+  {
+   "claim": "78 + 25",
+   "expected": "103",
+   "verdict": true
+  },
+  {
+   "claim": "54 + 49",
+   "expected": "103",
+   "verdict": true
+  },
+  {
+   "claim": "27 + 55",
+   "expected": "82",
+   "verdict": true
+  },
+  {
+   "claim": "74 + 49",
+   "expected": "123",
+   "verdict": true
+  },
+  {
+   "claim": "44 + 32",
+   "expected": "76",
+   "verdict": true
+  },
+  {
+   "claim": "30 + 19",
+   "expected": "49",
+   "verdict": true
+  },
+  {
+   "claim": "86 + 50",
+   "expected": "136",
+   "verdict": true
+  },
+  {
+   "claim": "75 + 16",
+   "expected": "91",
+   "verdict": true
+  },
+  {
+   "claim": "45 + 68",
+   "expected": "113",
+   "verdict": true
+  },
+  {
+   "claim": "82 + 81",
+   "expected": "163",
+   "verdict": true
+  },
+  {
+   "claim": "81 + 97",
+   "expected": "178",
+   "verdict": true
+  },
+  {
+   "claim": "57 + 38",
+   "expected": "95",
+   "verdict": true
+  },
+  {
+   "claim": "64 + 43",
+   "expected": "107",
+   "verdict": true
+  },
+  {
+   "claim": "38 + 77",
+   "expected": "115",
+   "verdict": true
+  },
+  {
+   "claim": "33 + 83",
+   "expected": "116",
+   "verdict": true
+  },
+  {
+   "claim": "84 + 14",
+   "expected": "98",
+   "verdict": true
+  },
+  {
+   "claim": "65 + 44",
+   "expected": "109",
+   "verdict": true
+  },
+  {
+   "claim": "91 + 25",
+   "expected": "116",
+   "verdict": true
+  },
+  {
+   "claim": "93 + 32",
+   "expected": "125",
+   "verdict": true
+  },
+  {
+   "claim": "78 + 59",
+   "expected": "137",
+   "verdict": true
+  },
+  {
+   "claim": "50 + 49",
+   "expected": "99",
+   "verdict": true
+  },
+  {
+   "claim": "90 + 74",
+   "expected": "164",
+   "verdict": true
+  },
+  {
+   "claim": "23 + 62",
+   "expected": "85",
+   "verdict": true
+  },
+  {
+   "claim": "32 + 30",
+   "expected": "62",
+   "verdict": true
+  },
+  {
+   "claim": "22 + 25",
+   "expected": "47",
+   "verdict": true
+  },
+  {
+   "claim": "99 + 27",
+   "expected": "126",
+   "verdict": true
+  }
+ ]
+}
