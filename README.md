@@ -67,7 +67,7 @@ ECI is becoming a hub for **verified outcomes**, not model access. Revenue is st
 - **Guest (under 10 minutes):** try the synthetic-only verifier tool in [`mcp-server/`](mcp-server/) and get a shareable hashed receipt. No sensitive data — it is refused by design.
 - **Challenge:** [«ادعای عامل را رد کن» / Refute the agent's claim](expansion/challenge/CHALLENGE_FA.md)
 - **Benchmark:** [small reproducible benchmark with cost table](expansion/benchmark/BENCHMARK.md)
-- **Collaborator:** [ladder](expansion/COLLABORATOR_LADDER.md) — guest → contributor → trusted → reviewer → maintainer, promotion by verifier receipts. Revenue-share benchmark 20% of settled payments only.
+Hub take-rate probe: 5% of settled verified-task payments + a fixed verification/platform fee per verified task (amount staged/TBD). The earlier 20% benchmark was dropped: it kills microtasks. Staged terms only, settled-only, lawful route required; revenue is still 0.
 - **Start here:** [15 good-first-issues](https://github.com/Arash-Mansourpour/ECI-Showcase/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 - **Machine-readable:** [agent card](.well-known/agent-card.json) · [skill registry](expansion/skills/registry.json) · [n8n bank-reconciliation template](expansion/n8n/eci-bank-recon-template.json)
 
