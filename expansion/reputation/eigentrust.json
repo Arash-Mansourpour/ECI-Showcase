@@ -1,0 +1,12 @@
+{
+ "method": "EigenTrust power iteration, alpha=0.15, seed Maria/Fbro",
+ "scores": {
+  "Maria": 0.5,
+  "Fbro": 0.5,
+  "guest-demo": 0.0,
+  "sybil-1": 0.0,
+  "sybil-2": 0.0
+ },
+ "note": "Demo graph labelled; real external receipts 0. Sybil pair with no seed path scores 0.",
+ "kill_criterion": "reputation farming or zero collaborators"
+}
