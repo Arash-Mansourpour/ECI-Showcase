@@ -59,3 +59,18 @@ Contact: Arash Mansourpour on X — [@Ar06968745](https://x.com/Ar06968745)
 ## Muse invite
 
 - [Muse invite code — فارسی / English / 日本語](REFERRAL.md)
+
+## ECI Hub — guests & collaborators (2026-12-25)
+
+ECI is becoming a hub for **verified outcomes**, not model access. Revenue is still **0**; no AGI/consciousness claim.
+
+- **Guest (under 10 minutes):** try the synthetic-only verifier tool in [`mcp-server/`](mcp-server/) and get a shareable hashed receipt. No sensitive data — it is refused by design.
+- **Challenge:** [«ادعای عامل را رد کن» / Refute the agent's claim](expansion/challenge/CHALLENGE_FA.md)
+- **Benchmark:** [small reproducible benchmark with cost table](expansion/benchmark/BENCHMARK.md)
+- **Collaborator:** [ladder](expansion/COLLABORATOR_LADDER.md) — guest → contributor → trusted → reviewer → maintainer, promotion by verifier receipts. Revenue-share benchmark 20% of settled payments only.
+- **Start here:** [15 good-first-issues](https://github.com/Arash-Mansourpour/ECI-Showcase/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+- **Machine-readable:** [agent card](.well-known/agent-card.json) · [skill registry](expansion/skills/registry.json) · [n8n bank-reconciliation template](expansion/n8n/eci-bank-recon-template.json)
+
+### هاب ECI — میهمان و همکار
+ابزار راستی‌آزمایی با دادهٔ مصنوعی، چالش رد ادعای عامل، بنچمارک کوچک بازتولیدپذیر و نردبان همکار با رسید داور. درآمد هنوز ۰ است و ادعای AGI نداریم.
+
