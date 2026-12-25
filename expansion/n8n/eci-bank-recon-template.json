@@ -1,0 +1,69 @@
+{
+ "name": "ECI bank reconciliation (synthetic sample)",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "n1",
+   "name": "Manual trigger",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    240,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "// Synthetic sample only. Replace with your own CSV rows.\nconst rows=[{date:'1404-09-01',bank:1000000,book:1000000},{date:'1404-09-02',bank:2000000,book:1925000}];\nreturn rows.map(r=>({json:{...r,status:r.bank===r.book?'matched':'unmatched',diff:r.bank-r.book}}));"
+   },
+   "id": "n2",
+   "name": "Classify differences",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    460,
+    300
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const items=$input.all().map(i=>i.json);const unmatched=items.filter(i=>i.status==='unmatched');\nreturn [{json:{total:items.length,unmatched:unmatched.length,items:unmatched,note:'Pilot: one account, one month, 900000 Toman, half prepay, half after written approval. No prior-customer claim, no guaranteed result.'}}];"
+   },
+   "id": "n3",
+   "name": "Summary",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    680,
+    300
+   ]
+  }
+ ],
+ "connections": {
+  "Manual trigger": {
+   "main": [
+    [
+     {
+      "node": "Classify differences",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Classify differences": {
+   "main": [
+    [
+     {
+      "node": "Summary",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {},
+ "pinData": {}
+}
