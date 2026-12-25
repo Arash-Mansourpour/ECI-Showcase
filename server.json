@@ -1,12 +1,9 @@
 {
- "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
  "name": "io.github.Arash-Mansourpour/eci-verify",
- "title": "ECI Verify",
  "description": "Verifier-first claim checking with shareable receipts; synthetic data only.",
- "version": "0.1.0",
+ "version": "1.0.0",
  "repository": {
   "url": "https://github.com/Arash-Mansourpour/ECI-Showcase",
   "source": "github"
- },
- "packages": []
+ }
 }
