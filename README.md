@@ -74,3 +74,5 @@ ECI is becoming a hub for **verified outcomes**, not model access. Revenue is st
 ### هاب ECI — میهمان و همکار
 ابزار راستی‌آزمایی با دادهٔ مصنوعی، چالش رد ادعای عامل، بنچمارک کوچک بازتولیدپذیر و نردبان همکار با رسید داور. درآمد هنوز ۰ است و ادعای AGI نداریم.
 
+## Guest Islands Federation
+Get your own autonomous island in under 10 minutes: [GUEST_ISLANDS.md](GUEST_ISLANDS.md) — جزیره‌های میهمان، فدراسیون جزیره‌ها. Revenue still 0.
