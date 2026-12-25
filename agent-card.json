@@ -1,0 +1,21 @@
+{
+ "name": "ECI Verify",
+ "description": "Verifier-first claim checking with shareable receipts; synthetic data only.",
+ "owner": "Arash Mansourpour",
+ "url": "https://tablotabesh7-del.github.io/hub/",
+ "version": "1.0.0",
+ "capabilities": {
+  "streaming": false
+ },
+ "skills": [
+  {
+   "id": "eci_verify",
+   "name": "Verify claim",
+   "description": "Check a synthetic arithmetic claim and return a hashed receipt.",
+   "tags": [
+    "verification",
+    "receipts"
+   ]
+  }
+ ]
+}
