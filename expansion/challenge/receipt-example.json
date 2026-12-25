@@ -1,0 +1,12 @@
+{
+ "note": "Internal demo receipt, synthetic only. External guest runs: 0 yet.",
+ "receipt": {
+  "claim": "37 + 48",
+  "expected": "85",
+  "verdict": true,
+  "synthetic_only": true,
+  "ts": 1798230899,
+  "receipt_hash": "a2bad5dcacd4625e117cac594eaa89721dd3d7c9b8c38e516945442a18e5815f",
+  "share_text_fa": "رسید راستی‌آزمایی ECI: ادعا «37 + 48» درست؛ هش a2bad5dcacd4؛ خودت امتحان کن"
+ }
+}
