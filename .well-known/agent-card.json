@@ -1,0 +1,39 @@
+{
+ "name": "ECI Verify",
+ "description": "Verifier-first claim checking with shareable receipts. Synthetic data only. Revenue 0; no AGI claim.",
+ "version": "0.1.0",
+ "supportedInterfaces": [
+  {
+   "url": "https://github.com/Arash-Mansourpour/ECI-Showcase",
+   "protocolBinding": "HTTP+JSON",
+   "protocolVersion": "1.0"
+  }
+ ],
+ "capabilities": {
+  "streaming": false,
+  "pushNotifications": false
+ },
+ "defaultInputModes": [
+  "text/plain"
+ ],
+ "defaultOutputModes": [
+  "application/json"
+ ],
+ "skills": [
+  {
+   "id": "eci-verify",
+   "name": "Verify a synthetic claim",
+   "description": "Check an arithmetic claim against expected value; return verdict and receipt hash.",
+   "tags": [
+    "verification",
+    "receipts",
+    "synthetic"
+   ]
+  }
+ ],
+ "provider": {
+  "organization": "Arash Mansourpour",
+  "url": "https://github.com/Arash-Mansourpour/ECI-Showcase"
+ },
+ "documentationUrl": "https://github.com/Arash-Mansourpour/ECI-Showcase"
+}
