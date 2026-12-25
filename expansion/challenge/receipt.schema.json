@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ECI Verify synthetic receipt",
+  "description": "Validate the receipt object inside receipt-example.json or the verifier response. This checks structure only. It does not authenticate the hash or establish that the verdict is correct.",
+  "type": "object",
+  "required": [
+    "claim",
+    "expected",
+    "verdict",
+    "synthetic_only",
+    "receipt_hash"
+  ],
+  "properties": {
+    "claim": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "expected": {
+      "type": "string",
+      "maxLength": 50
+    },
+    "verdict": {
+      "type": "boolean"
+    },
+    "synthetic_only": {
+      "const": true
+    },
+    "receipt_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "ts": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "share_text_fa": {
+      "type": "string"
+    }
+  }
+}
