@@ -1,0 +1,82 @@
+{
+ "skills": [
+  {
+   "id": "skill:eci-verify",
+   "name": "eci-verify",
+   "description": "Verify synthetic claim, receipt hash",
+   "version": "0.1.0",
+   "owner": "Arash Mansourpour",
+   "verifier": "executable_tests",
+   "quarantine": "promotion only after verifier filter",
+   "prev_hash": "GENESIS",
+   "entry_hash": "5ae836e440b891cc46ff879779276a0522cb452727e9b8b50dd2c3b22ef0b894",
+   "signature": {
+    "type": "sha256-hash-chain",
+    "note": "Integrity chain, not identity PKI; Ed25519 signing is a good-first-issue."
+   }
+  },
+  {
+   "id": "skill:bank-recon-sample",
+   "name": "bank-recon-sample",
+   "description": "Synthetic bank reconciliation sample + pilot scope",
+   "version": "0.1.0",
+   "owner": "Arash Mansourpour",
+   "verifier": "executable_tests",
+   "quarantine": "promotion only after verifier filter",
+   "prev_hash": "5ae836e440b891cc46ff879779276a0522cb452727e9b8b50dd2c3b22ef0b894",
+   "entry_hash": "abe0ffbb7d47952bf14e94894fda137c6326b3e077ec886dee6d07ee45c91739",
+   "signature": {
+    "type": "sha256-hash-chain",
+    "note": "Integrity chain, not identity PKI; Ed25519 signing is a good-first-issue."
+   }
+  },
+  {
+   "id": "skill:benchmark-v1",
+   "name": "benchmark-v1",
+   "description": "Fixed-seed 50-task benchmark with cost table",
+   "version": "0.1.0",
+   "owner": "Arash Mansourpour",
+   "verifier": "executable_tests",
+   "quarantine": "promotion only after verifier filter",
+   "prev_hash": "abe0ffbb7d47952bf14e94894fda137c6326b3e077ec886dee6d07ee45c91739",
+   "entry_hash": "9bc39c9f0a6481cce5076d58a38da29c58897b82201d025df8d3acc095fe8434",
+   "signature": {
+    "type": "sha256-hash-chain",
+    "note": "Integrity chain, not identity PKI; Ed25519 signing is a good-first-issue."
+   }
+  },
+  {
+   "id": "skill:n8n-bank-recon",
+   "name": "n8n-bank-recon",
+   "description": "Importable n8n bank-reconciliation workflow template",
+   "version": "0.1.0",
+   "owner": "Arash Mansourpour",
+   "verifier": "executable_tests",
+   "quarantine": "promotion only after verifier filter",
+   "prev_hash": "9bc39c9f0a6481cce5076d58a38da29c58897b82201d025df8d3acc095fe8434",
+   "entry_hash": "a45e602679f7260695b48262a4e255197914782a392e9fc9dc059616a336b3be",
+   "signature": {
+    "type": "sha256-hash-chain",
+    "note": "Integrity chain, not identity PKI; Ed25519 signing is a good-first-issue."
+   }
+  },
+  {
+   "id": "skill:eigentrust-reputation",
+   "name": "eigentrust-reputation",
+   "description": "Receipt-based reputation, seed trust",
+   "version": "0.1.0",
+   "owner": "Arash Mansourpour",
+   "verifier": "executable_tests",
+   "quarantine": "promotion only after verifier filter",
+   "prev_hash": "a45e602679f7260695b48262a4e255197914782a392e9fc9dc059616a336b3be",
+   "entry_hash": "3be654b086f32367552ce5e36976f691ffdf282e9ce83dbe7829bb2a782702fa",
+   "signature": {
+    "type": "sha256-hash-chain",
+    "note": "Integrity chain, not identity PKI; Ed25519 signing is a good-first-issue."
+   }
+  }
+ ],
+ "chain_head": "3be654b086f32367552ce5e36976f691ffdf282e9ce83dbe7829bb2a782702fa",
+ "external_skills_accepted": 0,
+ "kill_criterion": "zero accepted external skill in 30 days"
+}
