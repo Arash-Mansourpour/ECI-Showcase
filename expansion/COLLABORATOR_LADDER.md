@@ -19,3 +19,7 @@ Onboarding:
 - پذیرش مرز اختیار و قانون اساسی
 
 First ring: Maria, Fbro (existing collaborators; no new commitment recorded without their own confirmation).
+
+## Hub terms (probe, staged)
+
+Hub take-rate probe: 5% of settled verified-task payments + a fixed verification/platform fee per verified task (amount staged/TBD). The earlier 20% benchmark was dropped: it kills microtasks. Settled-only, lawful route required; revenue is still 0, so this is a probe, not a promise.
