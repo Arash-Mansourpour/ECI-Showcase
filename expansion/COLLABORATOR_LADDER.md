@@ -22,4 +22,4 @@ First ring: Maria, Fbro (existing collaborators; no new commitment recorded with
 
 ## Hub terms (probe, staged)
 
-Hub take-rate probe: 5% of settled verified-task payments + a fixed verification/platform fee per verified task (amount staged/TBD). The earlier 20% benchmark was dropped: it kills microtasks. Settled-only, lawful route required; revenue is still 0, so this is a probe, not a promise.
+The 5% + fixed-fee figure is a non-binding design probe only. Licensing and contributor contracts are not settled; no payment is promised, and revenue is still 0.

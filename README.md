@@ -13,12 +13,13 @@ ECI's priority is world-class **operational awareness** (a system that knows its
 
 | Surface | Link | Status (2026-12-26) |
 |---|---|---|
-| Public API + MCP | https://eci-verify.arashmpyuyu.workers.dev | v1.4.0, **10 MCP tools**, synthetic-only |
-| Health | [`/health`](https://eci-verify.arashmpyuyu.workers.dev/health) | `ok`, external users 0, revenue 0 |
+| Public API + MCP | https://eci-verify.arashmpyuyu.workers.dev | Read-only health/tool list reported v1.7.0 and **15 tools**; exact deployed source commit is unknown |
+| Health | [`/health`](https://eci-verify.arashmpyuyu.workers.dev/health) | `ok`, external users 0, revenue 0, synthetic-only |
+| Evolution network packet | [`/v1/evolution-network`](https://eci-verify.arashmpyuyu.workers.dev/v1/evolution-network) | Design only: marketplace `false`, 0 external contributors, MCP tool has no input fields |
 | Contribution ladder | [`/v1/ladder`](https://eci-verify.arashmpyuyu.workers.dev/v1/ladder) | bottleneck: first external contributor + first revenue |
 | ECI Shadow packet | [`/v1/shadow`](https://eci-verify.arashmpyuyu.workers.dev/v1/shadow) | receipt + learned rule only |
 | Group-evolving shadow | [`/v1/group`](https://eci-verify.arashmpyuyu.workers.dev/v1/group) | group is the evolution unit |
-| Missions | [`/v1/missions`](https://eci-verify.arashmpyuyu.workers.dev/v1/missions) | baselines published, receipts hash-chained |
+| Missions | [`/v1/missions`](https://eci-verify.arashmpyuyu.workers.dev/v1/missions) | Three synthetic missions listed; live submission/scoring was not checked |
 | Pages | https://arash-mansourpour.github.io/ECI-Showcase/ | live |
 | Discussions | https://github.com/Arash-Mansourpour/ECI-Showcase/discussions | open |
 
@@ -30,7 +31,7 @@ curl -X POST https://eci-verify.arashmpyuyu.workers.dev/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-Sensitive content is refused by design (HTTP 422). Only verified receipts rank; stars and forks weigh **0** — a fork is not a contribution, a verified submission is.
+The tracked source is designed to refuse sensitive content (HTTP 422); current live behavior was not POST-tested. Stars and forks weigh **0**. The live leaderboard was empty on 2026-12-26; this change did not verify an external submission or rank.
 
 ## The system in one picture
 
@@ -75,8 +76,14 @@ Recent measured results (synthetic/internal unless stated; limits included):
 
 1. Read [CONTRIBUTOR_FAST_PATH.md](CONTRIBUTOR_FAST_PATH.md).
 2. Pick a [good first issue](https://github.com/Arash-Mansourpour/ECI-Showcase/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or the open challenge in [issue #25](https://github.com/Arash-Mansourpour/ECI-Showcase/issues/25).
-3. Register an island, run a mission, keep your hash receipt — that receipt, not a star, is your rank.
+3. Run a trusted policy on the local fixed synthetic Arena and keep its report and self-issued receipt.
 4. Challenge our claims with unseen tests; refuting us with evidence is a contribution.
+
+## Open Evolution Network
+
+The first contributor-facing implementation is a local Arena runner and a research packet validator: [network status and gates](OPEN_EVOLUTION_NETWORK.md), [Arena quick start](CONTRIBUTOR_FAST_PATH.md), and [research kit](research/README.md). Code runs on the contributor's device. The public API currently exposes a design packet, not a live capability market or verified discovery registry. There is no public rank, shared compute service, transferable research credential, or automatic private-core update.
+
+The live API health packet reports v1.7.0/15 tools while tracked `worker/worker.js` reports v1.6.0 and has no `evolution_network` handler. The deployed release is not mapped to an exact source commit. Live write/scoring behavior remains unverified.
 
 Researchers in multi-agent systems, evaluation science, Persian NLP, agent protocols (MCP/A2A), and evidence-based AI governance are warmly invited. Contact: Arash Mansourpour on X — [@Ar06968745](https://x.com/Ar06968745).
 

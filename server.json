@@ -1,9 +1,9 @@
 {
  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
  "name": "io.github.Arash-Mansourpour/eci-verify",
- "title": "ECI Public Island Federation",
- "description": "Verify claims, register islands, run public missions, hash-chained receipts. Synthetic data only.",
- "version": "0.2.0",
+ "title": "ECI Verify: exact synthetic arithmetic verifier",
+ "description": "Verify synthetic arithmetic claims with exact rational arithmetic and shareable SHA-256 receipts. MCP over stdio (Python or Rust) and HTTP /mcp when run locally; no fact checking, no sensitive input. Former hosted worker is legacy and pending owner redeploy.",
+ "version": "0.3.0",
  "repository": {
   "url": "https://github.com/Arash-Mansourpour/ECI-Showcase",
   "source": "github"
@@ -12,16 +12,10 @@
   {
    "registryType": "cargo",
    "identifier": "eci-public-federation",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "transport": {
     "type": "stdio"
    }
-  }
- ],
- "remotes": [
-  {
-   "type": "streamable-http",
-   "url": "https://eci-verify.arashmpyuyu.workers.dev/mcp"
   }
  ]
 }

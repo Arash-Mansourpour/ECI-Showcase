@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://eci.example/schemas/eci-contribution-evidence-receipt-v1.json",
+  "title": "ECI Contribution Evidence Receipt (draft)",
+  "description": "A measurable artifact record, not an intelligence score, identity certificate, or claim that a method is true.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "receipt_id", "status", "contributor", "artifact", "evaluation", "independent_review", "limitations"],
+  "properties": {
+    "schema_version": {"const": "eci-contribution-evidence-receipt-v1"},
+    "receipt_id": {"type": "string", "pattern": "^eci-receipt-[a-z0-9-]{3,48}$"},
+    "status": {"enum": ["draft", "computed", "independently_reproduced", "accepted", "rejected"]},
+    "contributor": {
+      "type": "object", "additionalProperties": false,
+      "required": ["public_handle", "identity_verified"],
+      "properties": {
+        "public_handle": {"type": "string", "minLength": 1},
+        "identity_verified": {"const": false}
+      }
+    },
+    "artifact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repository", "commit_sha", "path", "sha256"],
+      "properties": {
+        "repository": {"type": "string", "minLength": 1},
+        "commit_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "evaluation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["suite_id", "suite_sha256", "task_count", "synthetic_only", "baseline_id", "comparisons"],
+      "properties": {
+        "suite_id": {"type": "string", "minLength": 1},
+        "suite_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "task_count": {"type": "integer", "minimum": 1},
+        "synthetic_only": {"type": "boolean"},
+        "baseline_id": {"type": "string", "minLength": 1},
+        "comparisons": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["metric", "unit", "direction", "baseline", "candidate"],
+            "properties": {
+              "metric": {"type": "string", "minLength": 1},
+              "unit": {"type": "string", "minLength": 1},
+              "direction": {"enum": ["higher-is-better", "lower-is-better", "target-is-best"]},
+              "baseline": {"type": "number"},
+              "candidate": {"type": "number"}
+            }
+          }
+        }
+      }
+    },
+    "independent_review": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "reviewer", "receipt_sha256"],
+      "properties": {
+        "status": {"enum": ["not_started", "pending", "replicated", "rejected"]},
+        "reviewer": {"type": ["string", "null"]},
+        "receipt_sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 8}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"enum": ["independently_reproduced", "accepted"]}}, "required": ["status"]},
+      "then": {"properties": {"independent_review": {"properties": {"status": {"const": "replicated"}, "reviewer": {"type": "string", "minLength": 1}, "receipt_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}}}}
+    }
+  ]
+}
