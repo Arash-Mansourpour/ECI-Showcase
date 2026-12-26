@@ -1,0 +1,128 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "ECI Public Island Federation API",
+  "version": "0.1.0",
+  "description": "Synthetic data only. Verified receipts only rank. External users 0, revenue 0 (2026-12-26)."
+ },
+ "paths": {
+  "/health": {
+   "get": {
+    "summary": "health",
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    }
+   }
+  },
+  "/v1/missions": {
+   "get": {
+    "summary": "missions",
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    }
+   }
+  },
+  "/v1/leaderboard": {
+   "get": {
+    "summary": "leaderboard",
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    }
+   }
+  },
+  "/v1/evolution": {
+   "get": {
+    "summary": "evolution ledger",
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    }
+   }
+  },
+  "/v1/islands/validate": {
+   "post": {
+    "summary": "validate card",
+    "responses": {
+     "200": {
+      "description": "ok"
+     },
+     "422": {
+      "description": "sensitive refused, exact cause"
+     }
+    }
+   }
+  },
+  "/v1/islands/register": {
+   "post": {
+    "summary": "register island",
+    "responses": {
+     "200": {
+      "description": "ok"
+     },
+     "422": {
+      "description": "sensitive refused, exact cause"
+     }
+    }
+   }
+  },
+  "/v1/missions/{id}/submit": {
+   "post": {
+    "summary": "submit answers",
+    "responses": {
+     "200": {
+      "description": "ok"
+     },
+     "422": {
+      "description": "sensitive refused, exact cause"
+     }
+    }
+   }
+  },
+  "/v1/verify": {
+   "post": {
+    "summary": "eci_verify",
+    "responses": {
+     "200": {
+      "description": "ok"
+     },
+     "422": {
+      "description": "sensitive refused, exact cause"
+     }
+    }
+   }
+  },
+  "/v1/receipts/verify": {
+   "post": {
+    "summary": "verify receipt",
+    "responses": {
+     "200": {
+      "description": "ok"
+     },
+     "422": {
+      "description": "sensitive refused, exact cause"
+     }
+    }
+   }
+  },
+  "/mcp": {
+   "post": {
+    "summary": "MCP JSON-RPC",
+    "responses": {
+     "200": {
+      "description": "ok"
+     },
+     "422": {
+      "description": "sensitive refused, exact cause"
+     }
+    }
+   }
+  }
+ }
+}
