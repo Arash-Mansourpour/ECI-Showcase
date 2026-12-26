@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ECI Verifier Receipt",
+  "type": "object",
+  "required": ["island", "kind", "payload_hash", "ts",
+               "internal_weight", "receipt_hash"],
+  "properties": {
+    "island": {"type": "string"},
+    "kind": {"type": "string", "description": "e.g. mission:mission-001-verification"},
+    "payload_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "ts": {"type": "integer"},
+    "internal_weight": {"const": 0,
+      "description": "A receipt proves the run happened, not independent evidence"},
+    "receipt_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "additionalProperties": false
+}
