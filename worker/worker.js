@@ -132,6 +132,35 @@ async function shadowReturn(body){
   constitution:SHADOW_CONSTITUTION},201)}
 
 
+// Island migration (Arash X operational idea 2026-12-26): separate island
+// sub-populations group-evolve in isolation; periodically ONLY the best
+// receipt+rule migrates between islands. GEPA evolves prompts cheaply on a
+// Pareto front before any code mutation. Held-out anti-gaming gate:
+// train/held-out hash overlap >0 blocks promotion (contamination).
+const MIGRATION={pattern:"island_migration_periodic",isolation:"each island sub-population group-evolves separately; no raw data, no private core",
+ migration:{period:"per evolution cycle",packet:["receipt_hash","learned_rule","performance","novelty","held_out_commit_hash"],only_best:true,selection:"0.7*performance+0.3*novelty per island"},
+ gepa:{mode:"shadow_cheap_prompt_evolution",pareto_front:true,candidates:[
+  {id:"gepa-a",prompt_rule:"verify claim arithmetic before answering",pareto:["accuracy"]},
+  {id:"gepa-b",prompt_rule:"state exact cause for every unknown",pareto:["exact_cause"]},
+  {id:"gepa-c",prompt_rule:"hash-commit prediction before execution",pareto:["auditability"]},
+  {id:"gepa-d",prompt_rule:"migrate only best receipt+rule, never raw experience",pareto:["migration_safety"]}]},
+ held_out_gate:{commit_before_scoring:true,contamination_check:"train_hashes intersect held_out_hashes must be 0",overlap_blocks_promotion:true,min_unseen_n:20,different_provider_judge_required:true,internal_evidence_weight:0},
+ demo:{synthetic:true,held_out_n:24,no_migration_baseline_best_single:15,with_migration:24,delta:9,contamination_overlap:0,note:"internal synthetic demo; evidence weight 0"},
+ external_islands:0,revenue:0,no_agi_claim:true};
+function migrationOut(pool){const byIsland={};
+ for(const e of pool){const cur=byIsland[e.island_id];if(!cur||parentScore(e)>parentScore(cur))byIsland[e.island_id]=e}
+ return{...MIGRATION,sub_populations:Object.keys(byIsland).length,
+  migration_packet:Object.values(byIsland).map(e=>({island_id:e.island_id,receipt_hash:e.receipt_hash,learned_rule:e.rule,parent_score:parentScore(e)}))}}
+async function migrationSubmit(body){
+ const s=scanSensitive(body);if(s)return err(422,"sensitive_refused:"+s);
+ const train=body?.train_hashes,held=body?.held_out_hashes;
+ if(!Array.isArray(train)||!Array.isArray(held)||!held.length)return err(400,"missing:train_hashes_held_out_hashes_arrays");
+ const heldSet=new Set(held.map(String));const overlap=train.map(String).filter(h=>heldSet.has(h));
+ if(overlap.length)return json({accepted:false,blocked:true,reason:"held_out_contamination",overlap_count:overlap.length,cause_fa:"هم‌پوشانی آموزش و held-out؛ ارتقا مسدود شد"},422);
+ const r=await groupExperience(body);const data=await r.clone().json().catch(()=>({}));
+ if(r.status>=400)return r;
+ return json({accepted:true,contamination_overlap:0,held_out_n:held.length,entry:data.entry,migration:migrationOut(await storeGet("group_pool")||[])},201)}
+
 let KV=null;
 async function storeGet(k){try{if(KV){const v=await KV.get(k);if(v)return JSON.parse(v)}}catch{}return null}
 async function storePut(k,v){try{if(!KV)return "kv_binding_missing";await KV.put(k,JSON.stringify(v));return null}catch(e){return String(e&&e.message||e)}}
@@ -191,6 +220,8 @@ const TOOLS=[
  {name:"leaderboard",description:"Verified-receipts-only leaderboard",inputSchema:{type:"object",properties:{}}},
  {name:"evolution_log",description:"Public hash-chained evolution ledger",inputSchema:{type:"object",properties:{}}},
  {name:"shadow_packet",description:"Self-expanding ECI shadow packet spec and constitution",inputSchema:{type:"object",properties:{}}},
+ {name:"migration_packet",description:"Island migration packet: only best receipt+rule per island, GEPA Pareto candidates, held-out gate",inputSchema:{type:"object",properties:{}}},
+ {name:"migration_submit",description:"Submit island best receipt+rule for migration with held-out contamination check",inputSchema:{type:"object",properties:{island_id:{type:"string"},rule:{type:"string"},receipt_hash:{type:"string"},performance:{type:"number"},novelty:{type:"number"},train_hashes:{type:"array"},held_out_hashes:{type:"array"}},required:["island_id","rule","receipt_hash","train_hashes","held_out_hashes"]}},
  {name:"shadow_return",description:"Return only receipt fields + learned rule from an island shadow; neuroplasticity path weight and spawn gate",inputSchema:{type:"object",properties:{island_id:{type:"string"},mission_id:{type:"string"},score:{type:"integer"},n:{type:"integer"},learned_rule:{type:"string"},prediction_hash:{type:"string"},judge:{type:"object"}},required:["island_id","mission_id","score","n","learned_rule","prediction_hash"]}}];
 async function callTool(name,args){
  const s=scanSensitive(args||{});if(s)return err(422,"sensitive_refused:"+s);
@@ -213,6 +244,8 @@ async function callTool(name,args){
   case "leaderboard":return json(await leaderboard());
   case "evolution_log":return json(await evolution());
   case "shadow_packet":return json(shadowPacket());
+  case "migration_packet":return json(migrationOut(await storeGet("group_pool")||[]));
+  case "migration_submit":return migrationSubmit(args||{});
   case "shadow_return":return shadowReturn(args||{});
   default:return err(404,"tool_not_found:"+name)}}
 export default{async fetch(req,env){KV=env.ECI_KV||null;
@@ -221,11 +254,12 @@ export default{async fetch(req,env){KV=env.ECI_KV||null;
  let cnt=0;try{const c=await caches.default.match(bucket);if(c)cnt=parseInt(await c.text()||"0")}catch{}
  if(cnt>=60)return json({error:"rate_limited",cause:"60 requests/hour"},429);
  try{await caches.default.put(bucket,new Response(String(cnt+1),{headers:{"cache-control":"max-age=3700"}}))}catch{}
- if(u.pathname==="/health"||u.pathname==="/v1/health")return json({ok:true,status:"ok",service:"eci-public-api-mcp",version:"1.4.0",tools:TOOLS.map(t=>t.name),external_users:(await storeGet("islands_count"))||0,revenue:0,synthetic_only:true,group_evolving:"/v1/group",shadow:"/v1/shadow",awareness_autonomy_priority:true});
+ if(u.pathname==="/health"||u.pathname==="/v1/health")return json({ok:true,status:"ok",service:"eci-public-api-mcp",version:"1.5.0",tools:TOOLS.map(t=>t.name),external_users:(await storeGet("islands_count"))||0,revenue:0,synthetic_only:true,group_evolving:"/v1/group",shadow:"/v1/shadow",migration:"/v1/migration",awareness_autonomy_priority:true});
  if(u.pathname==="/missions"||u.pathname==="/v1/missions")return json({missions:await missionsOut()});
  if(u.pathname==="/v1/ladder"||u.pathname==="/ladder")return json({...ladderOut(),group_evolving:GROUP});
  if(u.pathname==="/v1/group"||u.pathname==="/group")return json(groupOut(await storeGet("group_pool")||[]));
  if(u.pathname==="/v1/shadow"||u.pathname==="/shadow")return json(shadowPacket());
+ if(u.pathname==="/v1/migration"||u.pathname==="/migration")return json(migrationOut(await storeGet("group_pool")||[]));
  if(u.pathname==="/v1/group/pool")return json({pool:await storeGet("group_pool")||[],group:groupOut(await storeGet("group_pool")||[])});
  if(u.pathname==="/leaderboard"||u.pathname==="/v1/leaderboard")return json(await leaderboard());
  if(u.pathname==="/v1/evolution"||u.pathname==="/evolution")return json(await evolution());
@@ -237,13 +271,14 @@ export default{async fetch(req,env){KV=env.ECI_KV||null;
  if(u.pathname==="/v1/receipts/verify"&&req.method==="POST")return verifyReceipt(body);
  if(u.pathname==="/v1/group/experience"&&req.method==="POST")return groupExperience(body);
  if(u.pathname==="/v1/shadow/return"&&req.method==="POST")return shadowReturn(body);
+ if(u.pathname==="/v1/migration/submit"&&req.method==="POST")return migrationSubmit(body);
  const sm=u.pathname.match(/^\/v1\/missions\/([^/]+)\/submit$/);
  if(sm&&req.method==="POST")return submitMission(decodeURIComponent(sm[1]),body);
  if(u.pathname==="/mcp"&&req.method==="POST"){
   const rpc=(result)=>json({jsonrpc:"2.0",id:body.id??null,result});
   const text=async(p)=>{const r=await p;const t=await r.text();
    return rpc({content:[{type:"text",text:t}],isError:r.status>=400})};
-  if(body.method==="initialize")return rpc({protocolVersion:"2024-11-05",serverInfo:{name:"eci-verify",version:"1.4.0"},capabilities:{tools:{},resources:{},prompts:{}}});
+  if(body.method==="initialize")return rpc({protocolVersion:"2024-11-05",serverInfo:{name:"eci-verify",version:"1.5.0"},capabilities:{tools:{},resources:{},prompts:{}}});
   if(body.method==="notifications/initialized")return new Response(null,{status:202});
   if(body.method==="ping")return rpc({});
   if(body.method==="tools/list")return rpc({tools:TOOLS});
@@ -251,13 +286,13 @@ export default{async fetch(req,env){KV=env.ECI_KV||null;
   if(body.method==="resources/list")return rpc({resources:[
    {uri:"eci://missions",name:"Missions",mimeType:"application/json"},
    {uri:"eci://leaderboard",name:"Leaderboard",mimeType:"application/json"},
-   {uri:"eci://evolution",name:"Evolution ledger",mimeType:"application/json"},{uri:"eci://ladder",name:"Contribution ladder",mimeType:"application/json"},{uri:"eci://group",name:"Group-evolving shadow",mimeType:"application/json"},{uri:"eci://shadow",name:"Self-expanding shadow packet",mimeType:"application/json"}]});
+   {uri:"eci://evolution",name:"Evolution ledger",mimeType:"application/json"},{uri:"eci://ladder",name:"Contribution ladder",mimeType:"application/json"},{uri:"eci://group",name:"Group-evolving shadow",mimeType:"application/json"},{uri:"eci://shadow",name:"Self-expanding shadow packet",mimeType:"application/json"},{uri:"eci://migration",name:"Island migration",mimeType:"application/json"}]});
   if(body.method==="resources/read"){const uri=body.params?.uri;
-   const data=uri==="eci://missions"?{missions:await missionsOut()}:uri==="eci://leaderboard"?await leaderboard():uri==="eci://evolution"?await evolution():uri==="eci://ladder"?ladderOut():uri==="eci://group"?groupOut(await storeGet("group_pool")||[]):uri==="eci://shadow"?shadowPacket():null;
+   const data=uri==="eci://missions"?{missions:await missionsOut()}:uri==="eci://leaderboard"?await leaderboard():uri==="eci://evolution"?await evolution():uri==="eci://ladder"?ladderOut():uri==="eci://group"?groupOut(await storeGet("group_pool")||[]):uri==="eci://shadow"?shadowPacket():uri==="eci://migration"?migrationOut(await storeGet("group_pool")||[]):null;
    if(!data)return json({jsonrpc:"2.0",id:body.id??null,error:{code:-32602,message:"resource_not_found"}},404);
    return rpc({contents:[{uri,mimeType:"application/json",text:JSON.stringify(data)}]})}
   if(body.method==="prompts/list")return rpc({prompts:[{name:"join_federation",description:"How to join the public island federation"}]});
   if(body.method==="prompts/get")return rpc({messages:[{role:"user",content:{type:"text",text:"Register your island card, list missions, submit synthetic answers, keep your receipt. Verified receipts only rank; stars weight 0."}}]});
   return json({jsonrpc:"2.0",id:body.id??null,error:{code:-32601,message:"method not found"}},404)}
- return json({error:"not_found",routes:["/health","/v1/missions","/v1/islands/validate","/v1/islands/register","/v1/missions/{id}/submit","/v1/verify","/v1/receipts/verify","/v1/leaderboard","/v1/evolution","/v1/ladder","/v1/group","/v1/group/pool","/v1/group/experience","/v1/shadow","/v1/shadow/return","/mcp"]},404);
+ return json({error:"not_found",routes:["/health","/v1/missions","/v1/islands/validate","/v1/islands/register","/v1/missions/{id}/submit","/v1/verify","/v1/receipts/verify","/v1/leaderboard","/v1/evolution","/v1/ladder","/v1/group","/v1/group/pool","/v1/group/experience","/v1/shadow","/v1/shadow/return","/v1/migration","/v1/migration/submit","/mcp"]},404);
 }}
