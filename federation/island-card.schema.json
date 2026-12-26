@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ECI Public Island Card",
+  "type": "object",
+  "required": ["island_id", "owner", "specialist", "qd_cell",
+               "fingerprint", "sandbox_default_deny", "synthetic_only",
+               "constitution_ack"],
+  "properties": {
+    "island_id": {"type": "string", "pattern": "^[a-z0-9-]{1,48}$"},
+    "owner": {"type": "string", "minLength": 1},
+    "specialist": {"type": "string", "minLength": 1},
+    "qd_cell": {"enum": ["verification", "coding", "commercial",
+                          "collective-intelligence", "memory",
+                          "autonomous-decision"]},
+    "fingerprint": {"type": "string", "minLength": 1,
+                    "description": "Anti-Sybil: one island per fingerprint"},
+    "sandbox_default_deny": {"const": true},
+    "synthetic_only": {"const": true},
+    "constitution_ack": {"const": true}
+  },
+  "additionalProperties": false
+}
