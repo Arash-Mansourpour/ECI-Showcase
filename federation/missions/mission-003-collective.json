@@ -1,0 +1,4 @@
+{"id": "mission-003-collective", "qd_cell": "collective-intelligence",
+ "seed": 20261228, "n": 20, "baseline": "accept-all",
+ "baseline_correct": 12,
+ "verifier_commit": "96ed8e4ce47f7bba441c1f533f60a0674c3805afeecfa5982247b850cdabc9c9"}
