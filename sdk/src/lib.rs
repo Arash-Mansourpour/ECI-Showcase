@@ -1,4 +1,5 @@
 //! ECI isolated sandbox SDK demo. Synthetic data only; no private core access.
+pub mod federation;
 
 /// A verifier receipt for one synthetic task.
 #[derive(Debug, Clone, PartialEq, Eq)]
