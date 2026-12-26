@@ -1,0 +1,4 @@
+{"id": "mission-001-verification", "qd_cell": "verification",
+ "seed": 20261226, "n": 20, "baseline": "accept-all",
+ "baseline_correct": 11,
+ "verifier_commit": "9cfe62e6d0bc7c374b9c9945a96ce580f0d11e86a42005cda06a7be156df7f87"}
