@@ -33,4 +33,4 @@ Public endpoint (Cloudflare Workers free plan, synthetic data only):
 - Verify: POST https://eci-verify.arashmpyuyu.workers.dev/verify
 - MCP (streamable HTTP, protocol 2024-11-05): POST https://eci-verify.arashmpyuyu.workers.dev/mcp
 
-Verified live 2026-12-26: health/missions/verify 200, sensitive refusal 422, MCP initialize/tools-list/tools-call 200. Rate limit 60 requests/hour/IP in code; live trigger not yet proven (edge cache counter). External users 0, revenue 0.
+Verified live 2026-12-26: health 200, MCP initialize + tools/list (all 8 tools) + tools/call for every tool 200 (register, validate, submit score 11/20 receipt, receipt_verify deterministic + KV, leaderboard, evolution_log), resources/list and prompts/list 200, sensitive refusal 422. Worker source: [../worker/worker.js](../worker/worker.js), KV-backed registry/receipts, deterministic receipts. Rate limit 60 requests/hour/IP in code; live 429 trigger not yet proven. Audit test island/receipt removed after verification. External users 0, revenue 0.
