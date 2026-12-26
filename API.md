@@ -30,5 +30,4 @@ Machine-readable spec: [api/openapi.json](api/openapi.json).
 MCP details: [mcp/README.md](mcp/README.md).
 
 Honest state (2026-12-26): external users 0, revenue 0. A hosted public
-endpoint is not claimed until one is verified live; see mcp/README.md
-for the one-step activation packet.
+Live public endpoint: https://eci-verify.arashmpyuyu.workers.dev (verified 2026-12-26, synthetic only).
