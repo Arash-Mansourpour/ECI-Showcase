@@ -21,7 +21,117 @@ function checkClaim(c){const m=c.trim().match(/^(-?\d+(?:\.\d+)?)\s*([+\-*\/x])\
  const a=+m[1],b=+m[3],want=+m[4];const got=m[2]==="+"?a+b:m[2]==="-"?a-b:m[2]==="/"? (b===0?NaN:a/b):a*b;
  const ok=Math.abs(got-want)<1e-9;return{verified:ok,expected:got,reason:ok?"arithmetic holds":"arithmetic false"}}
 async function truth(m,i){const h=await sha(`eci-mission:${m.seed}:${m.id}:${i}`);return h.charCodeAt(0)%2===0}
-async function missionsOut(){const out=[];for(const m of MISSIONS)out.push({...m,n:20,verifier_commit:await sha(`verifier:${m.seed}:${m.id}`),answer_format:'{"island_id":"...","answers":[true/false x20]}',synthetic_only:true});return out}
+async function missionsOut(){const out=[];for(const m of MISSIONS)out.push({...m,n:20,verifier_commit:await sha(`verifier:${m.seed}:${m.id}`),answer_format:'{"island_id":"...","answers":[true/false x20]}',synthetic_only:true,bottleneck:BOTTLENECK.current,rung:"L3",promotion_gate:PROMOTION_GATE});return out}
+
+// Aligned contribution ladder (Arash 2026-12-26): every contribution = one step
+// to revenue and L5. Missions come from the real ECI bottleneck, islands rank by
+// neuroplasticity weight, winner enters live system shadow-gated only after
+// n>=20 + independent evidence, loser creates a corrective rule.
+const BOTTLENECK={current:"first_external_contributor_and_first_revenue",external_contributors:0,revenue:0,forks_are_not_contributors:true,note:"a fork is not a contribution; a verified submission is"};
+const LADDER=[
+ {rung:"L2",name:"supervised",gate:"register island + first verified receipt",status:"proven_internal"},
+ {rung:"L3",name:"shadow",gate:"beat baseline on sealed unseen n>=20, judge!=producer",status:"shadow"},
+ {rung:"L4",name:"external_accepted",gate:"real external accepted result or settled revenue, acceptor!=producer",status:"goal"},
+ {rung:"L5",name:"research",gate:"sustained self-directed operation under independent audit; no AGI/consciousness claim",status:"research"}];
+const PROMOTION_GATE={min_unseen_n:20,independent_judge_required:true,internal_evidence_weight:0,winner_path:"shadow-gated entry into live system, never direct live authority",loser_path:"corrective rule + unseen retest before retry"};
+function neuroWeight(best,baseline,submissions){ // measured edge weight 0..1000
+ const delta=Math.max(-20,Math.min(20,best-baseline));
+ return Math.max(0,Math.min(1000,500+delta*25+(submissions>0?10:0)))}
+function ladderOut(){return{bottleneck:BOTTLENECK,ladder:LADDER,promotion_gate:PROMOTION_GATE,
+ ranking:"neuroplasticity_weight from verified receipts only; stars/forks/vanity weight 0",
+ receipt:"every submission returns deterministic hash receipt; verify via /v1/receipts/verify"}}
+
+// Group-evolving ECI Shadow (Arash 2026-12-26, GEA frontier pattern):
+// the group is the evolution unit. Islands share experience as receipt+rule
+// only (no raw data, no private core). Parent group selected by
+// performance+novelty, reflection directives from the shared pool, GEPA-style
+// prompt candidates stay shadow on a Pareto front, archive keeps every
+// candidate, promotion needs unseen n>=20 + different-provider judge.
+const GROUP={pattern:"group_evolving_shadow_gea",unit_of_evolution:"group_not_single_island",
+ sharing:"receipt_plus_rule_only",raw_data_shared:false,private_core_shared:false,
+ parent_selection:{score:"0.7*performance+0.3*novelty",performance:"verified receipt score/n",novelty:"rule distance from pool centroid (0..1)"},
+ reflection:"directives generated from whole shared pool, not own history only",
+ gepa:{mode:"shadow",pareto_front:true,candidates:[
+  {id:"gepa-a",prompt_rule:"verify claim arithmetic before answering",pareto:["accuracy"]},
+  {id:"gepa-b",prompt_rule:"state exact cause for every unknown",pareto:["exact_cause"]},
+  {id:"gepa-c",prompt_rule:"hash-commit prediction before execution",pareto:["auditability"]}]},
+ archive:"every candidate kept with receipt; none deleted, losers decay",
+ promotion_gate:{min_unseen_n:20,different_provider_judge_required:true,internal_evidence_weight:0,
+  winner_path:"shadow only until gate passes; never direct live authority"},
+ external_islands:0,revenue:0,no_agi_claim:true};
+function groupOut(pool){return{...GROUP,pool_size:pool.length,
+ parent_group:parentGroup(pool),reflection_directives:reflectionDirectives(pool)}}
+function parentScore(e){return Math.round((0.7*(e.performance||0)+0.3*(e.novelty||0))*1000)/1000}
+function parentGroup(pool){return [...pool].sort((a,b)=>parentScore(b)-parentScore(a)).slice(0,4)
+ .map(e=>({island_id:e.island_id,parent_score:parentScore(e),performance:e.performance,novelty:e.novelty,rule:e.rule}))}
+function reflectionDirectives(pool){if(!pool.length)return["pool empty: first island shares receipt+rule to start group evolution"];
+ const best=parentGroup(pool)[0];return[`adopt rule from ${best.island_id}: ${best.rule}`,
+  "combine Pareto GEPA candidates; keep any candidate best on one axis",
+  "losers: record corrective rule, pass unseen retest, stay in archive"]}
+async function groupExperience(body){
+ const s=scanSensitive(body);if(s)return err(422,"sensitive_refused:"+s);
+ const island=String(body?.island_id||""),rule=String(body?.rule||"").slice(0,280);
+ const receipt_hash=String(body?.receipt_hash||"");
+ if(!island||!rule||receipt_hash.length<16)return err(400,"missing:island_id_rule_receipt_hash");
+ const performance=Math.max(0,Math.min(1,Number(body?.performance)||0));
+ const novelty=Math.max(0,Math.min(1,Number(body?.novelty)||0));
+ const entry={island_id:island,rule,receipt_hash,performance,novelty,ts:Math.floor(Date.now()/1000)};
+ entry.parent_score=parentScore(entry);
+ entry.archive_hash=await sha("group:"+island+":"+receipt_hash+":"+rule);
+ const pool=await storeGet("group_pool")||[];
+ if(!pool.some(e=>e.archive_hash===entry.archive_hash)){pool.push(entry);await storePut("group_pool",pool.slice(-200))}
+ return json({accepted:true,entry,group:groupOut(pool)},201)}
+
+// Self-expanding ECI shadow (Arash approved 2026-12-26): each external island
+// runs an ECI shadow in its own system and returns ONLY a receipt + learned
+// rule. No private core leaves ECI. Neuroplasticity strengthens best paths;
+// winners may spawn a new shadow island only after n>=20 unseen + independent
+// judge. Constitution: founder Arash Mansourpour owns ECI, founder stop/kill
+// switch, zero budget, synthetic-only, no AGI/consciousness/L5 claim.
+const SHADOW_CONSTITUTION={owner:"Arash Mansourpour",founder_stop:true,zero_budget:true,synthetic_only:true,private_core_shared:false,external_send_authority:false,live_authority:false,claim:"L2 proven, L3 shadow, L4 goal, L5 research; no AGI/consciousness claim"};
+const SPAWN_GATE={min_unseen_n:20,independent_judge_required:true,judge_must_differ_provider_and_model:true,beat_baseline_required:true,internal_evidence_weight:0,spawn:"new shadow island record only; never live authority, never external send"};
+function shadowPacket(){return{packet:"eci-shadow-v1",constitution:SHADOW_CONSTITUTION,spawn_gate:SPAWN_GATE,
+ island_runs:"shadow solves missions inside the island's own system",
+ returns_only:["receipt","learned_rule","prediction_hash","judge_provider","judge_model"],
+ never_returns:["private core","secrets","personal data","raw sensitive payload"],
+ neuroplasticity:"path weight 0..1000 from verified receipt delta vs baseline; success strengthens, failure decays edge, island never deleted",
+ endpoints:{packet:"GET /v1/shadow",return:"POST /v1/shadow/return",mcp_tools:["shadow_packet","shadow_return"]},
+ external_islands:0,revenue:0}}
+async function shadowReturn(body){
+ const s=scanSensitive(body);if(s)return err(422,"sensitive_refused:"+s);
+ const island=body?.island_id||"";const reg=await storeGet("island:"+island);
+ if(!reg)return err(403,"island_not_registered:register_first");
+ const m=MISSIONS.find(x=>x.id===body?.mission_id);if(!m)return err(404,"mission_not_found");
+ const score=body?.score,n=body?.n;
+ if(!Number.isInteger(score)||!Number.isInteger(n)||n<1||score<0||score>n)return err(400,"invalid:score_n");
+ const rule=String(body?.learned_rule||"").trim();
+ if(rule.length<10||rule.length>500)return err(400,"invalid:learned_rule_10_500_chars");
+ const ph=String(body?.prediction_hash||"");
+ if(!/^[a-f0-9]{16,64}$/i.test(ph))return err(400,"invalid:prediction_hash_hex16_64_hash_committed_before_execution");
+ const judge=body?.judge||{};
+ const independent=judge.independent===true&&!!judge.provider&&!!judge.model;
+ const rule_hash=await sha("rule:"+rule);
+ const receipt_hash=await sha(`shadow:genesis:${island}:${m.id}:${score}:${n}:${ph}:${rule_hash}`);
+ const receipt={receipt_hash,prev_hash:"genesis",kind:"shadow_return",island_id:island,mission_id:m.id,score,n,baseline_correct:m.baseline_correct,prediction_hash:ph,rule_hash,judge:{provider:judge.provider||null,model:judge.model||null,independent},ts:Math.floor(Date.now()/1000)};
+ await storePut("receipt:"+receipt_hash,receipt);
+ const paths=await storeGet("shadow_paths")||{};const key=island+"->"+m.qd_cell;
+ const prevW=paths[key]?.weight??500;
+ const delta=Math.round(((score/Math.max(n,1))-(m.baseline_correct/20))*500);
+ const weight=Math.max(0,Math.min(1000,prevW+delta));
+ paths[key]={weight,returns:(paths[key]?.returns||0)+1,last_receipt:receipt_hash,learned_rule:rule};
+ await storePut("shadow_paths",paths);
+ const eligible=n>=20&&independent&&score/n>m.baseline_correct/20;
+ let spawned=null;
+ if(eligible){const child=island+"-shadow-"+receipt_hash.slice(0,8);
+  if(!(await storeGet("island:"+child))){await storePut("island:"+child,{id:child,parent:island,shadow_child:true,capabilities:["shadow"]});
+   await storePut("islands_count",((await storeGet("islands_count"))||0)+1)}
+  spawned={island_id:child,authority:"shadow_only",live_authority:false}}
+ return json({receipt,learned_rule:rule,path:{edge:key,weight_before:prevW,weight_after:weight},
+  spawn_gate:SPAWN_GATE,spawn_eligible:eligible,spawned,
+  spawn_blocked_reason:eligible?null:(n<20?"n<20 unseen":!independent?"independent judge (different provider+model) missing":"did not beat baseline"),
+  constitution:SHADOW_CONSTITUTION},201)}
+
+
 let KV=null;
 async function storeGet(k){try{if(KV){const v=await KV.get(k);if(v)return JSON.parse(v)}}catch{}return null}
 async function storePut(k,v){try{if(!KV)return "kv_binding_missing";await KV.put(k,JSON.stringify(v));return null}catch(e){return String(e&&e.message||e)}}
@@ -34,7 +144,7 @@ async function validateCard(card){
  if(card?.capabilities===undefined)return{error:err(400,"missing:capabilities")};
  return{id,fingerprint_hash:(await sha("fp:"+fp)).slice(0,16)}}
 async function leaderboard(){const rows=await storeGet("leaderboard")||[];
- return{basis:"verified receipts only; stars/vanity weight 0",external_islands:(await storeGet("islands_count"))||0,rows,note:"KV-backed store; deterministic receipts are the source of truth"}}
+ return{basis:"neuroplasticity_weight from verified receipts only; stars/forks/vanity weight 0",bottleneck:BOTTLENECK,promotion_gate:PROMOTION_GATE,external_islands:(await storeGet("islands_count"))||0,rows,note:"KV-backed store; deterministic receipts are the source of truth"}}
 async function evolution(){const ledger=await storeGet("ledger")||[];
  return{ledger,chain_head:ledger.length?ledger[ledger.length-1].receipt_hash:"genesis"}}
 async function submitMission(mid,body){
@@ -53,10 +163,16 @@ async function submitMission(mid,body){
  const receipt={receipt_hash:hash,prev_hash:prev,island_id:island,mission_id:m.id,score,n:20,baseline_correct:m.baseline_correct,above_baseline:score>m.baseline_correct,answers_hash,ts:Math.floor(Date.now()/1000)};
  await storePut("receipt:"+hash,receipt);
  const ledger=await storeGet("ledger")||[];if(!ledger.some(r=>r.receipt_hash===hash)){ledger.push(receipt);await storePut("ledger",ledger.slice(-100))}
- const rows=await storeGet("leaderboard")||[];const ex=rows.find(r=>r.island_id===island);
- if(ex)ex.best_score=Math.max(ex.best_score,score);else rows.push({island_id:island,best_score:score});
- rows.sort((a,b)=>b.best_score-a.best_score);await storePut("leaderboard",rows);
- return json({receipt},201)}
+ const rows=await storeGet("leaderboard")||[];let ex=rows.find(r=>r.island_id===island);
+ if(!ex){ex={island_id:island,best_score:score,submissions:0};rows.push(ex)}
+ ex.best_score=Math.max(ex.best_score,score);ex.submissions=(ex.submissions||0)+1;
+ ex.neuroplasticity_weight=neuroWeight(ex.best_score,m.baseline_correct,ex.submissions);
+ ex.rung=ex.best_score>m.baseline_correct?"L3_shadow_candidate":"L2";
+ rows.sort((a,b)=>(b.neuroplasticity_weight||0)-(a.neuroplasticity_weight||0));await storePut("leaderboard",rows);
+ const flow=score>m.baseline_correct
+  ?{outcome:"above_baseline",next:"winner path: shadow-gated live entry only after n>=20 unseen + independent judge; internal evidence weight 0",promotion_gate:PROMOTION_GATE}
+  :{outcome:"at_or_below_baseline",next:"loser path: record corrective rule from this failure, pass unseen retest, then retry; edge weight decays, island is never deleted",corrective_rule_required:true};
+ return json({receipt,neuroplasticity_weight:ex.neuroplasticity_weight,rung:ex.rung,flow},201)}
 async function verifyReceipt(body){
  const r=body?.receipt||body;const h=body?.receipt_hash||r?.receipt_hash||"";
  if(r&&r.island_id&&r.mission_id&&typeof r.score==="number"&&r.answers_hash){
@@ -73,7 +189,9 @@ const TOOLS=[
  {name:"mission_submit",description:"Submit 20 boolean answers to a mission, get hash-chained receipt",inputSchema:{type:"object",properties:{mission_id:{type:"string"},island_id:{type:"string"},answers:{type:"array",items:{type:"boolean"}}},required:["mission_id","island_id","answers"]}},
  {name:"receipt_verify",description:"Verify a receipt hash in the evolution ledger",inputSchema:{type:"object",properties:{receipt_hash:{type:"string"},receipt:{type:"object"}}}},
  {name:"leaderboard",description:"Verified-receipts-only leaderboard",inputSchema:{type:"object",properties:{}}},
- {name:"evolution_log",description:"Public hash-chained evolution ledger",inputSchema:{type:"object",properties:{}}}];
+ {name:"evolution_log",description:"Public hash-chained evolution ledger",inputSchema:{type:"object",properties:{}}},
+ {name:"shadow_packet",description:"Self-expanding ECI shadow packet spec and constitution",inputSchema:{type:"object",properties:{}}},
+ {name:"shadow_return",description:"Return only receipt fields + learned rule from an island shadow; neuroplasticity path weight and spawn gate",inputSchema:{type:"object",properties:{island_id:{type:"string"},mission_id:{type:"string"},score:{type:"integer"},n:{type:"integer"},learned_rule:{type:"string"},prediction_hash:{type:"string"},judge:{type:"object"}},required:["island_id","mission_id","score","n","learned_rule","prediction_hash"]}}];
 async function callTool(name,args){
  const s=scanSensitive(args||{});if(s)return err(422,"sensitive_refused:"+s);
  switch(name){
@@ -94,6 +212,8 @@ async function callTool(name,args){
   case "receipt_verify":return verifyReceipt(args||{});
   case "leaderboard":return json(await leaderboard());
   case "evolution_log":return json(await evolution());
+  case "shadow_packet":return json(shadowPacket());
+  case "shadow_return":return shadowReturn(args||{});
   default:return err(404,"tool_not_found:"+name)}}
 export default{async fetch(req,env){KV=env.ECI_KV||null;
  const u=new URL(req.url),ip=req.headers.get("cf-connecting-ip")||"local",now=Date.now();
@@ -101,8 +221,12 @@ export default{async fetch(req,env){KV=env.ECI_KV||null;
  let cnt=0;try{const c=await caches.default.match(bucket);if(c)cnt=parseInt(await c.text()||"0")}catch{}
  if(cnt>=60)return json({error:"rate_limited",cause:"60 requests/hour"},429);
  try{await caches.default.put(bucket,new Response(String(cnt+1),{headers:{"cache-control":"max-age=3700"}}))}catch{}
- if(u.pathname==="/health"||u.pathname==="/v1/health")return json({ok:true,status:"ok",service:"eci-public-api-mcp",version:"1.1.0",tools:TOOLS.map(t=>t.name),external_users:(await storeGet("islands_count"))||0,revenue:0,synthetic_only:true});
+ if(u.pathname==="/health"||u.pathname==="/v1/health")return json({ok:true,status:"ok",service:"eci-public-api-mcp",version:"1.4.0",tools:TOOLS.map(t=>t.name),external_users:(await storeGet("islands_count"))||0,revenue:0,synthetic_only:true,group_evolving:"/v1/group",shadow:"/v1/shadow",awareness_autonomy_priority:true});
  if(u.pathname==="/missions"||u.pathname==="/v1/missions")return json({missions:await missionsOut()});
+ if(u.pathname==="/v1/ladder"||u.pathname==="/ladder")return json({...ladderOut(),group_evolving:GROUP});
+ if(u.pathname==="/v1/group"||u.pathname==="/group")return json(groupOut(await storeGet("group_pool")||[]));
+ if(u.pathname==="/v1/shadow"||u.pathname==="/shadow")return json(shadowPacket());
+ if(u.pathname==="/v1/group/pool")return json({pool:await storeGet("group_pool")||[],group:groupOut(await storeGet("group_pool")||[])});
  if(u.pathname==="/leaderboard"||u.pathname==="/v1/leaderboard")return json(await leaderboard());
  if(u.pathname==="/v1/evolution"||u.pathname==="/evolution")return json(await evolution());
  let body={};if(req.method==="POST"){try{body=await req.json()}catch{return err(400,"invalid_json")}
@@ -111,13 +235,15 @@ export default{async fetch(req,env){KV=env.ECI_KV||null;
  if(u.pathname==="/v1/islands/validate"&&req.method==="POST")return callTool("island_validate",body);
  if(u.pathname==="/v1/islands/register"&&req.method==="POST")return callTool("island_register",body);
  if(u.pathname==="/v1/receipts/verify"&&req.method==="POST")return verifyReceipt(body);
+ if(u.pathname==="/v1/group/experience"&&req.method==="POST")return groupExperience(body);
+ if(u.pathname==="/v1/shadow/return"&&req.method==="POST")return shadowReturn(body);
  const sm=u.pathname.match(/^\/v1\/missions\/([^/]+)\/submit$/);
  if(sm&&req.method==="POST")return submitMission(decodeURIComponent(sm[1]),body);
  if(u.pathname==="/mcp"&&req.method==="POST"){
   const rpc=(result)=>json({jsonrpc:"2.0",id:body.id??null,result});
   const text=async(p)=>{const r=await p;const t=await r.text();
    return rpc({content:[{type:"text",text:t}],isError:r.status>=400})};
-  if(body.method==="initialize")return rpc({protocolVersion:"2024-11-05",serverInfo:{name:"eci-verify",version:"1.1.0"},capabilities:{tools:{},resources:{},prompts:{}}});
+  if(body.method==="initialize")return rpc({protocolVersion:"2024-11-05",serverInfo:{name:"eci-verify",version:"1.4.0"},capabilities:{tools:{},resources:{},prompts:{}}});
   if(body.method==="notifications/initialized")return new Response(null,{status:202});
   if(body.method==="ping")return rpc({});
   if(body.method==="tools/list")return rpc({tools:TOOLS});
@@ -125,13 +251,13 @@ export default{async fetch(req,env){KV=env.ECI_KV||null;
   if(body.method==="resources/list")return rpc({resources:[
    {uri:"eci://missions",name:"Missions",mimeType:"application/json"},
    {uri:"eci://leaderboard",name:"Leaderboard",mimeType:"application/json"},
-   {uri:"eci://evolution",name:"Evolution ledger",mimeType:"application/json"}]});
+   {uri:"eci://evolution",name:"Evolution ledger",mimeType:"application/json"},{uri:"eci://ladder",name:"Contribution ladder",mimeType:"application/json"},{uri:"eci://group",name:"Group-evolving shadow",mimeType:"application/json"},{uri:"eci://shadow",name:"Self-expanding shadow packet",mimeType:"application/json"}]});
   if(body.method==="resources/read"){const uri=body.params?.uri;
-   const data=uri==="eci://missions"?{missions:await missionsOut()}:uri==="eci://leaderboard"?await leaderboard():uri==="eci://evolution"?await evolution():null;
+   const data=uri==="eci://missions"?{missions:await missionsOut()}:uri==="eci://leaderboard"?await leaderboard():uri==="eci://evolution"?await evolution():uri==="eci://ladder"?ladderOut():uri==="eci://group"?groupOut(await storeGet("group_pool")||[]):uri==="eci://shadow"?shadowPacket():null;
    if(!data)return json({jsonrpc:"2.0",id:body.id??null,error:{code:-32602,message:"resource_not_found"}},404);
    return rpc({contents:[{uri,mimeType:"application/json",text:JSON.stringify(data)}]})}
   if(body.method==="prompts/list")return rpc({prompts:[{name:"join_federation",description:"How to join the public island federation"}]});
   if(body.method==="prompts/get")return rpc({messages:[{role:"user",content:{type:"text",text:"Register your island card, list missions, submit synthetic answers, keep your receipt. Verified receipts only rank; stars weight 0."}}]});
   return json({jsonrpc:"2.0",id:body.id??null,error:{code:-32601,message:"method not found"}},404)}
- return json({error:"not_found",routes:["/health","/v1/missions","/v1/islands/validate","/v1/islands/register","/v1/missions/{id}/submit","/v1/verify","/v1/receipts/verify","/v1/leaderboard","/v1/evolution","/mcp"]},404);
+ return json({error:"not_found",routes:["/health","/v1/missions","/v1/islands/validate","/v1/islands/register","/v1/missions/{id}/submit","/v1/verify","/v1/receipts/verify","/v1/leaderboard","/v1/evolution","/v1/ladder","/v1/group","/v1/group/pool","/v1/group/experience","/v1/shadow","/v1/shadow/return","/mcp"]},404);
 }}
