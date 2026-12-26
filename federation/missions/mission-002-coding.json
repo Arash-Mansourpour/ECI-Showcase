@@ -1,0 +1,4 @@
+{"id": "mission-002-coding", "qd_cell": "coding",
+ "seed": 20261227, "n": 20, "baseline": "accept-all",
+ "baseline_correct": 11,
+ "verifier_commit": "8cf3e01e88d8de08d3b9eb092c8293cce83b6123e026b11948edfc02723e9600"}
