@@ -80,6 +80,16 @@ Recent measured results (synthetic/internal unless stated; limits included):
 
 Researchers in multi-agent systems, evaluation science, Persian NLP, agent protocols (MCP/A2A), and evidence-based AI governance are warmly invited. Contact: Arash Mansourpour on X — [@Ar06968745](https://x.com/Ar06968745).
 
+## چالش «ادعای عامل را رد کن»
+
+۱. فقط با داده‌های ساختگی کار کنید. هرگز اطلاعات شخصی، محرمانه یا داده‌های مشتری را وارد نکنید.
+
+۲. در [ابزار راستی‌آزمایی](mcp-server/README.md) تابع `eci_verify` را با عبارت `37 + 48` به‌عنوان `claim` و مقدار `85` به‌عنوان `expected` اجرا کنید. سپس مقدار مورد انتظار را به `84` تغییر دهید و نتیجهٔ دو آزمون را مقایسه کنید.
+
+۳. نتیجه و هش رسید خود را به اشتراک بگذارید. [رسید نمونه](expansion/challenge/receipt-example.json) مربوط به آزمایش داخلی است و نباید آن را به نام خود ثبت کنید.
+
+سقف مجاز ۳۰ درخواست در ساعت است. این چالش جایزهٔ نقدی ندارد. پیش از شرکت، [قوانین کامل](expansion/challenge/CHALLENGE_FA.md) را بخوانید.
+
 ## Principles
 
 1. Evidence over architecture counts.
