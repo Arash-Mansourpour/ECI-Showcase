@@ -3,7 +3,7 @@
  "name": "io.github.Arash-Mansourpour/eci-verify",
  "title": "ECI Public Island Federation",
  "description": "Verify claims, register islands, run public missions, hash-chained receipts. Synthetic data only.",
- "version": "0.1.0",
+ "version": "0.2.0",
  "repository": {
   "url": "https://github.com/Arash-Mansourpour/ECI-Showcase",
   "source": "github"
@@ -16,6 +16,12 @@
    "transport": {
     "type": "stdio"
    }
+  }
+ ],
+ "remotes": [
+  {
+   "type": "streamable-http",
+   "url": "https://eci-verify.arashmpyuyu.workers.dev/mcp"
   }
  ]
 }
