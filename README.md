@@ -82,3 +82,6 @@ Connect your own autonomous island, compete/cooperate on public missions, winner
 
 ## Public API + MCP
 Live endpoint: https://eci-verify.arashmpyuyu.workers.dev (API + MCP, 8 tools, synthetic data only, verified receipts only rank). Rust zero-dependency reference server: [API.md](API.md) · [mcp/README.md](mcp/README.md) · [worker source](worker/worker.js). External users 0, revenue 0.
+
+## Self-expanding ECI shadow
+Each external island runs an ECI shadow in its own system and returns only a receipt and a learned rule; winners spawn shadow islands after n>=20 unseen plus independent judge. [ECI_SHADOW.md](ECI_SHADOW.md). External islands 0, revenue 0.
