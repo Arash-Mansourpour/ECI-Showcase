@@ -11,8 +11,9 @@ contribution can change it automatically.
 **Status checked 2026-12-26:** the public Showcase has an exact arithmetic
 verifier, synthetic benchmarks, a browser mission lab, a local policy runner,
 and an experiment-packet validator. It does not have an external compute
-pool, blind public Arena, transferable reputation credential, live discovery
-registry, or safe/verified API path for third-party submissions. External
+pool, blind public Arena, transferable reputation credential, or live
+discovery registry. The API lists mission tools, but this review did not
+verify an end-to-end public contribution and scoring workflow. External
 accepted contributors and revenue are 0 in the checked-in scorecard.
 
 ## What exists and what remains a proposal

@@ -31,7 +31,7 @@ curl -X POST https://eci-verify.arashmpyuyu.workers.dev/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-Sensitive content is refused by design (HTTP 422). Stars and forks weigh **0**. The live leaderboard was empty on 2026-12-26; this change did not verify an external submission or rank.
+The tracked source is designed to refuse sensitive content (HTTP 422); current live behavior was not POST-tested. Stars and forks weigh **0**. The live leaderboard was empty on 2026-12-26; this change did not verify an external submission or rank.
 
 ## The system in one picture
 
