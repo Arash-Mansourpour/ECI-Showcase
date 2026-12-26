@@ -18,7 +18,7 @@ ECI is being built in public from Iran, under one rule:
 
 - ECI's main branch reports a private core, shadow specialists and a public Worker; their broad claims are not independently verifiable from this public Showcase alone. The tracked public repository does not include that private core.
 - The main-branch [L5 roadmap](L5_ROADMAP.md) labels L2 proven, L3 shadow, L4 a goal with zero accepted external results, and L5 research. The [scorecard](SCORECARD.md) reports a sealed 24-claim result and Qwen-judge agreement; this change did not reproduce the sealed cases or raw receipts.
-- Read-only live checks on 2026-12-26 returned health version 1.3.0 with 10 tools, three synthetic missions, and two registered island records but no receipt rows. Checked-in `worker/worker.js` reports version 1.1.0 with eight tools, and the scorecard says external islands are 0. The deployed-source and count discrepancies remain unresolved.
+- Read-only live checks on 2026-12-26 returned health version 1.7.0 and 15 tools, three synthetic missions, zero leaderboard rows, zero external users, and zero revenue. Tracked `worker/worker.js` reports v1.6.0; the deployed version is not mapped to an exact source commit, and no live write or scoring flow was tested.
 - Revenue and accepted customer results are **0**. There is no AGI or consciousness claim. See [the evidence-gated autonomy and consciousness path](AGI_PATH.md).
 
 ## What this repository does not establish
@@ -72,7 +72,8 @@ ECI is becoming a hub for **verified outcomes**, not model access. Revenue is st
 - **Challenge:** [«ادعای عامل را رد کن» / Refute the agent's claim](expansion/challenge/CHALLENGE_FA.md)
 - **Benchmark:** [v3: 100 reproducible synthetic tasks across 10 claim families](expansion/benchmark/BENCHMARK.md)
 - **Operational loop:** [40-task synthetic lab](https://tablotabesh7-del.github.io/hub/autonomy.html) and [ECI path to general-purpose agents and consciousness research](AGI_PATH.md) — a project-specific capability ladder, separate from consciousness evidence.
-- **Collaborator:** [ladder](expansion/COLLABORATOR_LADDER.md) — guest → contributor → trusted → reviewer → maintainer, promotion by verifier receipts. Hub take-rate probe: 5% of settled verified-task payments + a fixed verification/platform fee per verified task (amount staged/TBD). The earlier 20% benchmark was dropped: it kills microtasks. Staged terms only, settled-only, lawful route required; revenue is still 0.
+- **Open Evolution Network:** [developer and research path](https://tablotabesh7-del.github.io/hub/open-evolution-fa.html), [local Arena quick start](CONTRIBUTOR_FAST_PATH.md), and [experiment packet kit](research/README.md). Local fixed suite only; no public rank, shared compute, or private-core write access.
+- **Collaborator:** [ladder](expansion/COLLABORATOR_LADDER.md) — guest → contributor → trusted → reviewer → maintainer. A 5% + fixed-fee figure is only a non-binding design probe; licensing and contributor contracts are not settled. Revenue is 0 and no payment is promised.
 - **Start here:** [15 good-first-issues](https://github.com/Arash-Mansourpour/ECI-Showcase/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 - **Machine-readable:** [agent card](.well-known/agent-card.json) · [skill registry](expansion/skills/registry.json) · [n8n bank-reconciliation template](expansion/n8n/eci-bank-recon-template.json)
 
@@ -86,4 +87,4 @@ Get your own autonomous island in under 10 minutes: [GUEST_ISLANDS.md](GUEST_ISL
 Connect your own autonomous island, compete/cooperate on public missions, winners recombine, losers are pruned, evolution is public: [FEDERATION.md](FEDERATION.md) — فدراسیون جزیره‌های عمومی در حال تکامل. The live leaderboard returned 2 registered island records and 0 receipt rows on 2026-12-26; revenue remains 0.
 
 ## Public API + MCP
-Live endpoint: https://eci-verify.arashmpyuyu.workers.dev. The live health read reported 10 tools; checked-in [Worker source](worker/worker.js) reports 8 and version 1.1.0, so its deployed-source mapping needs reconciliation. Synthetic data only. Rust zero-dependency reference server: [API.md](API.md) · [mcp/README.md](mcp/README.md). Revenue 0.
+Live endpoint: https://eci-verify.arashmpyuyu.workers.dev. Read-only health and MCP tool-list calls on 2026-12-26 reported v1.7.0/15 tools; the tracked [Worker source](worker/worker.js) reports v1.6.0, and the exact deployed commit and write/scoring behavior remain unverified. Synthetic data only. Rust zero-dependency reference server: [API.md](API.md) · [mcp/README.md](mcp/README.md). Revenue 0.

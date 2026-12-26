@@ -7,7 +7,7 @@ An isolated public sandbox where researchers worldwide test algorithms, agents a
 - Every result is compared with a named baseline on a fixed seed. Report cost, latency and failures, not only wins.
 - Independent judge is not the producer. Internal review has evidence weight 0.
 - Only proven improvements, after founder review and approval, may enter the private core.
-- Revenue is still 0. No AGI/consciousness/L5 claim. Hub terms, if a paid verified task ever settles: 5% plus a fixed verification/platform fee, settled-only, lawful route required.
+- Revenue is still 0. No AGI/consciousness/L5 claim. The 5% + fixed-fee figure is a non-binding design probe; licensing and contributor contracts are not settled and no payment is promised.
 
 ## How to run an experiment
 1. Pick a challenge in `challenges/`.

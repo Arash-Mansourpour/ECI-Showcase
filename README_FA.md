@@ -27,3 +27,5 @@ ECI از ایران و در فضای عمومی ساخته می‌شود، با 
 تماس: آرش منصورپور در ایکس — [@Ar06968745](https://x.com/Ar06968745)
 
 آزمایشگاه حلقهٔ عملیاتی: https://tablotabesh7-del.github.io/hub/autonomy.html
+
+شبکهٔ تکامل باز ECI: [صفحهٔ توسعه‌دهندگان](https://tablotabesh7-del.github.io/hub/open-evolution-fa.html)، [شروع Arena محلی](CONTRIBUTOR_FAST_PATH.md) و [کیت بستهٔ پژوهش](research/README_FA.md). رتبهٔ عمومی، محاسبهٔ اشتراکی و دسترسی تغییر هسته هنوز فعال نیست.
