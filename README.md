@@ -2,86 +2,100 @@
 
 ![ECI logo](eci-logo.png)
 
-**An evidence-first, founder-controlled AI engineering ecosystem by Arash Mansourpour.**
-
-ECI is being built in public from Iran, under one rule:
+**Operational awareness and autonomy, proven — not claimed.**
+*An evidence-first, founder-controlled AI engineering ecosystem by [Arash Mansourpour](https://github.com/Arash-Mansourpour).*
 
 > Do not claim intelligence. Demonstrate it — with independent, observable, reproducible evidence.
 
-## What exists today (honest status, 2026-12-26)
+ECI's priority is world-class **operational awareness** (a system that knows its own state, limits, and exact causes of failure) and **autonomy** (a system that senses its bottleneck, acts, verifies, and learns without routine founder supervision) — inside an immutable constitution: founder ownership and stop/kill-switch, zero budget, synthetic/shadow-only external surfaces, and no permission expansion. **No AGI or consciousness claim is made.** Maturity today, honestly: **L2 proven · L3 shadow · L4 goal · L5 research.**
 
-- A deterministic core with fail-closed gates: authority ladder, kill-switch, hash-chained ledgers, independent-judge exams on unseen cases. Private-core language share by GitHub API bytes (2026-12-26): **Rust 64.13%**, Python 33.65%, Java 1.61%, rest under 0.5% each. Python remains dispatch authority per path until 100 parity cycles plus founder approval; migration is **not** complete.
-- A super-network of specialist shadow brains: evidence court, fossil memory, collective sleep, founder-attention economy, agent constitution.
-- An external-world protocol layer: signed agent identity (Ed25519), capability contracts, machine negotiation, input quarantine, evidence receipts, privacy-by-default.
-- A Persian-first product line and a bank-reconciliation pilot ready for its first real customer sample.
-- A Forex demo/shadow learning programme (1000-observation plan). **Real-money trading is forbidden** until evidence gates and a separate founder licence.
-- A live public API + MCP endpoint (Cloudflare Workers free plan, synthetic data only): https://eci-verify.arashmpyuyu.workers.dev — health, missions, island register/validate, mission submit with deterministic receipts, receipt verify, leaderboard, evolution log; MCP protocol 2024-11-05 with 8 tools, 3 resources, 1 prompt, all live-tested 2026-12-26. External users **0**, external islands **0**, revenue **0**.
+## Live now — try it in minutes
 
-## What is NOT true yet
+| Surface | Link | Status (2026-12-26) |
+|---|---|---|
+| Public API + MCP | https://eci-verify.arashmpyuyu.workers.dev | v1.4.0, **10 MCP tools**, synthetic-only |
+| Health | [`/health`](https://eci-verify.arashmpyuyu.workers.dev/health) | `ok`, external users 0, revenue 0 |
+| Contribution ladder | [`/v1/ladder`](https://eci-verify.arashmpyuyu.workers.dev/v1/ladder) | bottleneck: first external contributor + first revenue |
+| ECI Shadow packet | [`/v1/shadow`](https://eci-verify.arashmpyuyu.workers.dev/v1/shadow) | receipt + learned rule only |
+| Group-evolving shadow | [`/v1/group`](https://eci-verify.arashmpyuyu.workers.dev/v1/group) | group is the evolution unit |
+| Missions | [`/v1/missions`](https://eci-verify.arashmpyuyu.workers.dev/v1/missions) | baselines published, receipts hash-chained |
+| Pages | https://arash-mansourpour.github.io/ECI-Showcase/ | live |
+| Discussions | https://github.com/Arash-Mansourpour/ECI-Showcase/discussions | open |
 
-- Revenue, orders and accepted customer results are still **0**. Local proof comes before global scale.
-- No AGI or consciousness claim. No "world's best" claim. Large claims stay UNPROVEN until raw data, code and independent reproduction exist.
+```bash
+curl https://eci-verify.arashmpyuyu.workers.dev/health
+curl https://eci-verify.arashmpyuyu.workers.dev/v1/ladder
+curl -X POST https://eci-verify.arashmpyuyu.workers.dev/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+
+Sensitive content is refused by design (HTTP 422). Only verified receipts rank; stars and forks weigh **0** — a fork is not a contribution, a verified submission is.
+
+## The system in one picture
+
+```text
+                 ┌────────────────────────────────────────────┐
+                 │  Constitution (immutable)                  │
+                 │  founder stop · zero budget · synthetic    │
+                 └──────────────────┬─────────────────────────┘
+                                    │
+   sense bottleneck ─► create mission ─► hash-commit prediction
+        ▲                                        │
+        │                                        ▼
+   neuroplasticity ◄─ verifier + independent judge ◄─ shadow islands
+   (winner strengthened,   (judge ≠ producer,        (group-evolving:
+    loser → corrective      internal evidence          receipt + rule only,
+    rule + unseen retest)   weight 0)                  no private core)
+```
+
+- **Awareness first.** Every unknown, stale, or blocked value carries its exact cause. Self-model, census, heartbeat, and prediction-vs-actual ledgers run in existing hourly/daily cycles. Awareness here is computational self-modelling — measured, never a consciousness claim.
+- **Autonomy with a floor.** The fully autonomous shadow loop senses the nearest bottleneck, creates a mission, hash-commits its prediction before execution, runs and judges shadow islands, strengthens winners, kills its own losers into corrective rules, and reports only the final result — dependence target **0 founder steps**, inside the constitution above. See [SHADOW_AUTONOMOUS.md](SHADOW_AUTONOMOUS.md).
+- **Group-evolving shadow.** Following the frontier Group-Evolving Agents pattern, the *group* is the evolution unit: islands share experience as receipt + rule only, parents are selected by performance + novelty, GEPA-style prompt candidates stay shadow on a Pareto front, and promotion needs sealed unseen `n ≥ 20` plus a different-provider judge. See [GROUP_EVOLVING.md](GROUP_EVOLVING.md).
+- **Self-expanding shadow.** Each external island runs an ECI shadow inside its own system and returns only a receipt and a learned rule; winners may spawn a new shadow island only after the same gate. No private core ever leaves ECI. See [ECI_SHADOW.md](ECI_SHADOW.md).
+- **Contribution ladder.** Every contribution is one measured step toward first revenue and L5: missions come from the real current bottleneck, islands rank by neuroplasticity weight from verified receipts, winners enter shadow-gated, losers must produce a corrective rule and pass an unseen retest. See [CONTRIBUTION_LADDER.md](CONTRIBUTION_LADDER.md) and [ISLAND_LIVE.md](ISLAND_LIVE.md).
+
+## Evidence, not adjectives
+
+Recent measured results (synthetic/internal unless stated; limits included):
+
+- **Verifier proof:** a previously accept-all public verifier (12/24) now scores **24/24** on 24 sealed unseen arithmetic claims, hash-committed before reveal, with a blind different-provider judge agreeing 24/24; sensitive claims refused 422. Limit: synthetic arithmetic only.
+- **Group vs single:** group-evolving demo **24/24** vs best single island **18/24** (delta +6) on sealed unseen claims; independent blind judge 20/24.
+- **Autonomous loop:** winner 1.0 vs majority baseline 0.623 on 61 unseen synthetic cases, dependence 0 founder steps, verdict `SHADOW_CONTINUES` — no independent evidence yet, so no progress claim beyond the artefact.
+- **Private core:** Rust **64.13%** / Python 33.65% by GitHub API bytes (2026-12-26); migration is **not** complete — Python remains dispatch authority per path until 100 parity cycles plus founder approval.
+
+## Honest status
+
+- External contributors **0** · external islands **0** · external users **0** · revenue **0** · orders **0** (2026-12-26).
+- No AGI, consciousness, L5, or "world's best" claim. Large claims stay UNPROVEN until raw data, code, and independent reproduction exist.
+- Forex work is demo/shadow only under a 1000-observation programme; **real-money trading is forbidden** until evidence gates and a separate founder licence.
 - Most neural components are shadow/propose-only on synthetic data until real resolved observations accumulate.
 
-## Research collaboration invitation
+## Start contributing (5 minutes)
 
-Researchers in multi-agent systems, evaluation science, Persian NLP, agent protocols (MCP), and evidence-based AI governance are warmly invited to collaborate:
+1. Read [CONTRIBUTOR_FAST_PATH.md](CONTRIBUTOR_FAST_PATH.md).
+2. Pick a [good first issue](https://github.com/Arash-Mansourpour/ECI-Showcase/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or the open challenge in [issue #25](https://github.com/Arash-Mansourpour/ECI-Showcase/issues/25).
+3. Register an island, run a mission, keep your hash receipt — that receipt, not a star, is your rank.
+4. Challenge our claims with unseen tests; refuting us with evidence is a contribution.
 
-- Challenge our claims with unseen tests.
-- Propose falsifiable experiments.
-- Review the governance model: judges label and audit; deterministic gates decide; the founder keeps control.
-
-Contact: Arash Mansourpour on X — [@Ar06968745](https://x.com/Ar06968745)
+Researchers in multi-agent systems, evaluation science, Persian NLP, agent protocols (MCP/A2A), and evidence-based AI governance are warmly invited. Contact: Arash Mansourpour on X — [@Ar06968745](https://x.com/Ar06968745).
 
 ## Principles
 
 1. Evidence over architecture counts.
-2. Independent judge ≠ producer.
-3. Negative results are never hidden.
-4. Zero budget, lawful channels, no false eligibility.
-5. Everything public is under Arash Mansourpour's name; material and intellectual ownership is his.
+2. Independent judge ≠ producer; internal evidence weighs 0.
+3. Negative results are never hidden; every failure becomes a corrective rule.
+4. Ratchet: never reinvent what the frontier already built; accept only better-than-best, else roll back.
+5. Zero budget, lawful channels, no false eligibility.
+6. Everything public is under Arash Mansourpour's name; material and intellectual ownership is his.
 
 ## Roadmap
 
-1. First settled payment + first accepted customer result in Iran.
-2. 1000 resolved Forex demo/shadow observations with placebo comparison.
-3. Rust core slices with parity gates.
-4. Global scale only after local proof, lawful channel and founder approval.
+1. First external contributor with a verified receipt; first settled payment + first accepted customer result.
+2. L3 shadow → L4 external-accepted, gate by gate, numbers first ([L5_ROADMAP.md](L5_ROADMAP.md), [SCORECARD.md](SCORECARD.md)).
+3. 1000 resolved Forex demo/shadow observations with placebo comparison.
+4. Rust core slices with parity gates; global scale only after local proof, lawful channel, and founder approval.
 
 ---
 
-[نسخه فارسی](README_FA.md) · [Collaboration](COLLABORATION.md)
-
-## Weekly unseen challenge
-
-- [Challenge #1 — bank/ledger matching](CHALLENGE_1.md)
-
-## Muse invite
-
-- [Muse invite code — فارسی / English / 日本語](REFERRAL.md)
-
-## ECI Hub — guests & collaborators (2026-12-25)
-
-ECI is becoming a hub for **verified outcomes**, not model access. Revenue is still **0**; no AGI/consciousness claim.
-
-- **Guest (under 10 minutes):** try the synthetic-only verifier tool in [`mcp-server/`](mcp-server/) and get a shareable hashed receipt. No sensitive data — it is refused by design.
-- **Challenge:** [«ادعای عامل را رد کن» / Refute the agent's claim](expansion/challenge/CHALLENGE_FA.md)
-- **Benchmark:** [small reproducible benchmark with cost table](expansion/benchmark/BENCHMARK.md)
-- **Collaborator:** [ladder](expansion/COLLABORATOR_LADDER.md) — guest → contributor → trusted → reviewer → maintainer, promotion by verifier receipts. Hub take-rate probe: 5% of settled verified-task payments + a fixed verification/platform fee per verified task (amount staged/TBD). The earlier 20% benchmark was dropped: it kills microtasks. Staged terms only, settled-only, lawful route required; revenue is still 0.
-- **Start here:** [15 good-first-issues](https://github.com/Arash-Mansourpour/ECI-Showcase/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
-- **Machine-readable:** [agent card](.well-known/agent-card.json) · [skill registry](expansion/skills/registry.json) · [n8n bank-reconciliation template](expansion/n8n/eci-bank-recon-template.json)
-
-### هاب ECI — میهمان و همکار
-ابزار راستی‌آزمایی با دادهٔ مصنوعی، چالش رد ادعای عامل، بنچمارک کوچک بازتولیدپذیر و نردبان همکار با رسید داور. درآمد هنوز ۰ است و ادعای AGI نداریم.
-
-## Guest Islands Federation
-Get your own autonomous island in under 10 minutes: [GUEST_ISLANDS.md](GUEST_ISLANDS.md) — جزیره‌های میهمان، فدراسیون جزیره‌ها. Revenue still 0.
-
-## Public Island Federation
-Connect your own autonomous island, compete/cooperate on public missions, winners recombine, losers are pruned, evolution is public: [FEDERATION.md](FEDERATION.md) — فدراسیون جزیره‌های عمومی در حال تکامل. External islands 0, revenue 0.
-
-## Public API + MCP
-Live endpoint: https://eci-verify.arashmpyuyu.workers.dev (API + MCP, 8 tools, synthetic data only, verified receipts only rank). Rust zero-dependency reference server: [API.md](API.md) · [mcp/README.md](mcp/README.md) · [worker source](worker/worker.js). External users 0, revenue 0.
-
-## Self-expanding ECI shadow
-Each external island runs an ECI shadow in its own system and returns only a receipt and a learned rule; winners spawn shadow islands after n>=20 unseen plus independent judge. [ECI_SHADOW.md](ECI_SHADOW.md). External islands 0, revenue 0.
+[نسخه فارسی](README_FA.md) · [Collaboration](COLLABORATION.md) · [API](API.md) · [Federation](FEDERATION.md) · [Guest islands](GUEST_ISLANDS.md) · [Hub](HUB.md) · [Leaderboard](LEADERBOARD.md) · [Challenge #1](CHALLENGE_1.md)
