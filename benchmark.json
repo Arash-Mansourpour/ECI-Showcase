@@ -1,222 +1,71 @@
 {
- "name": "eci-verify-benchmark-v1",
- "seed": 20261225,
- "tasks": [
-  {
-   "claim": "61 + 22",
-   "expected": "83"
-  },
-  {
-   "claim": "44 + 32",
-   "expected": "76"
-  },
-  {
-   "claim": "50 + 32",
-   "expected": "82"
-  },
-  {
-   "claim": "92 + 21",
-   "expected": "113"
-  },
-  {
-   "claim": "55 + 85",
-   "expected": "140"
-  },
-  {
-   "claim": "43 + 91",
-   "expected": "134"
-  },
-  {
-   "claim": "11 + 64",
-   "expected": "75"
-  },
-  {
-   "claim": "68 + 63",
-   "expected": "131"
-  },
-  {
-   "claim": "22 + 42",
-   "expected": "64"
-  },
-  {
-   "claim": "86 + 36",
-   "expected": "122"
-  },
-  {
-   "claim": "88 + 36",
-   "expected": "124"
-  },
-  {
-   "claim": "46 + 61",
-   "expected": "107"
-  },
-  {
-   "claim": "55 + 67",
-   "expected": "122"
-  },
-  {
-   "claim": "35 + 69",
-   "expected": "104"
-  },
-  {
-   "claim": "12 + 86",
-   "expected": "98"
-  },
-  {
-   "claim": "34 + 68",
-   "expected": "102"
-  },
-  {
-   "claim": "42 + 84",
-   "expected": "126"
-  },
-  {
-   "claim": "47 + 74",
-   "expected": "121"
-  },
-  {
-   "claim": "80 + 76",
-   "expected": "156"
-  },
-  {
-   "claim": "48 + 33",
-   "expected": "81"
-  },
-  {
-   "claim": "11 + 72",
-   "expected": "83"
-  },
-  {
-   "claim": "19 + 17",
-   "expected": "36"
-  },
-  {
-   "claim": "53 + 84",
-   "expected": "137"
-  },
-  {
-   "claim": "50 + 40",
-   "expected": "90"
-  },
-  {
-   "claim": "78 + 25",
-   "expected": "103"
-  },
-  {
-   "claim": "54 + 49",
-   "expected": "103"
-  },
-  {
-   "claim": "27 + 55",
-   "expected": "82"
-  },
-  {
-   "claim": "74 + 49",
-   "expected": "123"
-  },
-  {
-   "claim": "44 + 32",
-   "expected": "76"
-  },
-  {
-   "claim": "30 + 19",
-   "expected": "49"
-  },
-  {
-   "claim": "86 + 50",
-   "expected": "136"
-  },
-  {
-   "claim": "75 + 16",
-   "expected": "91"
-  },
-  {
-   "claim": "45 + 68",
-   "expected": "113"
-  },
-  {
-   "claim": "82 + 81",
-   "expected": "163"
-  },
-  {
-   "claim": "81 + 97",
-   "expected": "178"
-  },
-  {
-   "claim": "57 + 38",
-   "expected": "95"
-  },
-  {
-   "claim": "64 + 43",
-   "expected": "107"
-  },
-  {
-   "claim": "38 + 77",
-   "expected": "115"
-  },
-  {
-   "claim": "33 + 83",
-   "expected": "116"
-  },
-  {
-   "claim": "84 + 14",
-   "expected": "98"
-  },
-  {
-   "claim": "65 + 44",
-   "expected": "109"
-  },
-  {
-   "claim": "91 + 25",
-   "expected": "116"
-  },
-  {
-   "claim": "93 + 32",
-   "expected": "125"
-  },
-  {
-   "claim": "78 + 59",
-   "expected": "137"
-  },
-  {
-   "claim": "50 + 49",
-   "expected": "99"
-  },
-  {
-   "claim": "90 + 74",
-   "expected": "164"
-  },
-  {
-   "claim": "23 + 62",
-   "expected": "85"
-  },
-  {
-   "claim": "32 + 30",
-   "expected": "62"
-  },
-  {
-   "claim": "22 + 25",
-   "expected": "47"
-  },
-  {
-   "claim": "99 + 27",
-   "expected": "126"
-  }
- ],
- "n_tasks": 50,
- "cost_table": [
-  {
-   "seat": "local-deterministic",
-   "cost_per_task": 0,
-   "note_fa": "هزینهٔ واقعی اندازه‌گیری‌شدهٔ داخلی"
-  },
-  {
-   "seat": "ai-horde-shadow",
-   "cost_per_task": 0,
-   "note_fa": "رایگان داوطلبی؛ تأخیر متغیر"
-  }
- ],
- "reproducible": true,
- "status": "STAGED_ONLY",
- "packet_hash": "4b4a7b16ff815977d0f906ca7be06752b26900d5f9644901cd597c0c33e9c8fb"
+  "name": "eci-verify-benchmark-v2",
+  "seed": 20261226,
+  "n_tasks": 50,
+  "true_claims": 25,
+  "false_claims": 25,
+  "rounds": 1000,
+  "packet_hash": "935a1a6dea004ae261e9938de70e12410358b6a1996655acf6d25deda2aa8d57",
+  "packet_hash_rule": "sha256 of lines: id<TAB>claim<TAB>expected<TAB>truth<LF>",
+  "packet": [
+    {"id": 1, "claim": "476 + 183", "expected": "659", "truth": true},
+    {"id": 2, "claim": "793 + 803", "expected": "1596", "truth": true},
+    {"id": 3, "claim": "748 + 547", "expected": "1305", "truth": false},
+    {"id": 4, "claim": "788 + 627", "expected": "1415", "truth": true},
+    {"id": 5, "claim": "933 + 285", "expected": "1208", "truth": false},
+    {"id": 6, "claim": "325 + 731", "expected": "1056", "truth": true},
+    {"id": 7, "claim": "646 + 226", "expected": "872", "truth": true},
+    {"id": 8, "claim": "982 + 124", "expected": "1102", "truth": false},
+    {"id": 9, "claim": "243 + 972", "expected": "1219", "truth": false},
+    {"id": 10, "claim": "750 + 13", "expected": "761", "truth": false},
+    {"id": 11, "claim": "166 + 808", "expected": "974", "truth": true},
+    {"id": 12, "claim": "167 + 490", "expected": "656", "truth": false},
+    {"id": 13, "claim": "332 + 456", "expected": "788", "truth": true},
+    {"id": 14, "claim": "510 + 572", "expected": "1082", "truth": true},
+    {"id": 15, "claim": "251 + 666", "expected": "919", "truth": false},
+    {"id": 16, "claim": "718 + 840", "expected": "1554", "truth": false},
+    {"id": 17, "claim": "628 + 668", "expected": "1293", "truth": false},
+    {"id": 18, "claim": "42 + 128", "expected": "173", "truth": false},
+    {"id": 19, "claim": "302 + 639", "expected": "942", "truth": false},
+    {"id": 20, "claim": "586 + 450", "expected": "1046", "truth": false},
+    {"id": 21, "claim": "717 + 245", "expected": "962", "truth": true},
+    {"id": 22, "claim": "421 + 765", "expected": "1183", "truth": false},
+    {"id": 23, "claim": "981 + 450", "expected": "1429", "truth": false},
+    {"id": 24, "claim": "67 + 493", "expected": "560", "truth": true},
+    {"id": 25, "claim": "805 + 690", "expected": "1495", "truth": true},
+    {"id": 26, "claim": "218 + 846", "expected": "1064", "truth": true},
+    {"id": 27, "claim": "16 + 210", "expected": "226", "truth": true},
+    {"id": 28, "claim": "212 + 371", "expected": "583", "truth": true},
+    {"id": 29, "claim": "54 + 849", "expected": "894", "truth": false},
+    {"id": 30, "claim": "354 + 568", "expected": "922", "truth": true},
+    {"id": 31, "claim": "569 + 517", "expected": "1085", "truth": false},
+    {"id": 32, "claim": "797 + 80", "expected": "882", "truth": false},
+    {"id": 33, "claim": "176 + 960", "expected": "1137", "truth": false},
+    {"id": 34, "claim": "833 + 903", "expected": "1725", "truth": false},
+    {"id": 35, "claim": "346 + 346", "expected": "692", "truth": true},
+    {"id": 36, "claim": "268 + 559", "expected": "827", "truth": true},
+    {"id": 37, "claim": "79 + 888", "expected": "967", "truth": true},
+    {"id": 38, "claim": "810 + 526", "expected": "1336", "truth": true},
+    {"id": 39, "claim": "195 + 856", "expected": "1051", "truth": true},
+    {"id": 40, "claim": "134 + 147", "expected": "270", "truth": false},
+    {"id": 41, "claim": "341 + 199", "expected": "540", "truth": true},
+    {"id": 42, "claim": "869 + 839", "expected": "1708", "truth": true},
+    {"id": 43, "claim": "21 + 490", "expected": "521", "truth": false},
+    {"id": 44, "claim": "669 + 347", "expected": "1014", "truth": false},
+    {"id": 45, "claim": "284 + 923", "expected": "1208", "truth": false},
+    {"id": 46, "claim": "351 + 583", "expected": "935", "truth": false},
+    {"id": 47, "claim": "814 + 111", "expected": "929", "truth": false},
+    {"id": 48, "claim": "67 + 178", "expected": "245", "truth": true},
+    {"id": 49, "claim": "879 + 72", "expected": "951", "truth": true},
+    {"id": 50, "claim": "723 + 519", "expected": "1242", "truth": true}
+  ],
+  "verifiers": [
+    {"name": "verify_claim", "true_pos": 25, "false_neg": 0, "false_pos": 0, "true_neg": 25, "accuracy": 1.0, "balanced_accuracy": 1.0, "elapsed_us": 1119.89, "us_per_task": 0.0224},
+    {"name": "always_accept", "true_pos": 25, "false_neg": 0, "false_pos": 25, "true_neg": 0, "accuracy": 0.5, "balanced_accuracy": 0.5, "elapsed_us": 106.95, "us_per_task": 0.0021},
+    {"name": "always_reject", "true_pos": 0, "false_neg": 25, "false_pos": 0, "true_neg": 25, "accuracy": 0.5, "balanced_accuracy": 0.5, "elapsed_us": 68.50, "us_per_task": 0.0014}
+  ],
+  "monetary_cost_usd_per_task": 0,
+  "cost_note": "No paid service is called. Timings are machine-specific; correctness counts are deterministic.",
+  "status": "SYNTHETIC_ONLY",
+  "note": "Internal deterministic run; external submissions 0. Internal weight 0 for capability claims."
 }
