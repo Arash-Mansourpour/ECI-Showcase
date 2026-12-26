@@ -5,8 +5,10 @@ It does not send candidate code or results to ECI, and it does not award a
 public rank or contributor credential. Read-only checks on 2026-12-26 found
 that the live API health and MCP tool list report v1.7.0 and 15 tools; the
 mission list returned three synthetic missions and the leaderboard had no
-rows. The tracked Worker reports v1.6.0, with no exact deployed commit
-identified. No live write, scoring, or end-to-end receipt flow was
+rows. `/v1/evolution-network` returns a design packet, while the named MCP
+tool has no input fields. The tracked Worker reports v1.6.0 and has no
+matching handler; no exact deployed commit is identified. No live write,
+scoring, or end-to-end receipt flow was
 tested, so use the local Arena for this contribution path.
 
 ## Run a candidate policy

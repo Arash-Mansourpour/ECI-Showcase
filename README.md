@@ -18,7 +18,7 @@ ECI is being built in public from Iran, under one rule:
 
 - ECI's main branch reports a private core, shadow specialists and a public Worker; their broad claims are not independently verifiable from this public Showcase alone. The tracked public repository does not include that private core.
 - The main-branch [L5 roadmap](L5_ROADMAP.md) labels L2 proven, L3 shadow, L4 a goal with zero accepted external results, and L5 research. The [scorecard](SCORECARD.md) reports a sealed 24-claim result and Qwen-judge agreement; this change did not reproduce the sealed cases or raw receipts.
-- Read-only live checks on 2026-12-26 returned health version 1.7.0 and 15 tools, three synthetic missions, zero leaderboard rows, zero external users, and zero revenue. Tracked `worker/worker.js` reports v1.6.0; the deployed version is not mapped to an exact source commit, and no live write or scoring flow was tested.
+- Read-only live checks on 2026-12-26 returned health version 1.7.0 and 15 tools, three synthetic missions, zero leaderboard rows, zero external users, and zero revenue. `/v1/evolution-network` returns a design packet; its MCP tool has no input fields. Tracked `worker/worker.js` reports v1.6.0 and lacks that handler; the deployed version is not mapped to an exact source commit. No live write or scoring flow was tested.
 - Revenue and accepted customer results are **0**. There is no AGI or consciousness claim. See [the evidence-gated autonomy and consciousness path](AGI_PATH.md).
 
 ## What this repository does not establish
