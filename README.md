@@ -8,14 +8,14 @@ ECI is being built in public from Iran, under one rule:
 
 > Do not claim intelligence. Demonstrate it — with independent, observable, reproducible evidence.
 
-## What exists today (honest status, 2026-12-19)
+## What exists today (honest status, 2026-12-26)
 
-- A deterministic Python core (187 modules) with fail-closed gates: authority ladder, kill-switch, hash-chained ledgers, independent-judge exams on unseen cases.
+- A deterministic core with fail-closed gates: authority ladder, kill-switch, hash-chained ledgers, independent-judge exams on unseen cases. Private-core language share by GitHub API bytes (2026-12-26): **Rust 64.13%**, Python 33.65%, Java 1.61%, rest under 0.5% each. Python remains dispatch authority per path until 100 parity cycles plus founder approval; migration is **not** complete.
 - A super-network of specialist shadow brains: evidence court, fossil memory, collective sleep, founder-attention economy, agent constitution.
 - An external-world protocol layer: signed agent identity (Ed25519), capability contracts, machine negotiation, input quarantine, evidence receipts, privacy-by-default.
 - A Persian-first product line and a bank-reconciliation pilot ready for its first real customer sample.
 - A Forex demo/shadow learning programme (1000-observation plan). **Real-money trading is forbidden** until evidence gates and a separate founder licence.
-- A Rust core migration has started: first slice with Python parity tests (42/42).
+- A live public API + MCP endpoint (Cloudflare Workers free plan, synthetic data only): https://eci-verify.arashmpyuyu.workers.dev — health, missions, island register/validate, mission submit with deterministic receipts, receipt verify, leaderboard, evolution log; MCP protocol 2024-11-05 with 8 tools, 3 resources, 1 prompt, all live-tested 2026-12-26. External users **0**, external islands **0**, revenue **0**.
 
 ## What is NOT true yet
 
@@ -81,4 +81,4 @@ Get your own autonomous island in under 10 minutes: [GUEST_ISLANDS.md](GUEST_ISL
 Connect your own autonomous island, compete/cooperate on public missions, winners recombine, losers are pruned, evolution is public: [FEDERATION.md](FEDERATION.md) — فدراسیون جزیره‌های عمومی در حال تکامل. External islands 0, revenue 0.
 
 ## Public API + MCP
-Rust zero-dependency public API and advanced MCP server for the island federation: [API.md](API.md) · [mcp/README.md](mcp/README.md). Synthetic data only, verified receipts only rank. External users 0, revenue 0.
+Live endpoint: https://eci-verify.arashmpyuyu.workers.dev (API + MCP, 8 tools, synthetic data only, verified receipts only rank). Rust zero-dependency reference server: [API.md](API.md) · [mcp/README.md](mcp/README.md) · [worker source](worker/worker.js). External users 0, revenue 0.
