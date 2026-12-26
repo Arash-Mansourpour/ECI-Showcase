@@ -76,3 +76,6 @@ ECI is becoming a hub for **verified outcomes**, not model access. Revenue is st
 
 ## Guest Islands Federation
 Get your own autonomous island in under 10 minutes: [GUEST_ISLANDS.md](GUEST_ISLANDS.md) — جزیره‌های میهمان، فدراسیون جزیره‌ها. Revenue still 0.
+
+## Public Island Federation
+Connect your own autonomous island, compete/cooperate on public missions, winners recombine, losers are pruned, evolution is public: [FEDERATION.md](FEDERATION.md) — فدراسیون جزیره‌های عمومی در حال تکامل. External islands 0, revenue 0.
