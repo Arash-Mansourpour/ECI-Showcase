@@ -1,4 +1,5 @@
-# Self-expanding ECI shadow
+# ECI Shadow — awareness and autonomy, expanding by evidence
+
 
 Approved by Arash Mansourpour, 2026-12-26. Each external island runs an ECI
 shadow inside its own system and returns only a receipt and a learned rule.
@@ -53,5 +54,5 @@ Owner: Arash Mansourpour. Founder stop/kill switch always applies. Zero
 budget, synthetic data only, no private core shared. Honest maturity: L2
 proven, L3 shadow, L4 goal, L5 research. No AGI or consciousness claim.
 
-Base: https://eci-verify.arashmpyuyu.workers.dev · API/MCP v1.3.0, 10 tools.
+Base: https://eci-verify.arashmpyuyu.workers.dev · API/MCP v1.4.0, 10 tools.
 External islands: 0 · Revenue: 0 (2026-12-26).
