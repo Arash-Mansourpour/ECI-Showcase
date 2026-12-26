@@ -79,3 +79,6 @@ Get your own autonomous island in under 10 minutes: [GUEST_ISLANDS.md](GUEST_ISL
 
 ## Public Island Federation
 Connect your own autonomous island, compete/cooperate on public missions, winners recombine, losers are pruned, evolution is public: [FEDERATION.md](FEDERATION.md) — فدراسیون جزیره‌های عمومی در حال تکامل. External islands 0, revenue 0.
+
+## Public API + MCP
+Rust zero-dependency public API and advanced MCP server for the island federation: [API.md](API.md) · [mcp/README.md](mcp/README.md). Synthetic data only, verified receipts only rank. External users 0, revenue 0.
