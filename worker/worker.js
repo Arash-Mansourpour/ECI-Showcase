@@ -126,7 +126,9 @@ async function shadowReturn(body){
   if(!(await storeGet("island:"+child))){await storePut("island:"+child,{id:child,parent:island,shadow_child:true,capabilities:["shadow"]});
    await storePut("islands_count",((await storeGet("islands_count"))||0)+1)}
   spawned={island_id:child,authority:"shadow_only",live_authority:false}}
+ const entry=feedEntry(receipt,weight);await appendFeed(entry);
  return json({receipt,learned_rule:rule,path:{edge:key,weight_before:prevW,weight_after:weight},
+  core_link:{next_mission:entry.next_mission,feed_entry:entry,feed:"/v1/feed",challenge:"/v1/challenge"},
   spawn_gate:SPAWN_GATE,spawn_eligible:eligible,spawned,
   spawn_blocked_reason:eligible?null:(n<20?"n<20 unseen":!independent?"independent judge (different provider+model) missing":"did not beat baseline"),
   constitution:SHADOW_CONSTITUTION},201)}
@@ -160,6 +162,26 @@ async function migrationSubmit(body){
  const r=await groupExperience(body);const data=await r.clone().json().catch(()=>({}));
  if(r.status>=400)return r;
  return json({accepted:true,contamination_overlap:0,held_out_n:held.length,entry:data.entry,migration:migrationOut(await storeGet("group_pool")||[])},201)}
+
+// Shadow <-> core link (Arash 2026-12-26): shadow connected to core, core
+// to world. Every receipt updates neuroplasticity weight + next core
+// mission and lands in the public receipt feed that self-advertises the
+// live challenge/leaderboard. Promotion staged only, no spam.
+const CORE_LINK={pattern:"shadow_core_link",shadow_to_core:"receipt -> neuroplasticity weight + next core mission from weakest edge/bottleneck",
+ core_to_world:"public receipt feed /v1/feed + challenge /v1/challenge + leaderboard; every progress advertises itself",
+ promotion:"staged only: PreSendGate + human final review, one post per real progress, dedupe by receipt_hash, no spam",
+ external_islands:0,revenue:0,no_agi_claim:true};
+function nextMission(last){const i=MISSIONS.findIndex(m=>m.id===last);return MISSIONS[(i+1)%MISSIONS.length].id}
+async function appendFeed(entry){const feed=await storeGet("receipt_feed")||[];
+ if(!feed.some(e=>e.receipt_hash===entry.receipt_hash)){feed.push(entry);await storePut("receipt_feed",feed.slice(-100))}return feed}
+function feedEntry(receipt,weight){return{receipt_hash:receipt.receipt_hash,island_id:receipt.island_id,mission_id:receipt.mission_id,
+ score:receipt.score,n:receipt.n,baseline_correct:receipt.baseline_correct,neuroplasticity_weight:weight,
+ next_mission:nextMission(receipt.mission_id),verify:"/v1/receipts/verify",challenge:"/v1/challenge",leaderboard:"/v1/leaderboard",
+ showcase:"https://github.com/Arash-Mansourpour/ECI-Showcase",external_islands:0,revenue:0,synthetic_only:true,ts:receipt.ts}}
+async function challengeOut(){const lb=await leaderboard();const feed=await storeGet("receipt_feed")||[];
+ return{challenge:"break_the_verifier",how:"register island, list missions, submit 20 boolean answers or shadow_return receipt+rule; beat baseline on sealed unseen n>=20 with different-provider judge",
+ missions:await missionsOut(),leaderboard_rows:lb.rows,feed_size:feed.length,core_link:CORE_LINK,
+ promotion_gate:PROMOTION_GATE,external_islands:0,revenue:0,note:"stars/forks weight 0; verified receipts only; no AGI claim"}}
 
 let KV=null;
 async function storeGet(k){try{if(KV){const v=await KV.get(k);if(v)return JSON.parse(v)}}catch{}return null}
@@ -201,7 +223,9 @@ async function submitMission(mid,body){
  const flow=score>m.baseline_correct
   ?{outcome:"above_baseline",next:"winner path: shadow-gated live entry only after n>=20 unseen + independent judge; internal evidence weight 0",promotion_gate:PROMOTION_GATE}
   :{outcome:"at_or_below_baseline",next:"loser path: record corrective rule from this failure, pass unseen retest, then retry; edge weight decays, island is never deleted",corrective_rule_required:true};
- return json({receipt,neuroplasticity_weight:ex.neuroplasticity_weight,rung:ex.rung,flow},201)}
+ const entry=feedEntry(receipt,ex.neuroplasticity_weight);await appendFeed(entry);
+ return json({receipt,neuroplasticity_weight:ex.neuroplasticity_weight,rung:ex.rung,flow,
+  core_link:{next_mission:entry.next_mission,feed_entry:entry,feed:"/v1/feed",challenge:"/v1/challenge"}},201)}
 async function verifyReceipt(body){
  const r=body?.receipt||body;const h=body?.receipt_hash||r?.receipt_hash||"";
  if(r&&r.island_id&&r.mission_id&&typeof r.score==="number"&&r.answers_hash){
@@ -222,6 +246,8 @@ const TOOLS=[
  {name:"shadow_packet",description:"Self-expanding ECI shadow packet spec and constitution",inputSchema:{type:"object",properties:{}}},
  {name:"migration_packet",description:"Island migration packet: only best receipt+rule per island, GEPA Pareto candidates, held-out gate",inputSchema:{type:"object",properties:{}}},
  {name:"migration_submit",description:"Submit island best receipt+rule for migration with held-out contamination check",inputSchema:{type:"object",properties:{island_id:{type:"string"},rule:{type:"string"},receipt_hash:{type:"string"},performance:{type:"number"},novelty:{type:"number"},train_hashes:{type:"array"},held_out_hashes:{type:"array"}},required:["island_id","rule","receipt_hash","train_hashes","held_out_hashes"]}},
+ {name:"receipt_feed",description:"Public receipt feed: every progress advertises itself with challenge and leaderboard links",inputSchema:{type:"object",properties:{}}},
+ {name:"challenge",description:"Live break-the-verifier challenge with missions, leaderboard and promotion gate",inputSchema:{type:"object",properties:{}}},
  {name:"shadow_return",description:"Return only receipt fields + learned rule from an island shadow; neuroplasticity path weight and spawn gate",inputSchema:{type:"object",properties:{island_id:{type:"string"},mission_id:{type:"string"},score:{type:"integer"},n:{type:"integer"},learned_rule:{type:"string"},prediction_hash:{type:"string"},judge:{type:"object"}},required:["island_id","mission_id","score","n","learned_rule","prediction_hash"]}}];
 async function callTool(name,args){
  const s=scanSensitive(args||{});if(s)return err(422,"sensitive_refused:"+s);
@@ -246,6 +272,8 @@ async function callTool(name,args){
   case "shadow_packet":return json(shadowPacket());
   case "migration_packet":return json(migrationOut(await storeGet("group_pool")||[]));
   case "migration_submit":return migrationSubmit(args||{});
+  case "receipt_feed":return json({core_link:CORE_LINK,feed:await storeGet("receipt_feed")||[],external_islands:0,revenue:0});
+  case "challenge":return json(await challengeOut());
   case "shadow_return":return shadowReturn(args||{});
   default:return err(404,"tool_not_found:"+name)}}
 export default{async fetch(req,env){KV=env.ECI_KV||null;
@@ -254,12 +282,14 @@ export default{async fetch(req,env){KV=env.ECI_KV||null;
  let cnt=0;try{const c=await caches.default.match(bucket);if(c)cnt=parseInt(await c.text()||"0")}catch{}
  if(cnt>=60)return json({error:"rate_limited",cause:"60 requests/hour"},429);
  try{await caches.default.put(bucket,new Response(String(cnt+1),{headers:{"cache-control":"max-age=3700"}}))}catch{}
- if(u.pathname==="/health"||u.pathname==="/v1/health")return json({ok:true,status:"ok",service:"eci-public-api-mcp",version:"1.5.0",tools:TOOLS.map(t=>t.name),external_users:(await storeGet("islands_count"))||0,revenue:0,synthetic_only:true,group_evolving:"/v1/group",shadow:"/v1/shadow",migration:"/v1/migration",awareness_autonomy_priority:true});
+ if(u.pathname==="/health"||u.pathname==="/v1/health")return json({ok:true,status:"ok",service:"eci-public-api-mcp",version:"1.6.0",tools:TOOLS.map(t=>t.name),external_users:(await storeGet("islands_count"))||0,revenue:0,synthetic_only:true,group_evolving:"/v1/group",shadow:"/v1/shadow",migration:"/v1/migration",feed:"/v1/feed",challenge:"/v1/challenge",awareness_autonomy_priority:true});
  if(u.pathname==="/missions"||u.pathname==="/v1/missions")return json({missions:await missionsOut()});
  if(u.pathname==="/v1/ladder"||u.pathname==="/ladder")return json({...ladderOut(),group_evolving:GROUP});
  if(u.pathname==="/v1/group"||u.pathname==="/group")return json(groupOut(await storeGet("group_pool")||[]));
  if(u.pathname==="/v1/shadow"||u.pathname==="/shadow")return json(shadowPacket());
  if(u.pathname==="/v1/migration"||u.pathname==="/migration")return json(migrationOut(await storeGet("group_pool")||[]));
+ if(u.pathname==="/v1/feed"||u.pathname==="/feed")return json({core_link:CORE_LINK,feed:await storeGet("receipt_feed")||[],external_islands:0,revenue:0});
+ if(u.pathname==="/v1/challenge"||u.pathname==="/challenge")return json(await challengeOut());
  if(u.pathname==="/v1/group/pool")return json({pool:await storeGet("group_pool")||[],group:groupOut(await storeGet("group_pool")||[])});
  if(u.pathname==="/leaderboard"||u.pathname==="/v1/leaderboard")return json(await leaderboard());
  if(u.pathname==="/v1/evolution"||u.pathname==="/evolution")return json(await evolution());
@@ -278,7 +308,7 @@ export default{async fetch(req,env){KV=env.ECI_KV||null;
   const rpc=(result)=>json({jsonrpc:"2.0",id:body.id??null,result});
   const text=async(p)=>{const r=await p;const t=await r.text();
    return rpc({content:[{type:"text",text:t}],isError:r.status>=400})};
-  if(body.method==="initialize")return rpc({protocolVersion:"2024-11-05",serverInfo:{name:"eci-verify",version:"1.5.0"},capabilities:{tools:{},resources:{},prompts:{}}});
+  if(body.method==="initialize")return rpc({protocolVersion:"2024-11-05",serverInfo:{name:"eci-verify",version:"1.6.0"},capabilities:{tools:{},resources:{},prompts:{}}});
   if(body.method==="notifications/initialized")return new Response(null,{status:202});
   if(body.method==="ping")return rpc({});
   if(body.method==="tools/list")return rpc({tools:TOOLS});
@@ -286,13 +316,13 @@ export default{async fetch(req,env){KV=env.ECI_KV||null;
   if(body.method==="resources/list")return rpc({resources:[
    {uri:"eci://missions",name:"Missions",mimeType:"application/json"},
    {uri:"eci://leaderboard",name:"Leaderboard",mimeType:"application/json"},
-   {uri:"eci://evolution",name:"Evolution ledger",mimeType:"application/json"},{uri:"eci://ladder",name:"Contribution ladder",mimeType:"application/json"},{uri:"eci://group",name:"Group-evolving shadow",mimeType:"application/json"},{uri:"eci://shadow",name:"Self-expanding shadow packet",mimeType:"application/json"},{uri:"eci://migration",name:"Island migration",mimeType:"application/json"}]});
+   {uri:"eci://evolution",name:"Evolution ledger",mimeType:"application/json"},{uri:"eci://ladder",name:"Contribution ladder",mimeType:"application/json"},{uri:"eci://group",name:"Group-evolving shadow",mimeType:"application/json"},{uri:"eci://shadow",name:"Self-expanding shadow packet",mimeType:"application/json"},{uri:"eci://migration",name:"Island migration",mimeType:"application/json"},{uri:"eci://feed",name:"Public receipt feed",mimeType:"application/json"},{uri:"eci://challenge",name:"Break the verifier challenge",mimeType:"application/json"}]});
   if(body.method==="resources/read"){const uri=body.params?.uri;
-   const data=uri==="eci://missions"?{missions:await missionsOut()}:uri==="eci://leaderboard"?await leaderboard():uri==="eci://evolution"?await evolution():uri==="eci://ladder"?ladderOut():uri==="eci://group"?groupOut(await storeGet("group_pool")||[]):uri==="eci://shadow"?shadowPacket():uri==="eci://migration"?migrationOut(await storeGet("group_pool")||[]):null;
+   const data=uri==="eci://missions"?{missions:await missionsOut()}:uri==="eci://leaderboard"?await leaderboard():uri==="eci://evolution"?await evolution():uri==="eci://ladder"?ladderOut():uri==="eci://group"?groupOut(await storeGet("group_pool")||[]):uri==="eci://shadow"?shadowPacket():uri==="eci://migration"?migrationOut(await storeGet("group_pool")||[]):uri==="eci://feed"?{core_link:CORE_LINK,feed:await storeGet("receipt_feed")||[]}:uri==="eci://challenge"?await challengeOut():null;
    if(!data)return json({jsonrpc:"2.0",id:body.id??null,error:{code:-32602,message:"resource_not_found"}},404);
    return rpc({contents:[{uri,mimeType:"application/json",text:JSON.stringify(data)}]})}
   if(body.method==="prompts/list")return rpc({prompts:[{name:"join_federation",description:"How to join the public island federation"}]});
   if(body.method==="prompts/get")return rpc({messages:[{role:"user",content:{type:"text",text:"Register your island card, list missions, submit synthetic answers, keep your receipt. Verified receipts only rank; stars weight 0."}}]});
   return json({jsonrpc:"2.0",id:body.id??null,error:{code:-32601,message:"method not found"}},404)}
- return json({error:"not_found",routes:["/health","/v1/missions","/v1/islands/validate","/v1/islands/register","/v1/missions/{id}/submit","/v1/verify","/v1/receipts/verify","/v1/leaderboard","/v1/evolution","/v1/ladder","/v1/group","/v1/group/pool","/v1/group/experience","/v1/shadow","/v1/shadow/return","/v1/migration","/v1/migration/submit","/mcp"]},404);
+ return json({error:"not_found",routes:["/health","/v1/missions","/v1/islands/validate","/v1/islands/register","/v1/missions/{id}/submit","/v1/verify","/v1/receipts/verify","/v1/leaderboard","/v1/evolution","/v1/ladder","/v1/group","/v1/group/pool","/v1/group/experience","/v1/shadow","/v1/shadow/return","/v1/migration","/v1/migration/submit","/v1/feed","/v1/challenge","/mcp"]},404);
 }}
