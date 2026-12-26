@@ -31,10 +31,10 @@ Python MCP server tests: `py -X utf8 mcp-server/test_eci_verify_server.py` (runs
 
 Registry packet: [../server.json](../server.json), [../glama.json](../glama.json).
 
-## Hosted endpoint status: LEGACY, PENDING REDEPLOY
+## Hosted endpoint status: live response, source mapping unresolved
 
-The previously deployed endpoint at `https://eci-verify.arashmpyuyu.workers.dev` is stale. It was probed on 2026-12-26 and returned `verified:true` for false claims such as `37 + 48 = 86` over both `/verify` and MCP `eci_verify`, and listed only `eci_verify` and `mission_list`. Its `/v1/*` routes returned 404.
+Read-only checks on 2026-12-26 found `https://eci-verify.arashmpyuyu.workers.dev/health` returning status `ok`, version `1.3.0`, 10 tool names and `synthetic_only: true`. `/missions` listed three synthetic missions; `/leaderboard` returned two registered island records and no receipt rows. No mission was submitted in this review.
 
-A corrected, dependency-free worker source is available at [../verifier/worker.js](../verifier/worker.js) with routes `/health`, `/missions`, `/verify`, `/v1/verify`, `/leaderboard` and `/mcp`, plus CORS and sensitive-input refusal. It passes 48 conformance vectors and HTTP/MCP route tests in Node (`node verifier/test_worker.mjs`). Deployment requires the owner's Cloudflare account credentials, which are not available here, so redeployment has not been performed and no live claim is made.
+The checked-in [Worker source](../worker/worker.js) declares version `1.1.0` and eight tools; the repository's [scorecard](../SCORECARD.md) reports zero external islands. The live response is not pinned to the checked-in source, and the count discrepancy remains unresolved. Health and list responses do not verify the live `/verify` route or reproduce the sealed evaluation. Do not treat the current live endpoint as proof of the v3 exact arithmetic verifier until source identity and false-claim behavior are checked.
 
-For an operational public tool today, use the GitHub Pages hub at https://tablotabesh7-del.github.io/hub/, which runs the same v3 exact verifier client-side in the browser.
+The separate v3 exact-arithmetic Worker source is available at [../verifier/worker.js](../verifier/worker.js). It passes 48 conformance vectors and HTTP/MCP route tests in Node (`node verifier/test_worker.mjs`); those tests cover the source, not the current live deployment. The GitHub Pages hub at https://tablotabesh7-del.github.io/hub/ runs the exact-arithmetic verifier client-side in the browser.

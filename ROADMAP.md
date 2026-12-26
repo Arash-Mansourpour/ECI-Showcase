@@ -1,6 +1,6 @@
 # ECI Public Roadmap
 
-Status date: 2026-12-26. Revenue is still 0. No AGI, consciousness or L5 claim is made. The public mission loop is a narrow synthetic demonstration; its internal evidence has weight 0 until independent reproduction or a real external outcome exists. See [AGI_PATH.md](AGI_PATH.md) for the working ECI capability ladder and separate consciousness research track.
+Status date: 2026-12-26. Revenue is still 0. No AGI, consciousness or achieved-L5 claim is made. The public mission loop is a narrow synthetic demonstration; its evidence has weight 0 until independent reproduction or a real external outcome exists. See [AGI_PATH.md](AGI_PATH.md) for the project's reported autonomy gates and separate consciousness research track.
 
 ## Now (7 days)
 1. Professional README and visual identity — done in this repository.

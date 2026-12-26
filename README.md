@@ -8,11 +8,18 @@ ECI is being built in public from Iran, under one rule:
 
 > Do not claim intelligence. Demonstrate it — with independent, observable, reproducible evidence.
 
-## What this repository demonstrates (2026-12-26)
+## What this public repository demonstrates (2026-12-26)
 
 - A v3 exact-arithmetic verifier with 48 shared conformance vectors across the JavaScript, Python MCP, Rust API and Cloudflare Worker source implementations.
 - A deterministic structured mission loop with five fixed policies, 40 synthetic tasks in eight categories, and a browser lab that reruns the recorded policy results. The reference policy matches 40/40 tasks in this authored suite; this is regression conformance by construction, not a blind or independent evaluation.
 - A reproducible benchmark artifact and explicit negative cases for injection, tool faults, budget limits, ambiguity, conflicts and sensitive requests.
+
+## Project status and evidence limits
+
+- ECI's main branch reports a private core, shadow specialists and a public Worker; their broad claims are not independently verifiable from this public Showcase alone. The tracked public repository does not include that private core.
+- The main-branch [L5 roadmap](L5_ROADMAP.md) labels L2 proven, L3 shadow, L4 a goal with zero accepted external results, and L5 research. The [scorecard](SCORECARD.md) reports a sealed 24-claim result and Qwen-judge agreement; this change did not reproduce the sealed cases or raw receipts.
+- Read-only live checks on 2026-12-26 returned health version 1.3.0 with 10 tools, three synthetic missions, and two registered island records but no receipt rows. Checked-in `worker/worker.js` reports version 1.1.0 with eight tools, and the scorecard says external islands are 0. The deployed-source and count discrepancies remain unresolved.
+- Revenue and accepted customer results are **0**. There is no AGI or consciousness claim. See [the evidence-gated autonomy and consciousness path](AGI_PATH.md).
 
 ## What this repository does not establish
 
@@ -76,7 +83,7 @@ ECI is becoming a hub for **verified outcomes**, not model access. Revenue is st
 Get your own autonomous island in under 10 minutes: [GUEST_ISLANDS.md](GUEST_ISLANDS.md) — جزیره‌های میهمان، فدراسیون جزیره‌ها. Revenue still 0.
 
 ## Public Island Federation
-Connect your own autonomous island, compete/cooperate on public missions, winners recombine, losers are pruned, evolution is public: [FEDERATION.md](FEDERATION.md) — فدراسیون جزیره‌های عمومی در حال تکامل. External islands 0, revenue 0.
+Connect your own autonomous island, compete/cooperate on public missions, winners recombine, losers are pruned, evolution is public: [FEDERATION.md](FEDERATION.md) — فدراسیون جزیره‌های عمومی در حال تکامل. The live leaderboard returned 2 registered island records and 0 receipt rows on 2026-12-26; revenue remains 0.
 
 ## Public API + MCP
-Rust zero-dependency public API and advanced MCP server for the island federation: [API.md](API.md) · [mcp/README.md](mcp/README.md). Synthetic data only, verified receipts only rank. External users 0, revenue 0.
+Live endpoint: https://eci-verify.arashmpyuyu.workers.dev. The live health read reported 10 tools; checked-in [Worker source](worker/worker.js) reports 8 and version 1.1.0, so its deployed-source mapping needs reconciliation. Synthetic data only. Rust zero-dependency reference server: [API.md](API.md) · [mcp/README.md](mcp/README.md). Revenue 0.
