@@ -98,4 +98,4 @@ Researchers in multi-agent systems, evaluation science, Persian NLP, agent proto
 
 ---
 
-[نسخه فارسی](README_FA.md) · [Collaboration](COLLABORATION.md) · [API](API.md) · [Federation](FEDERATION.md) · [Guest islands](GUEST_ISLANDS.md) · [Hub](HUB.md) · [Leaderboard](LEADERBOARD.md) · [Challenge #1](CHALLENGE_1.md)
+[نسخه فارسی](README_FA.md) · [Collaboration](COLLABORATION.md) · [API](API.md) · [Federation](FEDERATION.md) · [Guest islands](GUEST_ISLANDS.md) · [Hub](HUB.md) · [Leaderboard](LEADERBOARD.md) · [Challenge #1](CHALLENGE_1.md) · [«ادعای عامل را رد کن» / Refute the agent's claim](expansion/challenge/CHALLENGE_FA.md) ([English rules](expansion/challenge/CHALLENGE_EN.md))
