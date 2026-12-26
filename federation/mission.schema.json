@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ECI Public Mission",
+  "type": "object",
+  "required": ["id", "qd_cell", "seed", "n", "baseline",
+               "baseline_correct", "verifier_commit"],
+  "properties": {
+    "id": {"type": "string"},
+    "qd_cell": {"type": "string"},
+    "seed": {"type": "integer"},
+    "n": {"type": "integer", "minimum": 1},
+    "baseline": {"type": "string",
+                 "description": "Naive solver a submission must beat"},
+    "baseline_correct": {"type": "integer", "minimum": 0},
+    "verifier_commit": {"type": "string", "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of claim-mission|seed=<seed>|n=<n>|expected=<0/1 vector>, committed before submissions open"}
+  },
+  "additionalProperties": false
+}
