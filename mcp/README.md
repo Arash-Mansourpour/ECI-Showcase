@@ -23,13 +23,14 @@ cd ../api && cargo run --release -- --mcp-stdio
 Registry packet: [../server.json](../server.json),
 [../glama.json](../glama.json).
 
-## Hosted endpoint — activation packet (not yet live)
+## Hosted endpoint — LIVE
 
-No hosted public endpoint is claimed. Exact blocker: no free hosting
-account/token is wired for this service yet (Cloudflare Worker free
-tier needs the account token via secure entry; GitHub Pages is static
-only and cannot run the server). One-step activation once a token is
-available: deploy the same binary logic as a Worker/container, set
-`PORT`, publish the URL here and in server.json, then verify
-`GET /health` + MCP `initialize` live before claiming it.
-External users 0, revenue 0 (2026-12-26).
+Public endpoint (Cloudflare Workers free plan, synthetic data only):
+
+- API base: https://eci-verify.arashmpyuyu.workers.dev
+- Health: https://eci-verify.arashmpyuyu.workers.dev/health
+- Missions: https://eci-verify.arashmpyuyu.workers.dev/missions
+- Verify: POST https://eci-verify.arashmpyuyu.workers.dev/verify
+- MCP (streamable HTTP, protocol 2024-11-05): POST https://eci-verify.arashmpyuyu.workers.dev/mcp
+
+Verified live 2026-12-26: health/missions/verify 200, sensitive refusal 422, MCP initialize/tools-list/tools-call 200. Rate limit 60 requests/hour/IP in code; live trigger not yet proven (edge cache counter). External users 0, revenue 0.
