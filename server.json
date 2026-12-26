@@ -1,9 +1,21 @@
 {
+ "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
  "name": "io.github.Arash-Mansourpour/eci-verify",
- "description": "Verifier-first claim checking with shareable receipts; synthetic data only.",
- "version": "1.0.0",
+ "title": "ECI Public Island Federation",
+ "description": "Verify claims, register islands, run public missions, hash-chained receipts. Synthetic data only.",
+ "version": "0.1.0",
  "repository": {
   "url": "https://github.com/Arash-Mansourpour/ECI-Showcase",
   "source": "github"
- }
+ },
+ "packages": [
+  {
+   "registryType": "cargo",
+   "identifier": "eci-public-federation",
+   "version": "0.1.0",
+   "transport": {
+    "type": "stdio"
+   }
+  }
+ ]
 }
