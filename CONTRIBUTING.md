@@ -1,6 +1,7 @@
 # Contributing to ECI Showcase
 
 Welcome — guests become collaborators through verified work, not requests.
+For the global, asynchronous participation path, see the [Global Invitation](GLOBAL_INVITATION.md), also available in [English](https://tablotabesh7-del.github.io/hub/global-invitation.html) and [Persian](https://tablotabesh7-del.github.io/hub/global-invitation-fa.html).
 
 1. Pick a [good-first-issue](https://github.com/Arash-Mansourpour/ECI-Showcase/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 2. Synthetic data only. Never commit secrets, personal data, or customer files.
