@@ -26,6 +26,14 @@ cd api && cargo run --release -- --mcp-stdio   # MCP over stdio
 | GET | `/v1/evolution` | hash-chained evolution ledger |
 | POST | `/mcp` | MCP JSON-RPC (protocol 2024-11-05) |
 
+This table describes the checked-in Rust reference API. It is not a verified
+contract for the currently deployed Cloudflare Worker. A read-only live check
+on 2026-12-26 observed v1.7.0 and 15 MCP tools; `GET /v1/evolution-network`
+returned a design packet (`marketplace: false`, 0 external contributors and
+0 revenue), and the corresponding MCP tool had no input fields. The tracked
+Worker source reports v1.6.0 and does not contain that handler. No live POST
+or scoring flow was exercised.
+
 ## `POST /v1/verify` (v3)
 
 Request body: `{"claim": "<full equation or left expression>", "expected": "<optional right side>"}`.
@@ -43,4 +51,4 @@ Shared rules and 48 cross-language fixtures: [conformance/](conformance/). Same 
 Machine-readable spec: [api/openapi.json](api/openapi.json).
 MCP details: [mcp/README.md](mcp/README.md).
 
-States (2026-12-26): external users 0, revenue 0. Local Rust API and Python MCP server are tested against the conformance vectors. The previously hosted Cloudflare worker at `https://eci-verify.arashmpyuyu.workers.dev` is legacy and stale: it returned `verified:true` for false claims when probed, and a corrected deployment is pending owner Cloudflare credentials. Do not rely on it. The public browser tool at https://tablotabesh7-del.github.io/hub/ runs v3 client-side.
+States (2026-12-26): external users 0, revenue 0. The public browser tool at https://tablotabesh7-del.github.io/hub/ runs v3 client-side. A prior note about the Worker accepting a false arithmetic claim refers to an earlier deployment snapshot; it does not establish current v1.7.0 behavior. The current live `/v1/verify` path was not POST-tested here. Do not rely on its verdict until true/false cases are checked against the current deployment and its exact source release is identified.

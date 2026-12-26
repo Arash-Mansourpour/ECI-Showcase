@@ -31,10 +31,10 @@ Python MCP server tests: `py -X utf8 mcp-server/test_eci_verify_server.py` (runs
 
 Registry packet: [../server.json](../server.json), [../glama.json](../glama.json).
 
-## Hosted endpoint status: live response, source mapping unresolved
+## Hosted endpoint status: read-only observation
 
-Read-only checks on 2026-12-26 found `https://eci-verify.arashmpyuyu.workers.dev/health` returning status `ok`, version `1.3.0`, 10 tool names and `synthetic_only: true`. `/missions` listed three synthetic missions; `/leaderboard` returned two registered island records and no receipt rows. No mission was submitted in this review.
+Read-only checks on 2026-12-26 found `https://eci-verify.arashmpyuyu.workers.dev/health` and MCP `tools/list` reporting v1.7.0 and 15 tools. `/v1/missions` listed three synthetic missions; `/v1/leaderboard` had no rows; health reported 0 external users and 0 revenue. `GET /v1/evolution-network` returned a design packet, and the corresponding MCP tool had an empty input schema.
 
-The checked-in [Worker source](../worker/worker.js) declares version `1.1.0` and eight tools; the repository's [scorecard](../SCORECARD.md) reports zero external islands. The live response is not pinned to the checked-in source, and the count discrepancy remains unresolved. Health and list responses do not verify the live `/verify` route or reproduce the sealed evaluation. Do not treat the current live endpoint as proof of the v3 exact arithmetic verifier until source identity and false-claim behavior are checked.
+The checked-in [Worker source](../worker/worker.js) declares v1.6.0 and 14 tools and does not contain the `evolution_network` handler. The deployed response is not pinned to an exact source commit. No live POST, mission submission, or current `/v1/verify` claim was tested. A prior note about false acceptance applied to an earlier deployment snapshot; it does not establish current behavior. Verify current true/false cases and source identity before relying on live verdicts.
 
 The separate v3 exact-arithmetic Worker source is available at [../verifier/worker.js](../verifier/worker.js). It passes 48 conformance vectors and HTTP/MCP route tests in Node (`node verifier/test_worker.mjs`); those tests cover the source, not the current live deployment. The GitHub Pages hub at https://tablotabesh7-del.github.io/hub/ runs the exact-arithmetic verifier client-side in the browser.
