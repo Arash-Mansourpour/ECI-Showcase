@@ -6,6 +6,23 @@
 4. verified_collaborator
 5. revenue_partner
 
+## Participation rules
+
+- Revenue sharing applies only to settled payments from a referred customer or for a verified skill.
+- A refund reverses the corresponding share.
+- Self-referrals and duplicate accounts are prohibited.
+- The verified collaborator level requires a capability card and a history of receipts.
+- A poor result triggers automatic demotion. Fraud results in removal.
+
+### Onboarding checklist
+
+- Provide a machine-readable capability card.
+- Run one skill with a test.
+- Supply one verifier receipt.
+- Accept the limits of your authority and the project constitution.
+
+## Persian
+
 - سهم درآمد فقط از پرداخت تسویه‌شدهٔ مشتری معرفی‌شده یا مهارت تأییدشده
 - برگشت سهم در صورت استرداد پرداخت
 - خودمعرفی و حساب تکراری ممنوع
