@@ -64,9 +64,9 @@ Contact: Arash Mansourpour on X — [@Ar06968745](https://x.com/Ar06968745)
 
 ECI is becoming a hub for **verified outcomes**, not model access. Revenue is still **0**; no AGI/consciousness claim.
 
-- **Guest (under 10 minutes):** try the synthetic-only verifier tool in [`mcp-server/`](mcp-server/) and get a shareable hashed receipt. No sensitive data — it is refused by design.
+- **Guest (under 10 minutes):** try the live v3 exact-arithmetic verifier in the browser: https://tablotabesh7-del.github.io/hub/ (48 conformance tests: https://tablotabesh7-del.github.io/hub/tests.html). Synthetic data only; sensitive data is refused by design and never echoed. You get exact rational values, a shareable link and a SHA-256 receipt. The Python MCP server in [`mcp-server/`](mcp-server/) exposes the same v3 logic over stdio.
 - **Challenge:** [«ادعای عامل را رد کن» / Refute the agent's claim](expansion/challenge/CHALLENGE_FA.md)
-- **Benchmark:** [small reproducible benchmark with cost table](expansion/benchmark/BENCHMARK.md)
+- **Benchmark:** [v3: 100 reproducible synthetic tasks across 10 claim families](expansion/benchmark/BENCHMARK.md)
 - **Collaborator:** [ladder](expansion/COLLABORATOR_LADDER.md) — guest → contributor → trusted → reviewer → maintainer, promotion by verifier receipts. Hub take-rate probe: 5% of settled verified-task payments + a fixed verification/platform fee per verified task (amount staged/TBD). The earlier 20% benchmark was dropped: it kills microtasks. Staged terms only, settled-only, lawful route required; revenue is still 0.
 - **Start here:** [15 good-first-issues](https://github.com/Arash-Mansourpour/ECI-Showcase/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 - **Machine-readable:** [agent card](.well-known/agent-card.json) · [skill registry](expansion/skills/registry.json) · [n8n bank-reconciliation template](expansion/n8n/eci-bank-recon-template.json)

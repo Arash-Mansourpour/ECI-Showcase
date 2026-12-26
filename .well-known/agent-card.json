@@ -1,7 +1,7 @@
 {
  "name": "ECI Verify",
- "description": "Verifier-first claim checking with shareable receipts. Synthetic data only. Revenue 0; no AGI claim.",
- "version": "0.1.0",
+ "description": "Verifier-first claim checking with exact rational arithmetic, shareable SHA-256 receipts and 48 conformance vectors. Synthetic data only. Revenue 0; no AGI claim.",
+ "version": "0.3.0",
  "supportedInterfaces": [
   {
    "url": "https://github.com/Arash-Mansourpour/ECI-Showcase",
@@ -23,7 +23,7 @@
   {
    "id": "eci-verify",
    "name": "Verify a synthetic claim",
-   "description": "Check an arithmetic claim against expected value; return verdict and receipt hash.",
+   "description": "Verify a synthetic arithmetic claim exactly (eci-exact-arithmetic-v3); return verdict, computed sides, difference and SHA-256 receipt hash. Sensitive input is refused.",
    "tags": [
     "verification",
     "receipts",

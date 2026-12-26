@@ -1,8 +1,8 @@
 [package]
 name = "eci-public-federation"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-description = "ECI Public Island Federation public API + MCP server (synthetic data only, zero dependencies)"
+description = "ECI Public Island Federation public API + MCP server (exact synthetic arithmetic verifier, zero dependencies)"
 license = "MIT"
 
 [dependencies]
