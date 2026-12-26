@@ -1,0 +1,8 @@
+[package]
+name = "eci-sdk-demo"
+version = "0.1.0"
+edition = "2021"
+description = "ECI isolated sandbox verifier demo (synthetic data only)"
+license = "MIT"
+
+[dependencies]
