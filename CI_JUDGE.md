@@ -10,8 +10,8 @@ Copy [`ci/eci-shadow-judge.yml`](ci/eci-shadow-judge.yml) into your repository a
 - `permissions: contents: read` — minimal, no write access
 - **No secrets, no token, no account.** Public synthetic endpoint only
 - Actions pinned by full commit SHA
-- Sends only a synthetic/public claim string you set in `ECI_CLAIM`; sensitive content is refused by the endpoint (422)
-- Advisory: `continue-on-error: true` — flip it off when you want green-receipt-or-no-merge
+- Sends only the PR title+body (truncated, synthetic/public only) as the claim via env vars — never put secrets/private text in a PR title/body; sensitive content is refused by the endpoint (422)
+- Advisory honestly: job-level `continue-on-error: true` means the check can NEVER block merge as shipped; remove that line (and require the check in branch protection) for green-receipt-or-no-merge
 
 ## How it works
 
@@ -20,9 +20,7 @@ Copy [`ci/eci-shadow-judge.yml`](ci/eci-shadow-judge.yml) into your repository a
 3. Workflow re-checks the receipt with `receipt_verify` (deterministic recompute)
 4. Green receipt in the PR check + badge in your README:
 
-```md
-[![ECI Shadow receipt](https://raw.githubusercontent.com/Arash-Mansourpour/ECI-Showcase/main/passport/badge-nixa-maria.svg)](https://github.com/Arash-Mansourpour/ECI-Showcase/blob/main/CI_JUDGE.md)
-```
+Use YOUR OWN receipt: after your first green run, link the receipt hash from your PR check in your README (do not copy Maria's badge — that is her passport, shown below only as a sample).
 
 Sample: Maria/NIXA, first external contributor, 20/20 — [passport](passport/nixa-maria.md).
 

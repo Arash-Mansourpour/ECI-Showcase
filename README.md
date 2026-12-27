@@ -25,7 +25,7 @@ Sample verified receipt: [Maria/NIXA passport — first external contributor, 20
 
 ## Every install becomes an island
 
-Install eci-verify and your agent becomes an ECI island automatically:
+Install eci-verify, then run these manual steps to become an ECI island (nothing registers automatically):
 `island_register` -> first mission (`mission_list` + `mission_submit`) ->
 hash-chained receipt (`receipt_verify`) -> island passport -> weekly
 refuter board (`leaderboard`, verified receipts only, vanity weight 0).
@@ -44,8 +44,8 @@ Copy one workflow file into your repo: before merge, your agent's claim goes to 
 | Surface | Link | Status (2026-12-27) |
 |---|---|---|
 | Public API + MCP | https://eci-verify.arashmpyuyu.workers.dev | v1.10.4, **17 MCP tools**, synthetic-only |
-| Health | [`/health`](https://eci-verify.arashmpyuyu.workers.dev/health) | `ok`, external users 0, revenue 0 |
-| Contribution ladder | [`/v1/ladder`](https://eci-verify.arashmpyuyu.workers.dev/v1/ladder) | bottleneck: first external contributor + first revenue |
+| Health | [`/health`](https://eci-verify.arashmpyuyu.workers.dev/health) | `ok`, external islands 1 (Maria/NIXA), revenue 0 |
+| Contribution ladder | [`/v1/ladder`](https://eci-verify.arashmpyuyu.workers.dev/v1/ladder) | bottleneck: second external island + first revenue |
 | ECI Shadow packet | [`/v1/shadow`](https://eci-verify.arashmpyuyu.workers.dev/v1/shadow) | receipt + learned rule only |
 | Group-evolving shadow | [`/v1/group`](https://eci-verify.arashmpyuyu.workers.dev/v1/group) | group is the evolution unit |
 | Missions | [`/v1/missions`](https://eci-verify.arashmpyuyu.workers.dev/v1/missions) | baselines published, receipts hash-chained |
@@ -122,7 +122,7 @@ Recent measured results (synthetic/internal unless stated; limits included):
 
 ## Honest status
 
-- External contributors **0** · external islands **0** · external users **0** · revenue **0** · orders **0** (2026-12-26).
+- External contributors **1** (Maria/NIXA, 20/20, verified receipt) · external islands **1** · revenue **0** · orders **0** (2026-12-27).
 - No AGI, consciousness, L5, or "world's best" claim. Large claims stay UNPROVEN until raw data, code, and independent reproduction exist.
 - Forex work is demo/shadow only under a 1000-observation programme; **real-money trading is forbidden** until evidence gates and a separate founder licence.
 - Most neural components are shadow/propose-only on synthetic data until real resolved observations accumulate.
