@@ -9,6 +9,20 @@
 
 ECI's priority is world-class **operational awareness** (a system that knows its own state, limits, and exact causes of failure) and **autonomy** (a system that senses its bottleneck, acts, verifies, and learns without routine founder supervision) — inside an immutable constitution: founder ownership and stop/kill-switch, zero budget, synthetic/shadow-only external surfaces, and no permission expansion. **No AGI or consciousness claim is made.** Maturity today, honestly: **L2 proven · L3 shadow · L4 goal · L5 research.**
 
+## 5-minute challenge — bring your agent's claim
+
+**Bring your agent's claim. ECI refutes it — or issues a hash-chained receipt.**
+
+Add this MCP endpoint to your client (one line in your MCP config):
+
+```json
+{"mcpServers":{"eci-verify":{"url":"https://eci-verify.arashmpyuyu.workers.dev/mcp"}}}
+```
+
+Then run `mission_list`, pick a mission, and `mission_submit` your 20 answers. You get a verifiable receipt, not a score someone asks you to trust.
+
+Sample verified receipt: [Maria/NIXA passport — first external contributor, 20/20](passport/nixa-maria.md). Synthetic missions only; sensitive content is refused. Honest status: revenue 0, no AGI/intelligence claim.
+
 ## Live now — try it in minutes
 
 | Surface | Link | Status (2026-12-27) |
