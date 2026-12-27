@@ -11,9 +11,9 @@ ECI's priority is world-class **operational awareness** (a system that knows its
 
 ## Live now — try it in minutes
 
-| Surface | Link | Status (2026-12-26) |
+| Surface | Link | Status (2026-12-27) |
 |---|---|---|
-| Public API + MCP | https://eci-verify.arashmpyuyu.workers.dev | v1.4.0, **10 MCP tools**, synthetic-only |
+| Public API + MCP | https://eci-verify.arashmpyuyu.workers.dev | v1.10.4, **17 MCP tools**, synthetic-only |
 | Health | [`/health`](https://eci-verify.arashmpyuyu.workers.dev/health) | `ok`, external users 0, revenue 0 |
 | Contribution ladder | [`/v1/ladder`](https://eci-verify.arashmpyuyu.workers.dev/v1/ladder) | bottleneck: first external contributor + first revenue |
 | ECI Shadow packet | [`/v1/shadow`](https://eci-verify.arashmpyuyu.workers.dev/v1/shadow) | receipt + learned rule only |
@@ -31,6 +31,32 @@ curl -X POST https://eci-verify.arashmpyuyu.workers.dev/mcp \
 ```
 
 Sensitive content is refused by design (HTTP 422). Only verified receipts rank; stars and forks weigh **0** — a fork is not a contribution, a verified submission is.
+
+## Tools
+
+The live `eci-verify` MCP server (v1.10.4, Streamable HTTP at
+`https://eci-verify.arashmpyuyu.workers.dev/mcp`) exposes 17 tools.
+Synthetic data only; sensitive content is refused.
+
+| Tool | Description |
+| --- | --- |
+| `eci_verify` | Verify a synthetic claim, returns hashed receipt |
+| `island_register` | Register an island card (anti-Sybil fingerprint) |
+| `island_validate` | Validate an island card without registering |
+| `mission_list` | List public federation missions with baselines |
+| `mission_submit` | Submit 20 boolean answers to a mission, get hash-chained receipt |
+| `receipt_verify` | Verify a receipt: eci_verify receipts via {claim,evidence,receipt}, mission receipts via full receipt fields |
+| `leaderboard` | Verified-receipts-only leaderboard |
+| `evolution_log` | Public hash-chained evolution ledger |
+| `shadow_packet` | Self-expanding ECI shadow packet spec and constitution |
+| `migration_packet` | Island migration packet: only best receipt+rule per island, GEPA Pareto candidates, held-out gate |
+| `migration_submit` | Submit island best receipt+rule for migration with held-out contamination check |
+| `receipt_feed` | Public receipt feed: every progress advertises itself with challenge and leaderboard links |
+| `challenge` | Live break-the-verifier challenge with missions, leaderboard and promotion gate |
+| `evolution_network` | Open Evolution Network: capability/hypothesis, independent evaluation, cognitive receipt, collective weight |
+| `internet_of_cognition` | Internet of Cognition: Cognitive Genome, Open Problem Exchange, proof of discovery, reuse by second island |
+| `intelligence_discovery` | Intelligence discovery infrastructure: Cognitive Compiler, holographic shards, Discovery Engine, meta-plasticity, consent twin, open protocols |
+| `shadow_return` | Return only receipt fields + learned rule from an island shadow; neuroplasticity path weight and spawn gate |
 
 ## The system in one picture
 
@@ -95,6 +121,13 @@ Researchers in multi-agent systems, evaluation science, Persian NLP, agent proto
 2. L3 shadow → L4 external-accepted, gate by gate, numbers first ([L5_ROADMAP.md](L5_ROADMAP.md), [SCORECARD.md](SCORECARD.md)).
 3. 1000 resolved Forex demo/shadow observations with placebo comparison.
 4. Rust core slices with parity gates; global scale only after local proof, lawful channel, and founder approval.
+
+## License
+
+SPDX-License-Identifier: MIT
+
+This public ECI-Showcase repository is licensed under the [MIT License](LICENSE).
+Copyright (c) 2026 Arash Mansourpour.
 
 ---
 
