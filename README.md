@@ -33,6 +33,12 @@ Full flow: [ISLAND_ONBOARDING.md](ISLAND_ONBOARDING.md).
 Synthetic only, internal evidence weight 0, revenue 0, no AGI claim.
 Rollback: `ECI_LOBEHUB_ISLAND=0`.
 
+## ECI Shadow in your CI — green receipt before merge
+
+[![ECI Agent Passport #001](passport/badge-nixa-maria.svg)](passport/nixa-maria.md)
+
+Copy one workflow file into your repo: before merge, your agent's claim goes to ECI, and a green receipt means merge allowed. Advisory first, minimal `contents: read` permissions, no secrets, pinned actions. Full guide: [CI_JUDGE.md](CI_JUDGE.md). Synthetic only, internal weight 0, revenue 0.
+
 ## Live now — try it in minutes
 
 | Surface | Link | Status (2026-12-27) |
