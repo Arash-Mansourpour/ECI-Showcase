@@ -9,7 +9,7 @@ Zero-dependency JavaScript implementation of `eci-exact-arithmetic-v3`, shared b
 
 ## Worker deployment status
 
-The worker source is deploy-ready but NOT deployed here. Deploying requires the owner's Cloudflare account (`wrangler deploy` with `eci-verify.arashmpyuyu.workers.dev` route or a new account). The previously hosted worker at that URL is legacy and stale: it accepted false claims as `verified:true`. Do not present the hosted worker as fixed until it is actually redeployed and re-probed.
+This v3 Worker source is not the public endpoint described in the repository's root README and `mcp/README.md`; it is not claimed as deployed by this change. A false-acceptance finding in an earlier 2026-12-26 deployment snapshot is historical and does not establish the behavior of later hosted versions. Deploying this exact source would require the owner's Cloudflare account and a fresh live probe.
 
 ## Run locally
 

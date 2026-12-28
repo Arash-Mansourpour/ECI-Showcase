@@ -9,17 +9,46 @@
 
 ECI's priority is world-class **operational awareness** (a system that knows its own state, limits, and exact causes of failure) and **autonomy** (a system that senses its bottleneck, acts, verifies, and learns without routine founder supervision) — inside an immutable constitution: founder ownership and stop/kill-switch, zero budget, synthetic/shadow-only external surfaces, and no permission expansion. **No AGI or consciousness claim is made.** Maturity today, honestly: **L2 proven · L3 shadow · L4 goal · L5 research.**
 
+## 5-minute challenge — bring your agent's claim
+
+**Bring your agent's claim. ECI refutes it — or issues a hash-chained receipt.**
+
+Add this MCP endpoint to your client (one line in your MCP config):
+
+```json
+{"mcpServers":{"eci-verify":{"url":"https://eci-verify.arashmpyuyu.workers.dev/mcp"}}}
+```
+
+Then run `mission_list`, pick a mission, and `mission_submit` your 20 answers. You get a verifiable receipt, not a score someone asks you to trust.
+
+Sample verified receipt: [Maria/NIXA passport — first external contributor, 20/20](passport/nixa-maria.md). Synthetic missions only; sensitive content is refused. Honest status: revenue 0, no AGI/intelligence claim.
+
+## Every install becomes an island
+
+Install eci-verify, then run these manual steps to become an ECI island (nothing registers automatically):
+`island_register` -> first mission (`mission_list` + `mission_submit`) ->
+hash-chained receipt (`receipt_verify`) -> island passport -> weekly
+refuter board (`leaderboard`, verified receipts only, vanity weight 0).
+Full flow: [ISLAND_ONBOARDING.md](ISLAND_ONBOARDING.md).
+Synthetic only, internal evidence weight 0, revenue 0, no AGI claim.
+Rollback: `ECI_LOBEHUB_ISLAND=0`.
+
+## ECI Shadow in your CI — green receipt before merge
+
+[![ECI Agent Passport #001](passport/badge-nixa-maria.svg)](passport/nixa-maria.md)
+
+Copy one workflow file into your repo: before merge, your agent's claim goes to ECI, and a green receipt means merge allowed. Advisory first, minimal `contents: read` permissions, no secrets, pinned actions. Full guide: [CI_JUDGE.md](CI_JUDGE.md). Synthetic only, internal weight 0, revenue 0.
+
 ## Live now — try it in minutes
 
-| Surface | Link | Status (2026-12-26) |
+| Surface | Link | Status (2026-12-27) |
 |---|---|---|
-| Public API + MCP | https://eci-verify.arashmpyuyu.workers.dev | Read-only health/tool list reported v1.7.0 and **15 tools**; exact deployed source commit is unknown |
-| Health | [`/health`](https://eci-verify.arashmpyuyu.workers.dev/health) | `ok`, external users 0, revenue 0, synthetic-only |
-| Evolution network packet | [`/v1/evolution-network`](https://eci-verify.arashmpyuyu.workers.dev/v1/evolution-network) | Design only: marketplace `false`, 0 external contributors, MCP tool has no input fields |
-| Contribution ladder | [`/v1/ladder`](https://eci-verify.arashmpyuyu.workers.dev/v1/ladder) | bottleneck: first external contributor + first revenue |
+| Public API + MCP | https://eci-verify.arashmpyuyu.workers.dev | v1.10.4, **17 MCP tools**, synthetic-only |
+| Health | [`/health`](https://eci-verify.arashmpyuyu.workers.dev/health) | `ok`, external islands 1 (Maria/NIXA), revenue 0 |
+| Contribution ladder | [`/v1/ladder`](https://eci-verify.arashmpyuyu.workers.dev/v1/ladder) | bottleneck: second external island + first revenue |
 | ECI Shadow packet | [`/v1/shadow`](https://eci-verify.arashmpyuyu.workers.dev/v1/shadow) | receipt + learned rule only |
 | Group-evolving shadow | [`/v1/group`](https://eci-verify.arashmpyuyu.workers.dev/v1/group) | group is the evolution unit |
-| Missions | [`/v1/missions`](https://eci-verify.arashmpyuyu.workers.dev/v1/missions) | Three synthetic missions listed; live submission/scoring was not checked |
+| Missions | [`/v1/missions`](https://eci-verify.arashmpyuyu.workers.dev/v1/missions) | baselines published, receipts hash-chained |
 | Pages | https://arash-mansourpour.github.io/ECI-Showcase/ | live |
 | Discussions | https://github.com/Arash-Mansourpour/ECI-Showcase/discussions | open |
 
@@ -31,7 +60,33 @@ curl -X POST https://eci-verify.arashmpyuyu.workers.dev/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-The tracked source is designed to refuse sensitive content (HTTP 422); current live behavior was not POST-tested. Stars and forks weigh **0**. The live leaderboard was empty on 2026-12-26; this change did not verify an external submission or rank.
+Sensitive content is refused by design (HTTP 422). Only verified receipts rank; stars and forks weigh **0** — a fork is not a contribution, a verified submission is.
+
+## Tools
+
+The live `eci-verify` MCP server (v1.10.4, Streamable HTTP at
+`https://eci-verify.arashmpyuyu.workers.dev/mcp`) exposes 17 tools.
+Synthetic data only; sensitive content is refused.
+
+| Tool | Description |
+| --- | --- |
+| `eci_verify` | Verify a synthetic claim, returns hashed receipt |
+| `island_register` | Register an island card (anti-Sybil fingerprint) |
+| `island_validate` | Validate an island card without registering |
+| `mission_list` | List public federation missions with baselines |
+| `mission_submit` | Submit 20 boolean answers to a mission, get hash-chained receipt |
+| `receipt_verify` | Verify a receipt: eci_verify receipts via {claim,evidence,receipt}, mission receipts via full receipt fields |
+| `leaderboard` | Verified-receipts-only leaderboard |
+| `evolution_log` | Public hash-chained evolution ledger |
+| `shadow_packet` | Self-expanding ECI shadow packet spec and constitution |
+| `migration_packet` | Island migration packet: only best receipt+rule per island, GEPA Pareto candidates, held-out gate |
+| `migration_submit` | Submit island best receipt+rule for migration with held-out contamination check |
+| `receipt_feed` | Public receipt feed: every progress advertises itself with challenge and leaderboard links |
+| `challenge` | Live break-the-verifier challenge with missions, leaderboard and promotion gate |
+| `evolution_network` | Open Evolution Network: capability/hypothesis, independent evaluation, cognitive receipt, collective weight |
+| `internet_of_cognition` | Internet of Cognition: Cognitive Genome, Open Problem Exchange, proof of discovery, reuse by second island |
+| `intelligence_discovery` | Intelligence discovery infrastructure: Cognitive Compiler, holographic shards, Discovery Engine, meta-plasticity, consent twin, open protocols |
+| `shadow_return` | Return only receipt fields + learned rule from an island shadow; neuroplasticity path weight and spawn gate |
 
 ## The system in one picture
 
@@ -67,7 +122,7 @@ Recent measured results (synthetic/internal unless stated; limits included):
 
 ## Honest status
 
-- External contributors **0** · external islands **0** · external users **0** · revenue **0** · orders **0** (2026-12-26).
+- External contributors **1** (Maria/NIXA, 20/20, verified receipt) · external islands **1** · revenue **0** · orders **0** (2026-12-27).
 - No AGI, consciousness, L5, or "world's best" claim. Large claims stay UNPROVEN until raw data, code, and independent reproduction exist.
 - Forex work is demo/shadow only under a 1000-observation programme; **real-money trading is forbidden** until evidence gates and a separate founder licence.
 - Most neural components are shadow/propose-only on synthetic data until real resolved observations accumulate.
@@ -76,14 +131,12 @@ Recent measured results (synthetic/internal unless stated; limits included):
 
 1. Read [CONTRIBUTOR_FAST_PATH.md](CONTRIBUTOR_FAST_PATH.md).
 2. Pick a [good first issue](https://github.com/Arash-Mansourpour/ECI-Showcase/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or the open challenge in [issue #25](https://github.com/Arash-Mansourpour/ECI-Showcase/issues/25).
-3. Run a trusted policy on the local fixed synthetic Arena and keep its report and self-issued receipt.
+3. Register an island, run a mission, keep your hash receipt — that receipt, not a star, is your rank.
 4. Challenge our claims with unseen tests; refuting us with evidence is a contribution.
 
-## Open Evolution Network
+## Research and autonomous-agent testbed
 
-The first contributor-facing implementation is a local Arena runner and a research packet validator: [network status and gates](OPEN_EVOLUTION_NETWORK.md), [Arena quick start](CONTRIBUTOR_FAST_PATH.md), and [research kit](research/README.md). The [Autonomy Testbed design](AUTONOMY_TESTBED.md) ([فارسی](AUTONOMY_TESTBED_FA.md)) proposes a staged path for agent and robot evaluation with a default-deny action gate; the [draft run record](research/autonomy-run-record.template.json) is a starting point for reproducible evidence. Code runs on the contributor's device. The public API currently exposes a design packet, not a live capability market or verified discovery registry. There is no public rank, shared compute service, transferable research credential, or automatic private-core update. The Testbed proposal is not a live shared runner or hardware-control service.
-
-The live API health packet reports v1.7.0/15 tools while tracked `worker/worker.js` reports v1.6.0 and has no `evolution_network` handler. The deployed release is not mapped to an exact source commit. Live write/scoring behavior remains unverified.
+For a technical research path, start with the [Global Invitation](GLOBAL_INVITATION.md) and [Open Evolution Network status and gates](OPEN_EVOLUTION_NETWORK.md). The local [Arena quick start](CONTRIBUTOR_FAST_PATH.md) and [research kit](research/README.md) help contributors run and validate experiments on their own devices; their self-issued receipts are not independent certification. The [Autonomy Testbed design](AUTONOMY_TESTBED.md), also available [in Persian](AUTONOMY_TESTBED_FA.md), proposes staged evaluation for autonomous agents and robotics with a default-deny action gate. It is a research proposal, not a live shared runner or hardware-control service.
 
 Researchers in multi-agent systems, evaluation science, Persian NLP, agent protocols (MCP/A2A), and evidence-based AI governance are warmly invited. Contact: Arash Mansourpour on X — [@Ar06968745](https://x.com/Ar06968745).
 
@@ -102,6 +155,13 @@ Researchers in multi-agent systems, evaluation science, Persian NLP, agent proto
 2. L3 shadow → L4 external-accepted, gate by gate, numbers first ([L5_ROADMAP.md](L5_ROADMAP.md), [SCORECARD.md](SCORECARD.md)).
 3. 1000 resolved Forex demo/shadow observations with placebo comparison.
 4. Rust core slices with parity gates; global scale only after local proof, lawful channel, and founder approval.
+
+## License
+
+SPDX-License-Identifier: MIT
+
+This public ECI-Showcase repository is licensed under the [MIT License](LICENSE).
+Copyright (c) 2026 Arash Mansourpour.
 
 ---
 

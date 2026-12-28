@@ -1,0 +1,43 @@
+name: ECI Shadow judge (advisory)
+on: [pull_request]
+permissions: {}
+env:
+  ECI_CI_JUDGE: "1"
+  PR_TITLE: ${{ github.event.pull_request.title }}
+  PR_BODY: ${{ github.event.pull_request.body }}
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    # Advisory as shipped: continue-on-error means this can never block merge.
+    # Remove the next line + require this check in branch protection to enforce.
+    continue-on-error: true
+    steps:
+      - name: PR claim -> receipt -> verify (no secrets, no checkout needed)
+        if: env.ECI_CI_JUDGE == '1'
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          claim = ((os.environ.get("PR_TITLE","") + "\n" + (os.environ.get("PR_BODY") or ""))[:500]).strip()
+          assert claim, "empty PR title/body claim"
+          def call(method, params, id_=1):
+              body = json.dumps({"jsonrpc":"2.0","id":id_,"method":method,"params":params}).encode()
+              req = urllib.request.Request("https://eci-verify.arashmpyuyu.workers.dev/mcp", body,
+                  {"Content-Type":"application/json","Accept":"application/json, text/event-stream","User-Agent":"eci-ci-judge/1.1"})
+              raw = urllib.request.urlopen(req, timeout=20).read().decode()
+              for line in raw.splitlines():
+                  if line.startswith("data:"): raw = line[5:].strip()
+              return json.loads(raw)
+          init = call("initialize", {"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"eci-ci-judge","version":"1.1"}})
+          print("initialize:", init.get("result",{}).get("protocolVersion"))
+          try: call("notifications/initialized", {}, None)
+          except Exception as e: print("initialized notify:", e)
+          def tool(name,args):
+              out=call("tools/call",{"name":name,"arguments":args},2)
+              return json.loads(out["result"]["content"][0]["text"])
+          r=tool("eci_verify",{"claim":claim,"evidence":"synthetic/public PR claim"})
+          print("eci_verify:",r)
+          v=tool("receipt_verify",{"claim":claim,"evidence":"synthetic/public PR claim","receipt":r["receipt"]})
+          print("receipt_verify:",v)
+          assert r.get("verified") and v.get("valid"), "no green receipt"
+          print("GREEN RECEIPT (link this hash in your README):", r["receipt"])
+          PY
