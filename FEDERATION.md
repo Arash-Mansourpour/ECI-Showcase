@@ -82,9 +82,10 @@ above baseline). Stars, followers and forks weigh 0.
 
 ## Revenue share (staged terms)
 
-Probe: **5% of settled verified outcome + a fixed verification /
-platform fee**, settled-only. No charge without a settled payment and
-a lawful route. Skill rental is staged on the same settled-only rule.
+Design probe only: **5% of a settled verified outcome + a fixed verification /
+platform fee**. No payment is promised or charged today. Licensing and
+contributor contracts are not settled, so this is not an enforceable revenue
+share. Any later charge would need a lawful route and explicit terms.
 Until the first settled payment, revenue is 0 and is reported as 0.
 
 ## Run the demo

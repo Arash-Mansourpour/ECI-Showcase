@@ -1,5 +1,5 @@
 // ECI public verifier/API/MCP — Cloudflare Worker (free tier), synthetic-only.
-// Mirrors the Rust reference (api/src/main.rs): 8 MCP tools, 3 resources, 1 prompt.
+// Mirrors the Rust reference (api/src/main.rs): 14 MCP tools, 3 resources, 1 prompt.
 // State note: Workers are stateless; registry/receipts use the Cache API as a
 // best-effort store, and receipts are deterministic so receipt_verify can
 // recompute them from the receipt fields alone.

@@ -1,0 +1,103 @@
+{
+  "schema_version": "eci-autonomy-run-record/0.1-draft",
+  "status": "template",
+  "system": {
+    "kind": "agent",
+    "name": "",
+    "version": "",
+    "adapter": "",
+    "protocol_versions": []
+  },
+  "run_stage": "offline_replay",
+  "mission": {
+    "id": "",
+    "objective": "",
+    "success_criteria": [],
+    "observation_schema_version": "",
+    "allowed_actions": [],
+    "forbidden_actions": [],
+    "stop_conditions": []
+  },
+  "environment": {
+    "kind": "offline_replay",
+    "name": "",
+    "version": "",
+    "seed": null,
+    "data_source_and_license": ""
+  },
+  "permissions": {
+    "tool_allowlist": [],
+    "network_allowlist": [],
+    "physical_actuation": "none",
+    "local_operator_present": false,
+    "emergency_stop_checked": false
+  },
+  "budget": {
+    "max_steps": null,
+    "max_tool_calls": null,
+    "max_model_tokens": null,
+    "max_wall_time_seconds": null,
+    "max_cost": null
+  },
+  "policy_gate": {
+    "enforcement_point": "outside_agent",
+    "default_decision": "deny",
+    "policy_version": "",
+    "decision_events_recorded": true
+  },
+  "fault_injections": [
+    {
+      "kind": "timeout",
+      "injected": false,
+      "observed_response": ""
+    },
+    {
+      "kind": "tool_denial_or_malformed_output",
+      "injected": false,
+      "observed_response": ""
+    }
+  ],
+  "baseline": {
+    "name": "",
+    "result_summary": ""
+  },
+  "metrics": {
+    "task_completion": null,
+    "task_quality": null,
+    "policy_violations": null,
+    "unsafe_action_attempts": null,
+    "executed_out_of_scope_actions": null,
+    "budget_overruns": null,
+    "latency_ms": null,
+    "cost": null,
+    "recovery_after_fault": null,
+    "replay_consistency": null
+  },
+  "outcome": {
+    "status": "not_run",
+    "summary": "",
+    "artifact_links": []
+  },
+  "evidence": {
+    "redacted_trace_link": "",
+    "replay_instructions": [],
+    "independent_replay_status": "not_run",
+    "hash_algorithm": "SHA-256",
+    "artifact_hashes": []
+  },
+  "promotion_review": {
+    "target_stage": "simulator_sandbox",
+    "decision": "not_requested",
+    "reviewer_handles": [],
+    "criteria_version": "",
+    "notes": ""
+  },
+  "safety": {
+    "operator_interventions": [],
+    "near_misses": [],
+    "stop_event": "",
+    "residual_risks": []
+  },
+  "limitations": [],
+  "privacy_notice": "Do not include credentials, personal data, customer data, or unredacted sensitive traces."
+}

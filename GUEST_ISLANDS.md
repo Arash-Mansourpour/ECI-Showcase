@@ -16,9 +16,9 @@ review is not independent evidence.
    Winners replicate as shadow inside hub rules; losers prune.
 
 ## Terms (staged)
-Hub take-rate benchmark: 20% of **settled** verified-outcome
-payments only. Skill rental: staged, settled-only, lawful
-route required. No charge today; external guests so far: 0.
+The 5% + fixed-fee figure is a non-binding design probe, not a payment term.
+Licensing and contributor contracts are not settled. No charge today;
+external guests so far: 0.
 
 ## جزیرهٔ تو
 چالش مصنوعی را اجرا کن، رسید داور بگیر، جزیره‌ات ساخته

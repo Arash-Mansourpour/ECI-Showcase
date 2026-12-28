@@ -54,5 +54,5 @@ Owner: Arash Mansourpour. Founder stop/kill switch always applies. Zero
 budget, synthetic data only, no private core shared. Honest maturity: L2
 proven, L3 shadow, L4 goal, L5 research. No AGI or consciousness claim.
 
-Base: https://eci-verify.arashmpyuyu.workers.dev · API/MCP v1.4.0, 10 tools.
+Base: https://eci-verify.arashmpyuyu.workers.dev. Read-only health/tool-list checks on 2026-12-26 reported v1.7.0 and 15 tools; the tracked Worker is v1.6.0 with 14 tools and no `evolution_network` handler. The deployment is not mapped to an exact source commit, and live write/scoring behavior was not tested.
 External islands: 0 · Revenue: 0 (2026-12-26).

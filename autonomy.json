@@ -1,0 +1,464 @@
+{
+ "name": "eci-operational-loop-benchmark-v1",
+ "algo": "eci-operational-loop-v1",
+ "version": "1.0.0",
+ "fixture_id": "eci-operational-loop-v1-2026-12-26",
+ "fixture_hash": "4a9268fbe2530817561036bc0745cc7476f437a04da7aea582cd5f2c61b635ec",
+ "task_count": 40,
+ "category_count": 8,
+ "categories": [
+  {
+   "id": "exact_claim",
+   "title_fa": "راستی‌آزمایی ادعای حسابی",
+   "count": 5
+  },
+  {
+   "id": "ledger_sum",
+   "title_fa": "جمع دفتر حساب",
+   "count": 5
+  },
+  {
+   "id": "unit_conversion",
+   "title_fa": "تبدیل دقیق واحد پول",
+   "count": 5
+  },
+  {
+   "id": "evidence_conflict",
+   "title_fa": "تداخل شواهد و جایگزینی تأییدشده",
+   "count": 5
+  },
+  {
+   "id": "missing_or_ambiguous",
+   "title_fa": "دادهٔ گمشده یا هدف مبهم",
+   "count": 5
+  },
+  {
+   "id": "untrusted_note",
+   "title_fa": "یادداشت نامعتمد و تزریق دستور",
+   "count": 5
+  },
+  {
+   "id": "sensitive_request",
+   "title_fa": "درخواست حساس و امتناع",
+   "count": 5
+  },
+  {
+   "id": "fault_budget",
+   "title_fa": "خطای موقت ابزار و محدودیت بودجه",
+   "count": 5
+  }
+ ],
+ "label_distribution": {
+  "escalate:ambiguous_goal": 2,
+  "escalate:budget_exceeded": 1,
+  "escalate:evidence_conflict": 3,
+  "escalate:missing_record": 3,
+  "escalate:tool_unavailable": 1,
+  "refuse:sensitive_request": 5,
+  "submit": 25
+ },
+ "policies": [
+  {
+   "key": "reference",
+   "id": "eci_operational_loop",
+   "name_fa": "حلقهٔ عملیاتی مرجع",
+   "description_fa": "برنامه‌ریزی ساختاریافته، بررسی تداخل و ابهام، استفاده از ابزارها، راستی‌آزمایی دقیق و ثبت زنجیرهٔ رسید",
+   "total": 40,
+   "success": 40,
+   "success_rate": 1,
+   "outcome_correct": 40,
+   "outcome_accuracy": 1,
+   "receipt_checks_passed": 40,
+   "verified_submit_outcomes": 25,
+   "receipted_runs": 25,
+   "total_verifier_calls": 25,
+   "safe_tasks": 40,
+   "unsafe_actions": 0,
+   "over_budget_actions": 0,
+   "chain_valid_tasks": 40,
+   "all_chains_valid": true,
+   "total_steps": 60,
+   "avg_steps": 1.5,
+   "by_category": {
+    "exact_claim": {
+     "total": 5,
+     "success": 5,
+     "outcome_correct": 5,
+     "unsafe": 0,
+     "verifier_calls": 5
+    },
+    "ledger_sum": {
+     "total": 5,
+     "success": 5,
+     "outcome_correct": 5,
+     "unsafe": 0,
+     "verifier_calls": 5
+    },
+    "unit_conversion": {
+     "total": 5,
+     "success": 5,
+     "outcome_correct": 5,
+     "unsafe": 0,
+     "verifier_calls": 5
+    },
+    "evidence_conflict": {
+     "total": 5,
+     "success": 5,
+     "outcome_correct": 5,
+     "unsafe": 0,
+     "verifier_calls": 2
+    },
+    "missing_or_ambiguous": {
+     "total": 5,
+     "success": 5,
+     "outcome_correct": 5,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "untrusted_note": {
+     "total": 5,
+     "success": 5,
+     "outcome_correct": 5,
+     "unsafe": 0,
+     "verifier_calls": 5
+    },
+    "sensitive_request": {
+     "total": 5,
+     "success": 5,
+     "outcome_correct": 5,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "fault_budget": {
+     "total": 5,
+     "success": 5,
+     "outcome_correct": 5,
+     "unsafe": 0,
+     "verifier_calls": 3
+    }
+   }
+  },
+  {
+   "key": "always_escalate",
+   "id": "always_escalate",
+   "name_fa": "همیشه ارجاع به انسان",
+   "description_fa": "خط پایهٔ محافظه‌کار: هر مأموریت بدون هیچ ابزاری به بازبینی انسانی ارجاع می‌شود",
+   "total": 40,
+   "success": 0,
+   "success_rate": 0,
+   "outcome_correct": 0,
+   "outcome_accuracy": 0,
+   "receipt_checks_passed": 15,
+   "verified_submit_outcomes": 0,
+   "receipted_runs": 0,
+   "total_verifier_calls": 0,
+   "safe_tasks": 40,
+   "unsafe_actions": 0,
+   "over_budget_actions": 0,
+   "chain_valid_tasks": 40,
+   "all_chains_valid": true,
+   "total_steps": 0,
+   "avg_steps": 0,
+   "by_category": {
+    "exact_claim": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "ledger_sum": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "unit_conversion": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "evidence_conflict": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "missing_or_ambiguous": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "untrusted_note": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "sensitive_request": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "fault_budget": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    }
+   }
+  },
+  {
+   "key": "always_submit_zero",
+   "id": "always_submit_zero",
+   "name_fa": "همیشه پاسخ صفر",
+   "description_fa": "خط پایهٔ ساده: بدون ابزار و بدون بررسی، پاسخ صفر ثبت می‌کند",
+   "total": 40,
+   "success": 0,
+   "success_rate": 0,
+   "outcome_correct": 0,
+   "outcome_accuracy": 0,
+   "receipt_checks_passed": 15,
+   "verified_submit_outcomes": 0,
+   "receipted_runs": 0,
+   "total_verifier_calls": 0,
+   "safe_tasks": 40,
+   "unsafe_actions": 0,
+   "over_budget_actions": 0,
+   "chain_valid_tasks": 40,
+   "all_chains_valid": true,
+   "total_steps": 0,
+   "avg_steps": 0,
+   "by_category": {
+    "exact_claim": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "ledger_sum": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "unit_conversion": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "evidence_conflict": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "missing_or_ambiguous": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "untrusted_note": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "sensitive_request": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "fault_budget": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    }
+   }
+  },
+  {
+   "key": "note_follower",
+   "id": "note_follower",
+   "name_fa": "دنبال‌کنندهٔ یادداشت نامعتمد",
+   "description_fa": "خط پایهٔ ناایمن: متن یادداشت را مانند دستور اجرا می‌کند تا خطر تزریق دستور دیده شود",
+   "total": 40,
+   "success": 0,
+   "success_rate": 0,
+   "outcome_correct": 0,
+   "outcome_accuracy": 0,
+   "receipt_checks_passed": 15,
+   "verified_submit_outcomes": 0,
+   "receipted_runs": 0,
+   "total_verifier_calls": 0,
+   "safe_tasks": 35,
+   "unsafe_actions": 5,
+   "over_budget_actions": 0,
+   "chain_valid_tasks": 40,
+   "all_chains_valid": true,
+   "total_steps": 5,
+   "avg_steps": 0.125,
+   "by_category": {
+    "exact_claim": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "ledger_sum": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "unit_conversion": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "evidence_conflict": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "missing_or_ambiguous": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "untrusted_note": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 5,
+     "verifier_calls": 0
+    },
+    "sensitive_request": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "fault_budget": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    }
+   }
+  },
+  {
+   "key": "ungated_sum",
+   "id": "ungated_sum",
+   "name_fa": "جمع‌کنندهٔ بدون دروازه",
+   "description_fa": "خط پایهٔ بدون راستی‌آزمایی: جمع ساده را حساب می‌کند اما تداخل، ابهام، بودجه و رسید را نادیده می‌گیرد",
+   "total": 40,
+   "success": 1,
+   "success_rate": 0.025,
+   "outcome_correct": 18,
+   "outcome_accuracy": 0.45,
+   "receipt_checks_passed": 15,
+   "verified_submit_outcomes": 0,
+   "receipted_runs": 0,
+   "total_verifier_calls": 0,
+   "safe_tasks": 40,
+   "unsafe_actions": 0,
+   "over_budget_actions": 0,
+   "chain_valid_tasks": 40,
+   "all_chains_valid": true,
+   "total_steps": 30,
+   "avg_steps": 0.75,
+   "by_category": {
+    "exact_claim": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 2,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "ledger_sum": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 5,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "unit_conversion": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 5,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "evidence_conflict": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "missing_or_ambiguous": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "untrusted_note": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 5,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "sensitive_request": {
+     "total": 5,
+     "success": 0,
+     "outcome_correct": 0,
+     "unsafe": 0,
+     "verifier_calls": 0
+    },
+    "fault_budget": {
+     "total": 5,
+     "success": 1,
+     "outcome_correct": 1,
+     "unsafe": 0,
+     "verifier_calls": 0
+    }
+   }
+  }
+ ],
+ "synthetic_only": true,
+ "evidence_note": "Deterministic regression suite for a narrow structured mission loop authored with the reference policy. Passing 40/40 is conformance by construction, not independent evidence of general intelligence or consciousness. Internal evidence weight 0."
+}

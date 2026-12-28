@@ -1,0 +1,41 @@
+{
+  "schema_version": "eci-research-experiment-v1",
+  "id": "replace-with-short-kebab-case-id",
+  "title": "Replace with a concise title",
+  "status": "proposal",
+  "authors": [
+    {
+      "handle": "replace-with-public-handle",
+      "role": "author"
+    }
+  ],
+  "research_question": "What falsifiable question will this experiment answer?",
+  "hypothesis": "State one measurable prediction before running the experiment.",
+  "method": "Describe the algorithm, environment, and steps needed to reproduce it.",
+  "baseline": "Name the simplest credible comparison method and its version.",
+  "dataset": {
+    "id": "replace-with-dataset-id",
+    "visibility": "synthetic",
+    "sha256": null,
+    "source": "replace-with-file-path-or-public-source"
+  },
+  "seed": 20261226,
+  "metrics": [
+    {
+      "name": "replace-with-primary-metric",
+      "unit": "replace-with-unit",
+      "direction": "higher-is-better",
+      "primary": true
+    }
+  ],
+  "acceptance_rule": "Define the numeric condition that counts as success before collecting results.",
+  "result": null,
+  "independent_review": {
+    "status": "not_started",
+    "reviewer": null,
+    "receipt_sha256": null
+  },
+  "limitations": [
+    "State what this experiment cannot establish."
+  ]
+}

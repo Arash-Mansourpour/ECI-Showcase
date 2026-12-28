@@ -134,6 +134,10 @@ Recent measured results (synthetic/internal unless stated; limits included):
 3. Register an island, run a mission, keep your hash receipt — that receipt, not a star, is your rank.
 4. Challenge our claims with unseen tests; refuting us with evidence is a contribution.
 
+## Research and autonomous-agent testbed
+
+For a technical research path, start with the [Global Invitation](GLOBAL_INVITATION.md) and [Open Evolution Network status and gates](OPEN_EVOLUTION_NETWORK.md). The local [Arena quick start](CONTRIBUTOR_FAST_PATH.md) and [research kit](research/README.md) help contributors run and validate experiments on their own devices; their self-issued receipts are not independent certification. The [Autonomy Testbed design](AUTONOMY_TESTBED.md), also available [in Persian](AUTONOMY_TESTBED_FA.md), proposes staged evaluation for autonomous agents and robotics with a default-deny action gate. It is a research proposal, not a live shared runner or hardware-control service.
+
 Researchers in multi-agent systems, evaluation science, Persian NLP, agent protocols (MCP/A2A), and evidence-based AI governance are warmly invited. Contact: Arash Mansourpour on X — [@Ar06968745](https://x.com/Ar06968745).
 
 ## Principles

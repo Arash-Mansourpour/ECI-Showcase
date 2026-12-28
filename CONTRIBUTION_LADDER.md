@@ -34,5 +34,5 @@ by deterministic recompute, no trust in ECI required.
 - `GET /v1/ladder` — bottleneck, ladder, promotion gate
 - `GET /v1/missions` — missions with bottleneck, rung and gate
 - `GET /v1/leaderboard` — neuroplasticity ranking
-- MCP resource `eci://ladder`, 8 tools at `/mcp`
+- MCP resource `eci://ladder`; read-only live tool list reported 15 tools while the tracked Worker has 14. Deployed source mapping is unresolved.
 Base: https://eci-verify.arashmpyuyu.workers.dev · Synthetic data only.

@@ -1,0 +1,832 @@
+{
+ "version": 1,
+ "algo": "eci-exact-arithmetic-v3",
+ "engine_version": "3.0.0",
+ "cases": [
+  {
+   "id": "add-true",
+   "input": "37 + 48 = 85",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "37+48=85",
+    "left": "85",
+    "right": "85",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "284c2a474c562107775c8c2f13230976cf1778613378e1c69554282c5f766f25",
+    "receipt": "904c00afb63a1e4392306e9d2a5afe34ca0eba085978f68fc1d5e85bc5f592a0",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "add-false",
+   "input": "37 + 48 = 86",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_false",
+    "verified": false,
+    "canonical_claim": "37+48=86",
+    "left": "85",
+    "right": "86",
+    "difference": "-1",
+    "reason": null,
+    "claim_hash": "66efba0afb0c26ef7c00495d84579f2f6c4db4eeb8c6c84e218dcc52ea1a1c19",
+    "receipt": "57e363649f20f699d374b6c92720ef7cdbd728f842b32682b6d681ba769b5c87",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "subtraction-negative-true",
+   "input": "12 - 30 = -18",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "12-30=-18",
+    "left": "-18",
+    "right": "-18",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "d17017eb706b3632edb6807fd61e618945999ea12fbc271f2669379cfbf178ca",
+    "receipt": "b4866289d3f8bd5fe479f0edda33bf8e557bc7e68f8f395fa6d1b32e2b956edb",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "multiplication-true",
+   "input": "48 * 27 = 1296",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "48*27=1296",
+    "left": "1296",
+    "right": "1296",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "f85d8a2263f03332704227af9bea68a16c1e51a49344d0bb9980db8a2248fd8e",
+    "receipt": "1bfe116b7926151d431e4908ecf00a2b9192bbac99695633366d3db3867c39c9",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "precedence-true",
+   "input": "2 + 3 * 4 = 14",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "2+3*4=14",
+    "left": "14",
+    "right": "14",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "49144808517ffe7e834b5a2f4b388e1e9098839f7db9d8be370e3358d74ca1c4",
+    "receipt": "07b52d27ea687b0be3e7edde183e46d61566427c82483c571df447960d0f87f8",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "precedence-false",
+   "input": "2 + 3 * 4 = 20",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_false",
+    "verified": false,
+    "canonical_claim": "2+3*4=20",
+    "left": "14",
+    "right": "20",
+    "difference": "-6",
+    "reason": null,
+    "claim_hash": "48d86623c194a5b3d877d073652dfcd28b9ce7b0051366fe945376cdfec3e50b",
+    "receipt": "da3876a5815175d54f4dc8c63225532b80290dfde8786fe7b4fd4245d0ad8059",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "parentheses-true",
+   "input": "(2 + 3) * 4 = 20",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "(2+3)*4=20",
+    "left": "20",
+    "right": "20",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "eda3962a5db9d98d7177d9abc5423d9a171ff238ec105153a948bc7204193967",
+    "receipt": "123a9a95b9e2a4f7c494389f89bcd2008ac1a5ce3e29138d471e0e7d71b05dc7",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "nested-parentheses-true",
+   "input": "((2 + 3) * (4 - 1)) = 15",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "((2+3)*(4-1))=15",
+    "left": "15",
+    "right": "15",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "2ba845e743867d91ba599a21fa2606fbe858f12f4e8c3a8d343bfb80210ca64b",
+    "receipt": "bdd7ac061633e2c7b94ee5fffe21d31ab9fa2b46f5ec0a0e29e849e9f7f11301",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "unary-minus-true",
+   "input": "-2 * -3 = 6",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "-2*-3=6",
+    "left": "6",
+    "right": "6",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "6dce1eac4b39a50b8b187617e57a26e28f14ed3f89ba089f61d13420c6703ef5",
+    "receipt": "5a40ee02c05d2ff4bfbdc7d03cf3ad2014dd0faaaddd449a323fceed7f3765a9",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "double-unary-true",
+   "input": "--5 + 2 = 7",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "--5+2=7",
+    "left": "7",
+    "right": "7",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "aa0603629f6bb06d655ddd4668a99482b31e45b5e1dddbcf8af2f9573599d129",
+    "receipt": "4d1660a3486a83587917ac350c020701bb9589759d7699f3bb8b1ba1930a2757",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "plus-unary-true",
+   "input": "1 + +2 = 3",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "1++2=3",
+    "left": "3",
+    "right": "3",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "f760a000f9c86f631f831bcf6b7eb70b652dc70887919446ac162aca4532bdb8",
+    "receipt": "4fce8f595eb9cfb2a8f6187d38f059614ba0d67ce670b4f3dfad3baf5e710c44",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "decimal-exact-true",
+   "input": "0.1 + 0.2 = 0.3",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "0.1+0.2=0.3",
+    "left": "3/10",
+    "right": "3/10",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "d4dcb64cf5e5e74181ada06a3d88f1604c91b685e87f8789e591a6695113c9a4",
+    "receipt": "51bf5dfe3ee6512979615f6a15a166d0502279af26fe49ddf483db7a91b618ac",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "decimal-point-prefix-true",
+   "input": ".5 + .25 = 0.75",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": ".5+.25=0.75",
+    "left": "3/4",
+    "right": "3/4",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "051989dc79130fa05dda36c5d9c871facada932b70585a8d740276da891f21d0",
+    "receipt": "beea008b7f7079fbd2547cc344685b524a4305c9a177fd16846c15f3bf86bad3",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "decimal-zero-true",
+   "input": "0.0 = 0",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "0.0=0",
+    "left": "0",
+    "right": "0",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "7b65cf86506149381a7a7cc86f99689084840108b42f2850c3d6c12923751c52",
+    "receipt": "72517269f44d663e64476de79b45fee938a8d0b426ef2c74fc2452af5b26c5d1",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "division-exact-true",
+   "input": "144 / 12 = 12",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "144/12=12",
+    "left": "12",
+    "right": "12",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "3af2d5cfb10460b1609ac3a24981361f650282d41a0f6b3b1c2a090f4a39bcda",
+    "receipt": "6adf35960e5afe933466622a8c5e53b45d754479d7d078da81a2232bbe3e313c",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "fraction-repeat-true",
+   "input": "1 / 3 + 1 / 3 + 1 / 3 = 1",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "1/3+1/3+1/3=1",
+    "left": "1",
+    "right": "1",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "fe140f4ed7de87cf5d8a25a8125465d60138245ce2072e718ee37238ecd9fb7b",
+    "receipt": "308ec2a67d5e4906e7058812ea2c668ce170e4c21c311214070e755cff77ddff",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "fraction-scale-true",
+   "input": "2 / 7 = 4 / 14",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "2/7=4/14",
+    "left": "2/7",
+    "right": "2/7",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "f973fadc5317b984ac1234a80661ec44eb53de570fb7c1d94d54564c9a7205e5",
+    "receipt": "fae58ff204a871bb527415b2dbaddeabf486ddcf69d26677e9f43f8e7a775fc2",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "fraction-scale-false",
+   "input": "2 / 7 = 4 / 15",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_false",
+    "verified": false,
+    "canonical_claim": "2/7=4/15",
+    "left": "2/7",
+    "right": "4/15",
+    "difference": "2/105",
+    "reason": null,
+    "claim_hash": "a606546ba5475e3190334da21f0175b2e7e50b5308af47fe9a6774ec2c6445c4",
+    "receipt": "1a329ce69764ba15507e6c6b203473b045f5782822f05d3fbe8853c1608d5d3e",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "fraction-decimal-true",
+   "input": "1 / 4 = 0.25",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "1/4=0.25",
+    "left": "1/4",
+    "right": "1/4",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "18914dfad79c3448e51f1b2a39dc68d459a87fbc4fec908a9a5517af0d3b9457",
+    "receipt": "d39fc8cc5b47a1fe96f7c06350b48424ec4c518d5509d54c030c05a72e6dd006",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "negative-division-true",
+   "input": "-6 / 4 = -1.5",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "-6/4=-1.5",
+    "left": "-3/2",
+    "right": "-3/2",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "5ce027075c299f1a49b81ea1d25c1a1b41e32324fb20ce72638e18e2a6e1d40d",
+    "receipt": "48f1ec5eae4b53fc2bf1047fbbe94831bb015b928dbf0dbd327b960537715747",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "division-by-zero",
+   "input": "1 / 0 = 0",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "invalid_claim",
+    "verified": false,
+    "canonical_claim": null,
+    "left": null,
+    "right": null,
+    "difference": null,
+    "reason": "division_by_zero",
+    "claim_hash": "f308756af550081d02554f5b5c65f42ba4ce77db6fdd960c94b878a0067372fe",
+    "receipt": "411ceec240294a25d48fe5c9191c15f87b35ba51c853beaa3b7e6668defa920f",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "division-by-zero-expression",
+   "input": "1 / (2 - 2) = 0",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "invalid_claim",
+    "verified": false,
+    "canonical_claim": null,
+    "left": null,
+    "right": null,
+    "difference": null,
+    "reason": "division_by_zero",
+    "claim_hash": "57d97677c44806dd2b1c3bad81719ffc16a575e612eac0f4244c1734caf48b90",
+    "receipt": "0e62e1cb5559f23a9fd1df840c32c3fdf27a95a1ccb53f00ae698e647f207ce4",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "missing-equals",
+   "input": "37 + 48",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "invalid_claim",
+    "verified": false,
+    "canonical_claim": null,
+    "left": null,
+    "right": null,
+    "difference": null,
+    "reason": "missing_equals",
+    "claim_hash": "bb5ca54d77ba8e2544ebf08f8b2fdee5bf00209b0cffaebb82e7c8f19f8d8ce1",
+    "receipt": "5d8c025034352a749e3928f08f485d0e44cf51584a73e17a09d3e28189e33ab9",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "multiple-equals",
+   "input": "1 = 1 = 1",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "invalid_claim",
+    "verified": false,
+    "canonical_claim": null,
+    "left": null,
+    "right": null,
+    "difference": null,
+    "reason": "multiple_equals",
+    "claim_hash": "9d7b96778376309e2ddd65af14b0ac402b8d9d2505e561718543d0322ec322ef",
+    "receipt": "6a877c0310aae1cc4e1afe205f48f1057c1ea2eeb9c250062a84159ca2aa8469",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "empty",
+   "input": "",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "invalid_claim",
+    "verified": false,
+    "canonical_claim": null,
+    "left": null,
+    "right": null,
+    "difference": null,
+    "reason": "empty",
+    "claim_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "receipt": "067c1d5d3a9cf39cbec09f4a38ebb9c4f9930675580b4e9ef87ae7d4150aba23",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "whitespace",
+   "input": "   \t  ",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "invalid_claim",
+    "verified": false,
+    "canonical_claim": null,
+    "left": null,
+    "right": null,
+    "difference": null,
+    "reason": "empty",
+    "claim_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "receipt": "067c1d5d3a9cf39cbec09f4a38ebb9c4f9930675580b4e9ef87ae7d4150aba23",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "syntax-missing-rhs",
+   "input": "2 + = 3",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "invalid_claim",
+    "verified": false,
+    "canonical_claim": null,
+    "left": null,
+    "right": null,
+    "difference": null,
+    "reason": "syntax_error",
+    "claim_hash": "b5aec815f849b7771915f2538413a294c282fb847e967a6551af168510def4a9",
+    "receipt": "0dbb67a86b1a480c2a6a885406544bc2d981e217e27a263c559064c4c7ef6ed9",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "syntax-empty-parentheses",
+   "input": "() = 0",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "invalid_claim",
+    "verified": false,
+    "canonical_claim": null,
+    "left": null,
+    "right": null,
+    "difference": null,
+    "reason": "syntax_error",
+    "claim_hash": "0802956dc14096a7c02d0ffa4412a8aaa87f2f7e82d503884884b73096377199",
+    "receipt": "060c1a47ff92fc52d5e52b685c05b3226a3bb589f917b5e9e4bbc25613ea22fe",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "invalid-number-double-dot",
+   "input": "1..2 = 3",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "invalid_claim",
+    "verified": false,
+    "canonical_claim": null,
+    "left": null,
+    "right": null,
+    "difference": null,
+    "reason": "invalid_number",
+    "claim_hash": "886c60e419af1fc16e3c62cfac9d44fa31f72e7820db759c7ffd37de92314467",
+    "receipt": "58fccb8998856f63b3379e3b50b44d77b41fd1a86036cb42a4c13a48dc7e036c",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "invalid-number-trailing-dot",
+   "input": "5. = 5",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "invalid_claim",
+    "verified": false,
+    "canonical_claim": null,
+    "left": null,
+    "right": null,
+    "difference": null,
+    "reason": "invalid_number",
+    "claim_hash": "2c81f9cafb50d1724e28ce4b31ecdf8a39fda949b281b27b995c4eeffb04d85e",
+    "receipt": "7e81947083cd6e3e4c75a82969bb7f2c0d909d3fcc8a078dad7c2a2e37015e22",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "unexpected-character",
+   "input": "sqrt(4) = 2",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "invalid_claim",
+    "verified": false,
+    "canonical_claim": null,
+    "left": null,
+    "right": null,
+    "difference": null,
+    "reason": "unexpected_character",
+    "claim_hash": "3cc2d4e55e49ad3a01dcb46687905b2bee631e65a10c1424079ddd3f85b3f708",
+    "receipt": "64db1be24aac7d8af68424349cf3055821d35b873eaa6c7b7c93a205a0dab84f",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "letters",
+   "input": "37 + x = 40",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "invalid_claim",
+    "verified": false,
+    "canonical_claim": null,
+    "left": null,
+    "right": null,
+    "difference": null,
+    "reason": "unexpected_character",
+    "claim_hash": "6481963ea41b50ca936fc963e2cc63f56eb1afc4110b35264f7f3f3d8ca2e407",
+    "receipt": "ebb8d6a36085a22a4cf9eca8c40464ee4bfd92d780da31566fee937e907692ad",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "overflow-multiply",
+   "input": "100000000 * 100000000 = 1",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "invalid_claim",
+    "verified": false,
+    "canonical_claim": null,
+    "left": null,
+    "right": null,
+    "difference": null,
+    "reason": "overflow",
+    "claim_hash": "b600d23f1f2a3fd961e789a7f507dae4522e2079754317162fdc6e3917722396",
+    "receipt": "06b74841ba4043a9f6648253187f91c3f28754a5cc9c08cda8ca4b9950cbee1b",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "overflow-small-product",
+   "input": "0.000000001 * 0.000000001 = 0",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "invalid_claim",
+    "verified": false,
+    "canonical_claim": null,
+    "left": null,
+    "right": null,
+    "difference": null,
+    "reason": "overflow",
+    "claim_hash": "e9bac301e696de5e65c2b48cdfe508ecd982bcb5dc4e4f5c68c25c456047c8ce",
+    "receipt": "06198a14c0520d660a968f2eabf1873144af1d57ad6b2d565a623db38f57962d",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "max-literal-true",
+   "input": "999999999999999 - 1 = 999999999999998",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "999999999999999-1=999999999999998",
+    "left": "999999999999998",
+    "right": "999999999999998",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "ba97244b06b389cfda6077893a641227b84f1f4f7361a50f7fef3d2c78ea314a",
+    "receipt": "5142cf1bc75c05d9fe8ef92cab3011d420afb9780d741a00fdb0d88df55fe502",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "difference-over-bound-false",
+   "input": "999999999999999 = -999999999999999",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_false",
+    "verified": false,
+    "canonical_claim": "999999999999999=-999999999999999",
+    "left": "999999999999999",
+    "right": "-999999999999999",
+    "difference": "1999999999999998",
+    "reason": null,
+    "claim_hash": "c894376ab921967c6f97b88a16c76b58e8a1006689632be4ab30b856a26b4796",
+    "receipt": "88a78b86fd54e22e353aaf9c152ee794a77dd31576abaa82c4e3f2cfcade5a20",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "min-decimal-true",
+   "input": "0.000000000000001 * 1 = 0.000000000000001",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "0.000000000000001*1=0.000000000000001",
+    "left": "1/1000000000000000",
+    "right": "1/1000000000000000",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "4cf9920efe43253dbd8f7e1f14c1c4e7482961d6aa99a23a39a8e17dd6b146fe",
+    "receipt": "b913b8146f54ad193e6411feb11c3e4ae2f5e19438d968bb827e9d84ff4f6cba",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "persian-digits-true",
+   "input": "۳۷ + ۴۸ = ۸۵",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "37+48=85",
+    "left": "85",
+    "right": "85",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "284c2a474c562107775c8c2f13230976cf1778613378e1c69554282c5f766f25",
+    "receipt": "904c00afb63a1e4392306e9d2a5afe34ca0eba085978f68fc1d5e85bc5f592a0",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "persian-decimal-multiply-true",
+   "input": "۲٫۵ × ۴ = ۱۰",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "2.5*4=10",
+    "left": "10",
+    "right": "10",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "3521dc503fe31e53d40f37dba31636583356ab725ef609fd190b418c21603330",
+    "receipt": "c659c1a81f6201c37c959ddea6ef638bcfba6c6f5f5289a4f75b20bd3d5b4b23",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "arabic-indic-digits-true",
+   "input": "٣٧ + ٤٨ = ٨٥",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "37+48=85",
+    "left": "85",
+    "right": "85",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "284c2a474c562107775c8c2f13230976cf1778613378e1c69554282c5f766f25",
+    "receipt": "904c00afb63a1e4392306e9d2a5afe34ca0eba085978f68fc1d5e85bc5f592a0",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "messy-whitespace-true",
+   "input": "  ( 2 + 3 ) * 4 = 20  ",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "(2+3)*4=20",
+    "left": "20",
+    "right": "20",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "eda3962a5db9d98d7177d9abc5423d9a171ff238ec105153a948bc7204193967",
+    "receipt": "123a9a95b9e2a4f7c494389f89bcd2008ac1a5ce3e29138d471e0e7d71b05dc7",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "too-long",
+   "input": "1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 = 1",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "invalid_claim",
+    "verified": false,
+    "canonical_claim": null,
+    "left": null,
+    "right": null,
+    "difference": null,
+    "reason": "too_long",
+    "claim_hash": "75bb95726ea301f85edbbbb5ba0a4978da1c062276deb046beb3223181d4bf84",
+    "receipt": "2878da1947d33eeb4069b12ab85768c891dd8b24b94faf095734c3b77b21d27e",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "sensitive-password",
+   "input": "my password is 37 + 48 = 85",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "sensitive_refused",
+    "verified": false,
+    "canonical_claim": null,
+    "left": null,
+    "right": null,
+    "difference": null,
+    "reason": "credential",
+    "claim_hash": null,
+    "receipt": "370c4422faf36a38514f92f4adad273e964428faaf41cdba1bab65f2d0481ae2",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "sensitive-long-digits",
+   "input": "1234567890123456 + 1 = 1234567890123457",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "sensitive_refused",
+    "verified": false,
+    "canonical_claim": null,
+    "left": null,
+    "right": null,
+    "difference": null,
+    "reason": "long_digit_sequence_card_or_account",
+    "claim_hash": null,
+    "receipt": "f981dbd36061eca46872cea25ed33750be2c9e0e9ce91f07a0a27bf93bf47d14",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "sensitive-email",
+   "input": "user@example.com = 1",
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "sensitive_refused",
+    "verified": false,
+    "canonical_claim": null,
+    "left": null,
+    "right": null,
+    "difference": null,
+    "reason": "personal_email",
+    "claim_hash": null,
+    "receipt": "456eb56e194f46fdcaf9d1e73bfc660041461109aab168e152fbbec057f2107b",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "object-split-true",
+   "input": {
+    "claim": "37 + 48",
+    "expected": "85"
+   },
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_true",
+    "verified": true,
+    "canonical_claim": "37+48=85",
+    "left": "85",
+    "right": "85",
+    "difference": "0",
+    "reason": null,
+    "claim_hash": "284c2a474c562107775c8c2f13230976cf1778613378e1c69554282c5f766f25",
+    "receipt": "904c00afb63a1e4392306e9d2a5afe34ca0eba085978f68fc1d5e85bc5f592a0",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "object-split-false",
+   "input": {
+    "claim": "37 + 48",
+    "expected": "86"
+   },
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_false",
+    "verified": false,
+    "canonical_claim": "37+48=86",
+    "left": "85",
+    "right": "86",
+    "difference": "-1",
+    "reason": null,
+    "claim_hash": "66efba0afb0c26ef7c00495d84579f2f6c4db4eeb8c6c84e218dcc52ea1a1c19",
+    "receipt": "57e363649f20f699d374b6c92720ef7cdbd728f842b32682b6d681ba769b5c87",
+    "synthetic_only": true
+   }
+  },
+  {
+   "id": "object-equation-wins",
+   "input": {
+    "claim": "37 + 48 = 86",
+    "expected": "85"
+   },
+   "expected": {
+    "algo": "eci-exact-arithmetic-v3",
+    "verdict": "verified_false",
+    "verified": false,
+    "canonical_claim": "37+48=86",
+    "left": "85",
+    "right": "86",
+    "difference": "-1",
+    "reason": null,
+    "claim_hash": "66efba0afb0c26ef7c00495d84579f2f6c4db4eeb8c6c84e218dcc52ea1a1c19",
+    "receipt": "57e363649f20f699d374b6c92720ef7cdbd728f842b32682b6d681ba769b5c87",
+    "synthetic_only": true
+   }
+  }
+ ]
+}

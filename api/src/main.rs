@@ -81,6 +81,346 @@ fn parse(x: &str) -> Result<J, String> { let mut p = P { b: x.as_bytes(), i: 0 }
 fn obj(m: Vec<(&str, J)>) -> J { J::O(m.into_iter().map(|(k, v)| (k.to_string(), v)).collect()) }
 fn js(x: &str) -> J { J::S(x.to_string()) }
 
+// ---------- exact arithmetic claim verifier v3 ----------
+// Shared semantics with conformance/reference.py, verifier/eci-verifier.js and
+// mcp-server/eci_verify_server.py. Synthetic/public arithmetic only.
+const VERIFY_ALGO: &str = "eci-exact-arithmetic-v3";
+const VERIFY_MAX_ABS: i128 = 1_000_000_000_000_000; // 10^15
+const VERIFY_MAX_INPUT_CHARS: usize = 200;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Rat { num: i128, den: i128 }
+
+fn rat_gcd(mut a: u128, mut b: u128) -> u128 {
+    while b != 0 { let t = a % b; a = b; b = t; }
+    a
+}
+
+impl Rat {
+    fn normalize(mut num: i128, mut den: i128) -> Rat {
+        if den < 0 { num = -num; den = -den; }
+        let g = rat_gcd(num.unsigned_abs(), den as u128);
+        if g > 1 { num /= g as i128; den /= g as i128; }
+        Rat { num, den }
+    }
+    fn bounded(self) -> Result<Rat, &'static str> {
+        if self.num.unsigned_abs() > VERIFY_MAX_ABS as u128 || self.den as u128 > VERIFY_MAX_ABS as u128 {
+            Err("overflow")
+        } else { Ok(self) }
+    }
+    fn new(num: i128, den: i128) -> Result<Rat, &'static str> {
+        if den == 0 { return Err("division_by_zero"); }
+        Rat::normalize(num, den).bounded()
+    }
+    fn add(a: Rat, b: Rat) -> Result<Rat, &'static str> {
+        let n = a.num.checked_mul(b.den).ok_or("overflow")?
+            .checked_add(b.num.checked_mul(a.den).ok_or("overflow")?).ok_or("overflow")?;
+        let d = a.den.checked_mul(b.den).ok_or("overflow")?;
+        Rat::new(n, d)
+    }
+    fn sub(a: Rat, b: Rat) -> Result<Rat, &'static str> {
+        let n = a.num.checked_mul(b.den).ok_or("overflow")?
+            .checked_sub(b.num.checked_mul(a.den).ok_or("overflow")?).ok_or("overflow")?;
+        let d = a.den.checked_mul(b.den).ok_or("overflow")?;
+        Rat::new(n, d)
+    }
+    fn mul(a: Rat, b: Rat) -> Result<Rat, &'static str> {
+        let n = a.num.checked_mul(b.num).ok_or("overflow")?;
+        let d = a.den.checked_mul(b.den).ok_or("overflow")?;
+        Rat::new(n, d)
+    }
+    fn div(a: Rat, b: Rat) -> Result<Rat, &'static str> {
+        if b.num == 0 { return Err("division_by_zero"); }
+        let n = a.num.checked_mul(b.den).ok_or("overflow")?;
+        let d = a.den.checked_mul(b.num).ok_or("overflow")?;
+        Rat::new(n, d)
+    }
+    fn neg(a: Rat) -> Result<Rat, &'static str> {
+        Rat::new(a.num.checked_neg().ok_or("overflow")?, a.den)
+    }
+    fn text(&self) -> String {
+        if self.den == 1 { self.num.to_string() } else { format!("{}/{}", self.num, self.den) }
+    }
+    fn diff_text(a: Rat, b: Rat) -> String {
+        let n = a.num.checked_mul(b.den)
+            .and_then(|x| b.num.checked_mul(a.den).and_then(|y| x.checked_sub(y)));
+        let d = a.den.checked_mul(b.den);
+        match (n, d) {
+            (Some(n), Some(d)) => Rat::normalize(n, d).text(),
+            _ => "overflow".into(),
+        }
+    }
+}
+
+fn verify_normalize(text: &str) -> String {
+    let mapped: String = text.chars().map(|c| match c {
+        '\u{06F0}'..='\u{06F9}' => char::from_u32('0' as u32 + (c as u32 - 0x06F0)).unwrap(),
+        '\u{0660}'..='\u{0669}' => char::from_u32('0' as u32 + (c as u32 - 0x0660)).unwrap(),
+        '\u{066B}' => '.', '\u{2212}' => '-', '\u{00D7}' => '*', '\u{00F7}' => '/',
+        '\u{FF1D}' => '=', '\u{FF0B}' => '+', '\u{FF0D}' => '-', '\u{FF0A}' => '*',
+        '\u{FF0F}' => '/', '\u{FF08}' => '(', '\u{FF09}' => ')', _ => c,
+    }).collect();
+    mapped.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+fn looks_like_email(s: &str) -> bool {
+    let b = s.as_bytes();
+    for (i, &ch) in b.iter().enumerate() {
+        if ch != b'@' { continue; }
+        let mut left = i;
+        while left > 0 && (b[left - 1].is_ascii_alphanumeric() || b"._%+-".contains(&b[left - 1])) {
+            left -= 1;
+        }
+        if left == i { continue; }
+        let mut end = i + 1;
+        while end < b.len() && (b[end].is_ascii_alphanumeric() || b[end] == b'.' || b[end] == b'-') {
+            end += 1;
+        }
+        if let Some(pos) = b[i + 1..end].iter().rposition(|&c| c == b'.') {
+            let tld = &b[i + 1 + pos + 1..end];
+            if tld.len() >= 2 && tld.iter().all(|c| c.is_ascii_alphabetic()) { return true; }
+        }
+    }
+    false
+}
+
+fn has_long_digit_run(s: &str, threshold: usize) -> bool {
+    let mut run = 0usize;
+    for c in s.chars() {
+        if c.is_ascii_digit() {
+            run += 1;
+            if run >= threshold { return true; }
+        } else { run = 0; }
+    }
+    false
+}
+
+fn verify_sensitive_cause(raw: &str) -> Option<&'static str> {
+    let low = raw.to_lowercase();
+    for term in ["password", "passcode", "api_key", "apikey", "secret", "bearer ",
+                 "private key", "authorization:"] {
+        if low.contains(term) { return Some("credential"); }
+    }
+    if looks_like_email(raw) { return Some("personal_email"); }
+    if has_long_digit_run(raw, 16) { return Some("long_digit_sequence_card_or_account"); }
+    None
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+enum VTok { Num(String), Sym(char) }
+
+fn verify_tokenize(src: &str) -> Result<Vec<VTok>, &'static str> {
+    let ch: Vec<char> = src.chars().collect();
+    let mut out = Vec::new();
+    let mut i = 0usize;
+    while i < ch.len() {
+        let c = ch[i];
+        if c.is_whitespace() { i += 1; continue; }
+        if "+-*/()=".contains(c) { out.push(VTok::Sym(c)); i += 1; continue; }
+        if c.is_ascii_digit() || c == '.' {
+            let start = i;
+            if c == '.' {
+                i += 1;
+                if i >= ch.len() || !ch[i].is_ascii_digit() { return Err("invalid_number"); }
+                while i < ch.len() && ch[i].is_ascii_digit() { i += 1; }
+            } else {
+                while i < ch.len() && ch[i].is_ascii_digit() { i += 1; }
+                if i < ch.len() && ch[i] == '.' {
+                    i += 1;
+                    if i >= ch.len() || !ch[i].is_ascii_digit() { return Err("invalid_number"); }
+                    while i < ch.len() && ch[i].is_ascii_digit() { i += 1; }
+                }
+            }
+            let raw: String = ch[start..i].iter().collect();
+            if raw.len() > 40 { return Err("overflow"); }
+            out.push(VTok::Num(raw));
+            continue;
+        }
+        return Err("unexpected_character");
+    }
+    Ok(out)
+}
+
+fn verify_parse_number(raw: &str) -> Result<Rat, &'static str> {
+    if let Some((whole, frac)) = raw.split_once('.') {
+        let whole = if whole.is_empty() { "0" } else { whole };
+        if whole.len() > 15 || frac.len() > 15 { return Err("overflow"); }
+        let mut joined = String::with_capacity(whole.len() + frac.len());
+        joined.push_str(whole); joined.push_str(frac);
+        let n: i128 = joined.parse().map_err(|_| "overflow")?;
+        let mut d: i128 = 1;
+        for _ in 0..frac.len() { d = d.checked_mul(10).ok_or("overflow")?; }
+        Rat::new(n, d)
+    } else {
+        if raw.len() > 15 { return Err("overflow"); }
+        let n: i128 = raw.parse().map_err(|_| "overflow")?;
+        Rat::new(n, 1)
+    }
+}
+
+struct VParser { tokens: Vec<VTok>, i: usize, canonical: String }
+
+impl VParser {
+    fn new(tokens: Vec<VTok>) -> Self {
+        VParser { tokens, i: 0, canonical: String::new() }
+    }
+    fn peek(&self) -> Option<VTok> { self.tokens.get(self.i).cloned() }
+    fn expr(&mut self) -> Result<Rat, &'static str> {
+        let mut value = self.term()?;
+        loop {
+            match self.peek() {
+                Some(VTok::Sym(op)) if op == '+' || op == '-' => {
+                    self.i += 1; self.canonical.push(op);
+                    let rhs = self.term()?;
+                    value = if op == '+' { Rat::add(value, rhs)? } else { Rat::sub(value, rhs)? };
+                }
+                _ => return Ok(value),
+            }
+        }
+    }
+    fn term(&mut self) -> Result<Rat, &'static str> {
+        let mut value = self.unary()?;
+        loop {
+            match self.peek() {
+                Some(VTok::Sym(op)) if op == '*' || op == '/' => {
+                    self.i += 1; self.canonical.push(op);
+                    let rhs = self.unary()?;
+                    value = if op == '*' { Rat::mul(value, rhs)? } else { Rat::div(value, rhs)? };
+                }
+                _ => return Ok(value),
+            }
+        }
+    }
+    fn unary(&mut self) -> Result<Rat, &'static str> {
+        let mut neg = false;
+        loop {
+            match self.peek() {
+                Some(VTok::Sym(op)) if op == '+' || op == '-' => {
+                    self.i += 1; self.canonical.push(op);
+                    if op == '-' { neg = !neg; }
+                }
+                _ => break,
+            }
+        }
+        let value = self.primary()?;
+        if neg { Rat::neg(value) } else { Ok(value) }
+    }
+    fn primary(&mut self) -> Result<Rat, &'static str> {
+        match self.peek() {
+            Some(VTok::Num(raw)) => {
+                self.i += 1;
+                self.canonical.push_str(&raw);
+                verify_parse_number(&raw)
+            }
+            Some(VTok::Sym('(')) => {
+                self.i += 1; self.canonical.push('(');
+                let value = self.expr()?;
+                match self.peek() {
+                    Some(VTok::Sym(')')) => { self.i += 1; self.canonical.push(')'); Ok(value) }
+                    _ => Err("syntax_error"),
+                }
+            }
+            _ => Err("syntax_error"),
+        }
+    }
+}
+
+fn parse_claim_v3(raw: &str) -> Result<(Rat, Rat, String), &'static str> {
+    let tokens = verify_tokenize(raw)?;
+    let eqs = tokens.iter().filter(|t| matches!(t, VTok::Sym('='))).count();
+    if eqs == 0 { return Err("missing_equals"); }
+    if eqs > 1 { return Err("multiple_equals"); }
+    let mut parser = VParser::new(tokens);
+    let left = parser.expr()?;
+    match parser.peek() {
+        Some(VTok::Sym('=')) => { parser.i += 1; parser.canonical.push('='); }
+        _ => return Err("syntax_error"),
+    }
+    let right = parser.expr()?;
+    if parser.peek().is_some() { return Err("syntax_error"); }
+    Ok((left, right, parser.canonical))
+}
+
+#[derive(Clone, Debug)]
+struct VerifyOutcome {
+    verdict: &'static str,
+    verified: bool,
+    canonical_claim: Option<String>,
+    left: Option<String>,
+    right: Option<String>,
+    difference: Option<String>,
+    reason: Option<&'static str>,
+    claim_hash: Option<String>,
+    receipt: String,
+}
+
+fn parsed_outcome(left: Rat, right: Rat, canonical: String) -> VerifyOutcome {
+    let verdict = if left == right { "verified_true" } else { "verified_false" };
+    let left_s = left.text();
+    let right_s = right.text();
+    let payload = format!("{}|parsed|{}|{}|{}|{}", VERIFY_ALGO, canonical, verdict, left_s, right_s);
+    VerifyOutcome {
+        verdict, verified: verdict == "verified_true",
+        canonical_claim: Some(canonical.clone()), left: Some(left_s), right: Some(right_s),
+        difference: Some(Rat::diff_text(left, right)), reason: None,
+        claim_hash: Some(sha256(canonical.as_bytes())), receipt: sha256(payload.as_bytes()),
+    }
+}
+
+fn invalid_outcome(reason: &'static str, raw: &str) -> VerifyOutcome {
+    let payload = format!("{}|invalid|{}|{}", VERIFY_ALGO, raw, reason);
+    VerifyOutcome {
+        verdict: "invalid_claim", verified: false, canonical_claim: None, left: None, right: None,
+        difference: None, reason: Some(reason), claim_hash: Some(sha256(raw.as_bytes())),
+        receipt: sha256(payload.as_bytes()),
+    }
+}
+
+fn sensitive_outcome(cause: &'static str) -> VerifyOutcome {
+    let payload = format!("{}|sensitive|{}", VERIFY_ALGO, cause);
+    VerifyOutcome {
+        verdict: "sensitive_refused", verified: false, canonical_claim: None, left: None,
+        right: None, difference: None, reason: Some(cause), claim_hash: None,
+        receipt: sha256(payload.as_bytes()),
+    }
+}
+
+fn verify_claim_v3(claim: &str) -> VerifyOutcome {
+    let raw = verify_normalize(claim);
+    if let Some(cause) = verify_sensitive_cause(&raw) { return sensitive_outcome(cause); }
+    if raw.is_empty() { return invalid_outcome("empty", &raw); }
+    if raw.chars().count() > VERIFY_MAX_INPUT_CHARS { return invalid_outcome("too_long", &raw); }
+    match parse_claim_v3(&raw) {
+        Ok((left, right, canonical)) => parsed_outcome(left, right, canonical),
+        Err(reason) => invalid_outcome(reason, &raw),
+    }
+}
+
+fn verify_object_v3(claim: &str, expected: Option<&str>) -> VerifyOutcome {
+    let norm = verify_normalize(claim);
+    if !norm.contains('=') {
+        if let Some(exp) = expected {
+            if !verify_normalize(exp).is_empty() {
+                return verify_claim_v3(&format!("{claim} = {exp}"));
+            }
+        }
+    }
+    verify_claim_v3(claim)
+}
+
+fn opt_js(v: Option<&str>) -> J { v.map(js).unwrap_or(J::N) }
+
+fn outcome_json(o: &VerifyOutcome) -> J {
+    obj(vec![
+        ("algo", js(VERIFY_ALGO)), ("verdict", js(o.verdict)), ("verified", J::B(o.verified)),
+        ("canonical_claim", opt_js(o.canonical_claim.as_deref())),
+        ("left", opt_js(o.left.as_deref())), ("right", opt_js(o.right.as_deref())),
+        ("difference", opt_js(o.difference.as_deref())), ("reason", opt_js(o.reason)),
+        ("claim_hash", opt_js(o.claim_hash.as_deref())), ("receipt", js(&o.receipt)),
+        ("synthetic_only", J::B(true)),
+    ])
+}
+
 // ---------- SHA-256 (compact, public-domain algorithm) ----------
 fn sha256(data: &[u8]) -> String {
     const K: [u32; 64] = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
@@ -116,14 +456,8 @@ fn truth(m: &Mission, i: usize) -> bool {
     sha256(format!("eci-mission:{}:{}:{}", m.seed, m.id, i).as_bytes()).as_bytes()[0] % 2 == 0
 }
 fn sensitive(x: &str) -> Option<&'static str> {
-    let l = x.to_lowercase();
-    for (pat, cause) in [("password", "credential"), ("api_key", "credential"), ("apikey", "credential"),
-        ("secret", "credential"), ("bearer ", "credential"), ("sheba", "banking"), ("iban", "banking"),
-        ("@gmail", "personal_email"), ("@yahoo", "personal_email"), ("@proton", "personal_email")] {
-        if l.contains(pat) { return Some(cause); } }
-    let digits: String = x.chars().filter(|c| c.is_ascii_digit()).collect();
-    if digits.len() >= 16 { return Some("long_digit_sequence_card_or_account"); }
-    None
+    let normalized = verify_normalize(x);
+    verify_sensitive_cause(&normalized)
 }
 fn scan_sensitive(j: &J) -> Option<&'static str> {
     match j { J::S(s) => sensitive(s), J::A(a) => a.iter().find_map(scan_sensitive),
@@ -189,15 +523,18 @@ fn handle(st: &mut State, method: &str, path: &str, body: &J, client: &str) -> (
                 st.islands.insert(id.clone(), card);
                 (201, obj(vec![("registered", J::B(true)), ("island_id", js(&id)), ("fingerprint_hash", js(&fp))])) }
             Err(e) => e },
-        ("POST", "/v1/verify") => { // eci_verify: claim + evidence, synthetic only
+        ("POST", "/v1/verify") => { // eci_verify v3: exact synthetic arithmetic claim check
             if let Some(c) = scan_sensitive(body) { return err(422, &format!("sensitive_refused:{c}")); }
-            let claim = body.get("claim").and_then(|v| v.s()).unwrap_or("");
-            if claim.is_empty() { return err(400, "missing:claim"); }
-            let ev = body.get("evidence").and_then(|v| v.s()).unwrap_or("");
-            let verdict = if ev.len() >= 20 { "supported_by_supplied_evidence" } else { "unsupported_no_evidence" };
-            (200, obj(vec![("verdict", js(verdict)), ("claim_hash", js(&sha256(claim.as_bytes()))),
-                ("receipt", js(&sha256(format!("verify:{claim}:{ev}").as_bytes()))),
-                ("note", js("synthetic/public claims only; not independent evidence"))])) }
+            let Some(claim) = body.get("claim").and_then(|v| v.s()) else {
+                return err(400, "missing:claim");
+            };
+            let expected = body.get("expected").and_then(|v| v.s());
+            let outcome = verify_object_v3(claim, expected);
+            if outcome.verdict == "sensitive_refused" {
+                return err(422, &format!("sensitive_refused:{}", outcome.reason.unwrap_or("unknown")));
+            }
+            (200, outcome_json(&outcome))
+        }
         ("POST", "/v1/receipts/verify") => {
             let h = body.get("receipt_hash").and_then(|v| v.s()).unwrap_or("");
             let found = st.receipts.iter().find(|r| r.get("receipt_hash").and_then(|v| v.s()) == Some(h));
@@ -226,16 +563,30 @@ fn handle(st: &mut State, method: &str, path: &str, body: &J, client: &str) -> (
 }
 
 // ---------- MCP (JSON-RPC 2.0, protocol 2024-11-05) ----------
-fn tools() -> J { let t = |n: &str, d: &str| obj(vec![("name", js(n)), ("description", js(d)),
-    ("inputSchema", obj(vec![("type", js("object"))]))]);
-    J::A(vec![t("eci_verify", "Verify a synthetic/public claim against supplied evidence"),
+fn tools() -> J {
+    let t = |n: &str, d: &str| obj(vec![("name", js(n)), ("description", js(d)),
+        ("inputSchema", obj(vec![("type", js("object"))]))]);
+    let verify_schema = obj(vec![
+        ("type", js("object")),
+        ("properties", obj(vec![
+            ("claim", obj(vec![("type", js("string"))])),
+            ("expected", obj(vec![("type", js("string"))])),
+        ])),
+        ("required", J::A(vec![js("claim")])),
+    ]);
+    J::A(vec![obj(vec![
+            ("name", js("eci_verify")),
+            ("description", js("Exact arithmetic claim verifier: full equation in claim, or expression in claim plus expected. Handles + - * /, parentheses, unary signs, decimals and Persian/ASCII digits. Synthetic/public arithmetic only; not a fact checker.")),
+            ("inputSchema", verify_schema),
+        ]),
         t("island_register", "Register an island card (anti-Sybil fingerprint)"),
         t("island_validate", "Validate an island card without registering"),
         t("mission_list", "List public federation missions with baselines"),
         t("mission_submit", "Submit 20 boolean answers to a mission, get hash-chained receipt"),
         t("receipt_verify", "Verify a receipt hash in the evolution ledger"),
         t("leaderboard", "Verified-receipts-only leaderboard"),
-        t("evolution_log", "Public hash-chained evolution ledger")]) }
+        t("evolution_log", "Public hash-chained evolution ledger")])
+}
 fn mcp(st: &mut State, req: &J, client: &str) -> J {
     let id = req.get("id").cloned().unwrap_or(J::N);
     let method = req.get("method").and_then(|v| v.s()).unwrap_or("");
@@ -367,6 +718,108 @@ mod tests {
         assert!(r.dump().contains("mission_submit"));
         let r = mcp(&mut st, &parse(r#"{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"mission_list","arguments":{}}}"#).unwrap(), "t");
         assert!(r.dump().contains("mission-001")); }
+    #[test] fn verify_v3_true_false_exact() {
+        let r = verify_claim_v3("37 + 48 = 85");
+        assert_eq!(r.verdict, "verified_true"); assert!(r.verified);
+        assert_eq!(r.canonical_claim.as_deref(), Some("37+48=85"));
+        assert_eq!(r.difference.as_deref(), Some("0"));
+        assert_eq!(r.receipt, "904c00afb63a1e4392306e9d2a5afe34ca0eba085978f68fc1d5e85bc5f592a0");
+        let r = verify_claim_v3("0.1 + 0.2 = 0.3");
+        assert_eq!(r.verdict, "verified_true");
+        assert_eq!(r.left.as_deref(), Some("3/10"));
+        assert_eq!(r.receipt, "51bf5dfe3ee6512979615f6a15a166d0502279af26fe49ddf483db7a91b618ac");
+        let r = verify_claim_v3("1 / 3 + 1 / 3 + 1 / 3 = 1");
+        assert_eq!(r.verdict, "verified_true");
+        let r = verify_claim_v3("37 + 48 = 86");
+        assert_eq!(r.verdict, "verified_false"); assert!(!r.verified);
+        assert_eq!(r.difference.as_deref(), Some("-1"));
+        assert_eq!(r.receipt, "57e363649f20f699d374b6c92720ef7cdbd728f842b32682b6d681ba769b5c87");
+        let r = verify_claim_v3("0.1 + 0.2 = 0.31");
+        assert_eq!(r.verdict, "verified_false"); assert_eq!(r.difference.as_deref(), Some("-1/100"));
+        let r = verify_claim_v3("999999999999999 = -999999999999999");
+        assert_eq!(r.verdict, "verified_false");
+        assert_eq!(r.difference.as_deref(), Some("1999999999999998"));
+    }
+    #[test] fn verify_v3_invalid_cases() {
+        for (claim, reason) in [("1 / 0 = 0", "division_by_zero"), ("1 / (2 - 2) = 0", "division_by_zero"),
+            ("100000000 * 100000000 = 1", "overflow"), ("0.000000001 * 0.000000001 = 0", "overflow"),
+            ("37 + 48", "missing_equals"), ("1 = 1 = 1", "multiple_equals"),
+            ("", "empty"), ("2 + = 3", "syntax_error"), ("() = 0", "syntax_error"),
+            ("1..2 = 3", "invalid_number"), ("5. = 5", "invalid_number"),
+            ("sqrt(4) = 2", "unexpected_character")] {
+            let r = verify_claim_v3(claim);
+            assert_eq!(r.verdict, "invalid_claim", "claim {claim}");
+            assert_eq!(r.reason, Some(reason), "claim {claim}");
+            assert!(!r.verified, "claim {claim}");
+        }
+        let long = format!("{}1 = 1", "1 + ".repeat(60));
+        let r = verify_claim_v3(&long);
+        assert_eq!(r.verdict, "invalid_claim"); assert_eq!(r.reason, Some("too_long"));
+    }
+    #[test] fn verify_v3_normalization_and_limits() {
+        let r = verify_claim_v3("۳۷ + ۴۸ = ۸۵");
+        assert_eq!(r.verdict, "verified_true"); assert_eq!(r.canonical_claim.as_deref(), Some("37+48=85"));
+        assert_eq!(r.receipt, "904c00afb63a1e4392306e9d2a5afe34ca0eba085978f68fc1d5e85bc5f592a0");
+        let r = verify_claim_v3("۲٫۵ × ۴ = ۱۰");
+        assert_eq!(r.verdict, "verified_true"); assert_eq!(r.left.as_deref(), Some("10"));
+        let r = verify_claim_v3("  ( 2 + 3 ) * 4 = 20  ");
+        assert_eq!(r.verdict, "verified_true"); assert_eq!(r.canonical_claim.as_deref(), Some("(2+3)*4=20"));
+        let r = verify_claim_v3("999999999999999 - 1 = 999999999999998");
+        assert_eq!(r.verdict, "verified_true");
+        let r = verify_claim_v3("0.000000000000001 * 1 = 0.000000000000001");
+        assert_eq!(r.verdict, "verified_true");
+        let r = verify_object_v3("37 + 48", Some("85"));
+        assert_eq!(r.verdict, "verified_true");
+        let r = verify_object_v3("37 + 48 = 86", Some("85"));
+        assert_eq!(r.verdict, "verified_false");
+    }
+    #[test] fn verify_v3_sensitive_refusals() {
+        for (claim, cause) in [("my password is 37 + 48 = 85", "credential"),
+            ("1234567890123456 + 1 = 1", "long_digit_sequence_card_or_account"),
+            ("user@example.com = 1", "personal_email")] {
+            let r = verify_claim_v3(claim);
+            assert_eq!(r.verdict, "sensitive_refused", "claim {claim}");
+            assert_eq!(r.reason, Some(cause)); assert!(r.claim_hash.is_none());
+        }
+        let r = verify_claim_v3("my password is 37 + 48 = 85");
+        assert_eq!(r.receipt, "370c4422faf36a38514f92f4adad273e964428faaf41cdba1bab65f2d0481ae2");
+    }
+    #[test] fn verify_v3_http_route_and_mcp_schema() {
+        let mut st = State::default();
+        let body = obj(vec![("claim", js("0.1 + 0.2 = 0.3"))]);
+        let (code, resp) = handle(&mut st, "POST", "/v1/verify", &body, "t");
+        assert_eq!(code, 200);
+        assert_eq!(resp.get("verdict").and_then(|v| v.s()), Some("verified_true"));
+        assert_eq!(resp.get("left").and_then(|v| v.s()), Some("3/10"));
+        assert_eq!(resp.get("synthetic_only"), Some(&J::B(true)));
+        let body = obj(vec![("claim", js("37 + 48 = 86"))]);
+        let (code, resp) = handle(&mut st, "POST", "/v1/verify", &body, "t");
+        assert_eq!(code, 200);
+        assert_eq!(resp.get("verdict").and_then(|v| v.s()), Some("verified_false"));
+        assert_eq!(resp.get("verified"), Some(&J::B(false)));
+        let body = obj(vec![("claim", js("37 + 48")), ("expected", js("85"))]);
+        let (code, resp) = handle(&mut st, "POST", "/v1/verify", &body, "t");
+        assert_eq!(code, 200);
+        assert_eq!(resp.get("verdict").and_then(|v| v.s()), Some("verified_true"));
+        let body = obj(vec![("claim", js("1 / 0 = 0"))]);
+        let (code, resp) = handle(&mut st, "POST", "/v1/verify", &body, "t");
+        assert_eq!(code, 200);
+        assert_eq!(resp.get("reason").and_then(|v| v.s()), Some("division_by_zero"));
+        let body = obj(vec![("claim", js("user@example.com = 1"))]);
+        let (code, resp) = handle(&mut st, "POST", "/v1/verify", &body, "t");
+        assert_eq!(code, 422);
+        assert!(resp.dump().contains("sensitive_refused:personal_email"));
+        let body = obj(vec![("expected", js("85"))]);
+        assert_eq!(handle(&mut st, "POST", "/v1/verify", &body, "t").0, 400);
+        let tools = tools();
+        let verify_tool = match &tools { J::A(a) => &a[0], _ => panic!("tools") };
+        let props = verify_tool.get("inputSchema").and_then(|s| s.get("properties")).unwrap();
+        assert!(props.get("claim").is_some() && props.get("expected").is_some());
+        let call = parse(r#"{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"eci_verify","arguments":{"claim":"0.1 + 0.2 = 0.3"}}}"#).unwrap();
+        let r = mcp(&mut st, &call, "t");
+        assert!(r.dump().contains("verified_true"));
+        assert!(r.dump().contains("51bf5dfe3ee6512979615f6a15a166d0502279af26fe49ddf483db7a91b618ac"));
+    }
     #[test] fn fuzz300() { let mut st = State::default(); let mut seed = 20261226u64;
         for _ in 0..300 { seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);
             let s = format!("{{\"x\":{},\"s\":\"{}\"}}", seed % 1000, "a".repeat((seed % 50) as usize));

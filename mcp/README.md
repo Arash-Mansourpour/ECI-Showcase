@@ -31,3 +31,5 @@ Public endpoint (Cloudflare Workers free plan, synthetic data only):
 - MCP (streamable HTTP, protocol 2025-03-26 (negotiated; 2024-11-05 also accepted)): POST https://eci-verify.arashmpyuyu.workers.dev/mcp
 
 Verified live 2026-12-26: health 200, MCP initialize + tools/list (17 tools on v1.10.4) + tools/call for every tool 200 (register, validate, submit score 11/20 receipt, receipt_verify deterministic + KV, leaderboard, evolution_log), resources/list and prompts/list 200, sensitive refusal 422. Worker source: [../worker/worker.js](../worker/worker.js), KV-backed registry/receipts, deterministic receipts. Rate limit 60 requests/hour/IP in code; live 429 trigger not yet proven. Audit test island/receipt removed after verification. External islands 1 (Maria/NIXA), revenue 0.
+
+The repository also contains a separate exact-arithmetic v3 implementation in [../verifier/README.md](../verifier/README.md). Its Worker source is not the hosted v1.10.4 endpoint described above.

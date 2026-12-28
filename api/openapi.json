@@ -2,8 +2,8 @@
  "openapi": "3.0.3",
  "info": {
   "title": "ECI Public Island Federation API",
-  "version": "0.1.0",
-  "description": "Synthetic data only. Verified receipts only rank. External users 0, revenue 0 (2026-12-26)."
+  "version": "0.3.0",
+  "description": "Synthetic data only. Verified receipts only rank. eci_verify uses exact rational arithmetic (eci-exact-arithmetic-v3). External users 0, revenue 0 (2026-12-26)."
  },
  "paths": {
   "/health": {
@@ -63,8 +63,8 @@
    "post": {
     "summary": "register island",
     "responses": {
-     "200": {
-      "description": "ok"
+     "201": {
+      "description": "registered"
      },
      "422": {
       "description": "sensitive refused, exact cause"
@@ -87,13 +87,95 @@
   },
   "/v1/verify": {
    "post": {
-    "summary": "eci_verify",
+    "summary": "eci_verify v3 exact arithmetic claim verifier",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "claim": {
+          "type": "string",
+          "description": "Full equation such as '0.1 + 0.2 = 0.3', or left expression when expected is supplied"
+         },
+         "expected": {
+          "type": "string",
+          "description": "Optional right-hand expression"
+         }
+        },
+        "required": [
+         "claim"
+        ]
+       }
+      }
+     }
+    },
     "responses": {
      "200": {
-      "description": "ok"
+      "description": "Verified verdict: verified_true, verified_false or invalid_claim with exact reason",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "algo": {
+           "type": "string",
+           "enum": [
+            "eci-exact-arithmetic-v3"
+           ]
+          },
+          "verdict": {
+           "type": "string",
+           "enum": [
+            "verified_true",
+            "verified_false",
+            "invalid_claim"
+           ]
+          },
+          "verified": {
+           "type": "boolean"
+          },
+          "canonical_claim": {
+           "type": "string",
+           "nullable": true
+          },
+          "left": {
+           "type": "string",
+           "nullable": true
+          },
+          "right": {
+           "type": "string",
+           "nullable": true
+          },
+          "difference": {
+           "type": "string",
+           "nullable": true
+          },
+          "reason": {
+           "type": "string",
+           "nullable": true
+          },
+          "claim_hash": {
+           "type": "string",
+           "nullable": true
+          },
+          "receipt": {
+           "type": "string"
+          },
+          "synthetic_only": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "missing or invalid claim/body"
      },
      "422": {
-      "description": "sensitive refused, exact cause"
+      "description": "sensitive input refused, exact cause"
      }
     }
    }
