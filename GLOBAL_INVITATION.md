@@ -16,11 +16,20 @@ This is an invitation to contribute through GitHub. It is not a claim that a glo
 ## Contribution areas
 
 - **AI and ML:** evaluation, bounded reasoning, failure analysis, and careful learning experiments.
+- **Autonomous agents:** planning, tool-use boundaries, retries, interruption, recovery, and reproducible agent evaluation.
+- **Robotics and embodied AI:** perception-to-action, navigation, simulation, controller interfaces, and safety-aware evaluation. Hardware work requires separate local authorization and supervision.
+- **Multi-agent systems:** MCP/A2A integration tests, permissions, coordination, message handling, and fault injection.
 - **Rust and systems:** performance, deterministic behavior, interfaces, and safer execution.
 - **Research methods:** falsifiable hypotheses, baselines, metrics, and independent replay.
 - **Security:** threat models and tests only on systems you own or are explicitly authorized to assess.
 - **Finance research:** historical or synthetic simulations only; no live trading or financial advice.
 - **Education and communication:** beginner tasks, accessible documentation, translations, and reproducible examples.
+
+## Autonomy Testbed proposal
+
+The [ECI Autonomy Testbed design](AUTONOMY_TESTBED.md) ([فارسی](AUTONOMY_TESTBED_FA.md)) proposes four gates: offline replay, simulator/sandbox, supervised hardware-in-the-loop, and separately reviewed field testing. Its enforcement gateway is outside the agent and defaults to deny. The [draft run-record template](research/autonomy-run-record.template.json) captures permissions, budgets, fault cases, recovery, evidence, and reviewer decisions.
+
+This is a research design, not an operating service. There is no shared runner, public Testbed task suite, hardware gateway, hidden reviewer set, or remote robot control today. Begin with synthetic traces or simulation; do not connect hardware through the invitation site.
 
 English and Persian are the current invitation languages. Ideas may be raised in another language; include a short English summary when possible so more reviewers can follow the work.
 
@@ -48,4 +57,7 @@ Candidate policy code runs locally with your normal device permissions. Run only
 - [English global invitation](https://tablotabesh7-del.github.io/hub/global-invitation.html)
 - [دعوت جهانی به فارسی](https://tablotabesh7-del.github.io/hub/global-invitation-fa.html)
 - [Open Evolution Network status](OPEN_EVOLUTION_NETWORK.md)
+- [ECI Autonomy Testbed design](AUTONOMY_TESTBED.md)
+- [طرح آزمون‌گاه خودمختاری ECI](AUTONOMY_TESTBED_FA.md)
+- [Draft autonomy run-record template](research/autonomy-run-record.template.json)
 - [Current network work in PR #24](https://github.com/Arash-Mansourpour/ECI-Showcase/pull/24)

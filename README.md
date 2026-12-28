@@ -81,7 +81,7 @@ Recent measured results (synthetic/internal unless stated; limits included):
 
 ## Open Evolution Network
 
-The first contributor-facing implementation is a local Arena runner and a research packet validator: [network status and gates](OPEN_EVOLUTION_NETWORK.md), [Arena quick start](CONTRIBUTOR_FAST_PATH.md), and [research kit](research/README.md). Code runs on the contributor's device. The public API currently exposes a design packet, not a live capability market or verified discovery registry. There is no public rank, shared compute service, transferable research credential, or automatic private-core update.
+The first contributor-facing implementation is a local Arena runner and a research packet validator: [network status and gates](OPEN_EVOLUTION_NETWORK.md), [Arena quick start](CONTRIBUTOR_FAST_PATH.md), and [research kit](research/README.md). The [Autonomy Testbed design](AUTONOMY_TESTBED.md) ([فارسی](AUTONOMY_TESTBED_FA.md)) proposes a staged path for agent and robot evaluation with a default-deny action gate; the [draft run record](research/autonomy-run-record.template.json) is a starting point for reproducible evidence. Code runs on the contributor's device. The public API currently exposes a design packet, not a live capability market or verified discovery registry. There is no public rank, shared compute service, transferable research credential, or automatic private-core update. The Testbed proposal is not a live shared runner or hardware-control service.
 
 The live API health packet reports v1.7.0/15 tools while tracked `worker/worker.js` reports v1.6.0 and has no `evolution_network` handler. The deployed release is not mapped to an exact source commit. Live write/scoring behavior remains unverified.
 
