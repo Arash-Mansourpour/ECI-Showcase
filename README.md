@@ -43,7 +43,7 @@ Copy one workflow file into your repo: before merge, your agent's claim goes to 
 
 | Surface | Link | Status (2026-12-27) |
 |---|---|---|
-| Public API + MCP | https://eci-verify.arashmpyuyu.workers.dev | v1.10.4, **17 MCP tools**, synthetic-only |
+| Public API + MCP | https://eci-verify.arashmpyuyu.workers.dev | v1.10.5, **17 MCP tools**, synthetic-only |
 | Health | [`/health`](https://eci-verify.arashmpyuyu.workers.dev/health) | `ok`, external islands 1 (Maria/NIXA), revenue 0 |
 | Contribution ladder | [`/v1/ladder`](https://eci-verify.arashmpyuyu.workers.dev/v1/ladder) | bottleneck: second external island + first revenue |
 | ECI Shadow packet | [`/v1/shadow`](https://eci-verify.arashmpyuyu.workers.dev/v1/shadow) | receipt + learned rule only |
@@ -64,7 +64,7 @@ Sensitive content is refused by design (HTTP 422). Only verified receipts rank; 
 
 ## Tools
 
-The live `eci-verify` MCP server (v1.10.4, Streamable HTTP at
+The live `eci-verify` MCP server (v1.10.5, Streamable HTTP at
 `https://eci-verify.arashmpyuyu.workers.dev/mcp`) exposes 17 tools.
 Synthetic data only; sensitive content is refused.
 
